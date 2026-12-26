@@ -1,0 +1,695 @@
+package de.maxzwo.tpodcore;
+
+import de.maxzwo.befehleregeln.util.HeadUtil;
+import java.io.File;
+import java.lang.reflect.Field;
+import java.lang.reflect.Method;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.Base64;
+import java.util.Collection;
+import java.util.Collections;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
+import java.util.Optional;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.logging.Logger;
+import org.bukkit.Bukkit;
+import org.bukkit.Material;
+import org.bukkit.command.Command;
+import org.bukkit.command.CommandExecutor;
+import org.bukkit.command.CommandSender;
+import org.bukkit.entity.Player;
+import org.bukkit.event.EventHandler;
+import org.bukkit.event.EventPriority;
+import org.bukkit.event.Listener;
+import org.bukkit.event.inventory.InventoryClickEvent;
+import org.bukkit.event.inventory.InventoryCreativeEvent;
+import org.bukkit.event.inventory.InventoryDragEvent;
+import org.bukkit.event.player.PlayerCommandPreprocessEvent;
+import org.bukkit.inventory.Inventory;
+import org.bukkit.inventory.InventoryHolder;
+import org.bukkit.inventory.InventoryView;
+import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.plugin.PluginManager;
+import org.bukkit.plugin.java.JavaPlugin;
+
+public final class PlotweltMenu202 implements Listener, CommandExecutor {
+   private static final String INFO_HEAD = "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iYWRjMDQ4YTdjZTc4ZjdkYWQ3MmEwN2RhMjdkODVjMDkxNjg4MWU1NTIyZWVlZDFlM2RhZjIxN2EzOGMxYSJ9fX0=";
+   private static final String PLOT_HEAD = "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dHVyZS9jZjdjZGVlZmM2ZDM3ZmVjYWI2NzZjNTg0YmY2MjA4MzJhYWFjODUzNzVlOWZjYmZmMjczNzI0OTJkNjlmIn19fQ==";
+   private static final String HERE_BIG_HEAD = "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2RmZWIzOWQ3MWVmOGU2YTQyNjQ2NTkzMzkzYTU3NTNjZTI2YTFiZWUyN2EwY2E4YTMyY2I2MzdiMWZmYWUifX19";
+   private static final String HERE_SMALL_HEAD = "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzk5ZTkzODE4MWQ4Yzk2YjRmNThmNjMzMmQzZGQyMzNlYzVmYjg1MWI1YTg0MDQzOGVhY2RiYjYxOWEzZjVmIn19fQ==";
+   private static final String TITLE = "        §8Wähle eine Plotwelt...";
+   private static final long WORLD_SWITCH_COOLDOWN_MS = 3000L;
+   private static final String WORLD_SWITCH_COOLDOWN_MESSAGE = "§cDu musst kurz warten, bevor du erneut die Welt wechseln kannst!";
+   private static final Map<String, Long> lastWorldSwitch = new ConcurrentHashMap<>();
+   private static JavaPlugin plugin;
+   private static PlotweltMenu202 instance;
+
+   private PlotweltMenu202() {
+   }
+
+   public static void start(Object var0) {
+      try {
+         if (!(var0 instanceof JavaPlugin var1)) {
+            throw new IllegalArgumentException("Plugin ist kein JavaPlugin");
+         }
+
+         plugin = var1;
+         instance = new PlotweltMenu202();
+         if (plugin.getCommand("plotwelt") != null) {
+            plugin.getCommand("plotwelt").setExecutor(instance);
+         }
+
+         Bukkit.getPluginManager().registerEvents(instance, plugin);
+         patchPlotPortals();
+         log("[202] Plotwelt-Menü mit Aqua-Teleport aktiv.");
+      } catch (Throwable var2) {
+         log("[202] Start fehlgeschlagen: " + root(var2));
+      }
+   }
+
+   public boolean onCommand(CommandSender var1, Command var2, String var3, String[] var4) {
+      if (var1 instanceof Player var5) {
+         try {
+            openMenu(var5);
+         } catch (Throwable var7) {
+            String var9 = FriendChat482.string(var1, "§cDas Plotwelt-Menü konnte nicht geöffnet werden.");
+            String var8 = "§cDas Plotwelt-Menü konnte nicht geöffnet werden.";
+            var1.sendMessage(var9);
+            log("[202] openMenu: " + root(var7));
+         }
+
+         return true;
+      } else {
+         String var10003 = FriendChat482.string(var1, "§cDieser Befehl kann nur als Spieler benutzt werden.");
+         String var10002 = "§cDieser Befehl kann nur als Spieler benutzt werden.";
+         var1.sendMessage(var10003);
+         return true;
+      }
+   }
+
+   private boolean ours(InventoryView var1) {
+      if (var1 == null) {
+         return false;
+      }
+
+      try {
+         String var2 = var1.getTitle();
+         if (var2 != null && var2.contains("Wähle eine Plotwelt...")) {
+            return true;
+         }
+      } catch (Throwable var3) {
+      }
+
+      try {
+         Inventory var5 = var1.getTopInventory();
+         return var5 != null && var5.getHolder() instanceof PlotweltMenu202.PlotHolder;
+      } catch (Throwable var4) {
+         return false;
+      }
+   }
+
+   private void hardCancel(Object var1, InventoryView var2) {
+      if (this.ours(var2)) {
+         try {
+            GuiSkin490.invoke(var1.getClass().getMethod("setCancelled", boolean.class), var1, new Object[]{true});
+         } catch (Throwable var6) {
+         }
+
+         try {
+            Class var3 = Class.forName("org.bukkit.event.Event$Result");
+            Enum var4 = Enum.valueOf(var3.asSubclass(Enum.class), "DENY");
+            GuiSkin490.invoke(var1.getClass().getMethod("setResult", var3), var1, new Object[]{var4});
+         } catch (Throwable var5) {
+         }
+      }
+   }
+
+   @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = false)
+   public void onClickLowest(InventoryClickEvent var1) {
+      this.hardCancel(var1, var1.getView());
+   }
+
+   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
+   public void onClickHighest(InventoryClickEvent var1) {
+      if (this.ours(var1.getView())) {
+         this.hardCancel(var1, var1.getView());
+         Object var2 = null;
+
+         try {
+            var2 = GuiSkin490.invoke(var1.getClass().getMethod("getWhoClicked"), var1, new Object[0]);
+         } catch (Throwable var5) {
+         }
+
+         if (var2 instanceof Player var3) {
+            int var4 = var1.getRawSlot();
+            if (var4 == 11) {
+               teleportPlotWorld(var3, "CBSMALL");
+            } else if (var4 == 29) {
+               teleportPlotWorld(var3, "CBBIG");
+            } else if (var4 == 12 || var4 == 13 || var4 == 14 || var4 == 30 || var4 == 31 || var4 == 32) {
+               playUnavailableSound(var3);
+            }
+         }
+      }
+   }
+
+   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
+   public void onClickMonitor(InventoryClickEvent var1) {
+      this.hardCancel(var1, var1.getView());
+   }
+
+   @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = false)
+   public void onCreativeLowest(InventoryCreativeEvent var1) {
+      this.hardCancel(var1, var1.getView());
+   }
+
+   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
+   public void onCreativeMonitor(InventoryCreativeEvent var1) {
+      this.hardCancel(var1, var1.getView());
+   }
+
+   @EventHandler(priority = EventPriority.LOWEST, ignoreCancelled = false)
+   public void onDragLowest(InventoryDragEvent var1) {
+      this.hardCancel(var1, var1.getView());
+   }
+
+   @EventHandler(priority = EventPriority.MONITOR, ignoreCancelled = false)
+   public void onDragMonitor(InventoryDragEvent var1) {
+      this.hardCancel(var1, var1.getView());
+   }
+
+   @EventHandler(priority = EventPriority.HIGHEST, ignoreCancelled = false)
+   public void onCommandPreprocess(PlayerCommandPreprocessEvent var1) {
+      try {
+         String var2 = var1.getMessage();
+         if (var2 == null) {
+            return;
+         }
+
+         String var3 = var2.startsWith("/") ? var2.substring(1) : var2;
+         String var4 = var3.trim().split("\\s+", 2)[0].toLowerCase(Locale.ROOT);
+         if (!var4.equals("spawn")) {
+            return;
+         }
+
+         Player var5 = var1.getPlayer();
+         if (cooldownActive(var5)) {
+            var1.setCancelled(true);
+            String var10003 = FriendChat482.string(var5, "§cDu musst kurz warten, bevor du erneut die Welt wechseln kannst!");
+            String var10002 = "§cDu musst kurz warten, bevor du erneut die Welt wechseln kannst!";
+            var5.sendMessage(var10003);
+            return;
+         }
+
+         markWorldSwitch(var5);
+      } catch (Throwable var6) {
+      }
+   }
+
+   private static void playUnavailableSound(Player var0) {
+      try {
+         Object var1 = GuiSkin490.invoke(var0.getClass().getMethod("getLocation"), var0, new Object[0]);
+
+         for (Method var5 : var0.getClass().getMethods()) {
+            if (var5.getName().equals("playSound") && var5.getParameterCount() == 4) {
+               Class[] var6 = var5.getParameterTypes();
+               if (var6[1] == String.class && var6[2] == float.class && var6[3] == float.class && (var1 == null || var6[0].isInstance(var1))) {
+                  GuiSkin490.invoke(var5, var0, new Object[]{var1, "entity.villager.no", 1.0F, 1.0F});
+                  return;
+               }
+            }
+         }
+      } catch (Throwable var7) {
+      }
+   }
+
+   private static void teleportPlotWorld(Player var0, String var1) {
+      try {
+         if (cooldownActive(var0)) {
+            String var8 = FriendChat482.string(var0, "§cDu musst kurz warten, bevor du erneut die Welt wechseln kannst!");
+            String var6 = "§cDu musst kurz warten, bevor du erneut die Welt wechseln kannst!";
+            var0.sendMessage(var8);
+            return;
+         }
+
+         closeInventory(var0);
+         boolean var2 = dispatchMultiverseTeleport(var0, var1);
+         if (!var2 || !var1.equalsIgnoreCase(playerWorldName(var0))) {
+            Object var3 = multiverseSpawn(var1);
+            if (var3 == null) {
+               var3 = bukkitSpawn(var1);
+            }
+
+            if (var3 != null) {
+               var2 = invokeTeleport(var0, var3);
+            }
+         }
+
+         if (!var2) {
+            String var7 = FriendChat482.string(var0, "§cDie Plotwelt ist aktuell nicht erreichbar!");
+            String var5 = "§cDie Plotwelt ist aktuell nicht erreichbar!";
+            var0.sendMessage(var7);
+            log("[202] Teleport nach " + var1 + " konnte weder per mvtp noch direkt ausgeführt werden.");
+            return;
+         }
+
+         markWorldSwitch(var0);
+         sendPlotTitle(var0);
+      } catch (Throwable var4) {
+         String var10003 = FriendChat482.string(var0, "§cDie Plotwelt ist aktuell nicht erreichbar!");
+         String var10002 = "§cDie Plotwelt ist aktuell nicht erreichbar!";
+         var0.sendMessage(var10003);
+         log("[202] Teleport nach " + var1 + ": " + root(var4));
+      }
+   }
+
+   private static boolean dispatchMultiverseTeleport(Player var0, String var1) {
+      try {
+         String var2 = String.valueOf(GuiSkin490.invoke(var0.getClass().getMethod("getName"), var0, new Object[0]));
+         Object var3 = GuiSkin490.invoke(Bukkit.class.getMethod("getConsoleSender"), null, new Object[0]);
+         Method var4 = Bukkit.class.getMethod("dispatchCommand", CommandSender.class, String.class);
+         return !(GuiSkin490.invoke(var4, null, new Object[]{var3, "mvtp " + var2 + " " + var1}) instanceof Boolean var6 && !var6);
+      } catch (Throwable var7) {
+         log("[202] mvtp-Fallback für " + var1 + ": " + root(var7));
+         return false;
+      }
+   }
+
+   private static boolean cooldownActive(Player var0) {
+      Long var1 = lastWorldSwitch.get(playerKey(var0));
+      return var1 != null && System.currentTimeMillis() - var1 < 3000L;
+   }
+
+   private static void markWorldSwitch(Player var0) {
+      lastWorldSwitch.put(playerKey(var0), System.currentTimeMillis());
+   }
+
+   private static String playerKey(Player var0) {
+      try {
+         return String.valueOf(GuiSkin490.invoke(var0.getClass().getMethod("getUniqueId"), var0, new Object[0]));
+      } catch (Throwable var3) {
+         try {
+            return String.valueOf(GuiSkin490.invoke(var0.getClass().getMethod("getName"), var0, new Object[0]));
+         } catch (Throwable var2) {
+            return String.valueOf(System.identityHashCode(var0));
+         }
+      }
+   }
+
+   private static Object multiverseSpawn(String var0) {
+      try {
+         PluginManager var1 = Bukkit.getPluginManager();
+         Object var2 = GuiSkin490.invoke(var1.getClass().getMethod("getPlugin", String.class), var1, new Object[]{"Multiverse-Core"});
+         if (var2 == null) {
+            return null;
+         }
+
+         Object var3 = null;
+
+         for (String var5 : Arrays.asList("getMVWorldManager", "getWorldManager")) {
+            try {
+               var3 = GuiSkin490.invoke(var2.getClass().getMethod(var5), var2, new Object[0]);
+               break;
+            } catch (Throwable var11) {
+            }
+         }
+
+         if (var3 == null) {
+            return null;
+         }
+
+         Object var13 = null;
+
+         for (String var6 : Arrays.asList("getMVWorld", "getWorld")) {
+            try {
+               var13 = GuiSkin490.invoke(var3.getClass().getMethod(var6, String.class), var3, new Object[]{var0});
+               break;
+            } catch (Throwable var10) {
+            }
+         }
+
+         if (var13 instanceof Optional var15) {
+            var13 = var15.orElse(null);
+         }
+
+         if (var13 == null) {
+            return null;
+         }
+
+         for (String var17 : Arrays.asList("getSpawnLocation", "getSpawn")) {
+            try {
+               Object var7 = GuiSkin490.invoke(var13.getClass().getMethod(var17), var13, new Object[0]);
+               if (var7 instanceof Optional var8) {
+                  var7 = var8.orElse(null);
+               }
+
+               if (var7 != null) {
+                  return var7;
+               }
+            } catch (Throwable var9) {
+            }
+         }
+      } catch (Throwable var12) {
+      }
+
+      return null;
+   }
+
+   private static Object bukkitSpawn(String var0) {
+      try {
+         Object var1 = GuiSkin490.invoke(Bukkit.class.getMethod("getWorld", String.class), null, new Object[]{var0});
+         return var1 == null ? null : GuiSkin490.invoke(var1.getClass().getMethod("getSpawnLocation"), var1, new Object[0]);
+      } catch (Throwable var2) {
+         return null;
+      }
+   }
+
+   private static boolean invokeTeleport(Player var0, Object var1) {
+      try {
+         for (Method var5 : var0.getClass().getMethods()) {
+            if (var5.getName().equals("teleport") && var5.getParameterCount() == 1) {
+               Class var6 = var5.getParameterTypes()[0];
+               if (var6.isInstance(var1)) {
+                  return !(GuiSkin490.invoke(var5, var0, new Object[]{var1}) instanceof Boolean var8 && !var8);
+               }
+            }
+         }
+      } catch (Throwable var9) {
+      }
+
+      return false;
+   }
+
+   private static void closeInventory(Player var0) {
+      try {
+         GuiSkin490.invoke(var0.getClass().getMethod("closeInventory"), var0, new Object[0]);
+      } catch (Throwable var2) {
+      }
+   }
+
+   private static void sendPlotTitle(Player var0) {
+      try {
+         GuiSkin490.invoke(
+            var0.getClass().getMethod("sendTitle", String.class, String.class, int.class, int.class, int.class),
+            var0,
+            new Object[]{"§2►", "§7§oTeleport zur Plotwelt...", 5, 45, 10}
+         );
+      } catch (Throwable var2) {
+      }
+   }
+
+   private static void openMenu(Player var0) {
+      PlotweltMenu202.PlotHolder var1 = new PlotweltMenu202.PlotHolder();
+      Inventory var2 = Bukkit.createInventory(var1, 45, "        §8Wähle eine Plotwelt...");
+      var1.inventory = var2;
+      ItemStack var3 = infoHead(
+         "§aKleine Plotwelten",
+         Arrays.asList(
+            "§8• §fGröße der Grundstücke:",
+            "§8  ► §e§o30x30 Blöcke",
+            "§8• §fPreis pro Grundstück:",
+            "§8  ► §e§o25.000 ⛂",
+            "§8• §fPreis pro Merge:",
+            "§8  ► §e§o5.000 ⛂",
+            "§8• §fPreis pro Unmerge:",
+            "§8  ► §a§o0 ⛂",
+            "§8• §fMerge Limit:",
+            "§8  ► §a§o30 Plots"
+         )
+      );
+      ItemStack var4 = infoHead(
+         "§eGroße Plotwelten",
+         Arrays.asList(
+            "§8• §fGröße der Grundstücke:",
+            "§8  ► §e§o60x60 Blöcke",
+            "§8• §fPreis pro Grundstück:",
+            "§8  ► §e§o100.000 ⛂",
+            "§8• §fPreis pro Merge:",
+            "§8  ► §e§o20.000 ⛂",
+            "§8• §fPreis pro Unmerge:",
+            "§8  ► §a§o0 ⛂",
+            "§8• §fMerge Limit:",
+            "§8  ► §a§o30 Plots"
+         )
+      );
+      ItemStack var5 = simple(Material.GREEN_STAINED_GLASS_PANE, null, Collections.emptyList(), true);
+      int var6 = onlineInWorld("CBSMALL");
+      int var7 = onlineInWorld("CBBIG");
+      ItemStack var8 = textured(
+         "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dHVyZS9jZjdjZGVlZmM2ZDM3ZmVjYWI2NzZjNTg0YmY2MjA4MzJhYWFjODUzNzVlOWZjYmZmMjczNzI0OTJkNjlmIn19fQ==",
+         "§2Plot Aqua Klein",
+         Collections.singletonList("§8► §fSpieler: §e" + var6 + "§8/§750"),
+         false
+      );
+      ItemStack var9 = textured(
+         "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dHVyZS9jZjdjZGVlZmM2ZDM3ZmVjYWI2NzZjNTg0YmY2MjA4MzJhYWFjODUzNzVlOWZjYmZmMjczNzI0OTJkNjlmIn19fQ==",
+         "§2Plot Flora Klein",
+         unavailableLore(),
+         false
+      );
+      ItemStack var10 = textured(
+         "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dHVyZS9jZjdjZGVlZmM2ZDM3ZmVjYWI2NzZjNTg0YmY2MjA4MzJhYWFjODUzNzVlOWZjYmZmMjczNzI0OTJkNjlmIn19fQ==",
+         "§2Plot Vulkan Klein",
+         unavailableLore(),
+         false
+      );
+      ItemStack var11 = textured(
+         "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dHVyZS9jZjdjZGVlZmM2ZDM3ZmVjYWI2NzZjNTg0YmY2MjA4MzJhYWFjODUzNzVlOWZjYmZmMjczNzI0OTJkNjlmIn19fQ==",
+         "§2Plot Donner Klein",
+         unavailableLore(),
+         false
+      );
+      ItemStack var12 = plainHead("§ePlot Aqua Groß", Collections.singletonList("§8► §fSpieler: §e" + var7 + "§8/§750"));
+      ItemStack var13 = plainHead("§ePlot Flora Groß", unavailableLore());
+      ItemStack var14 = plainHead("§ePlot Vulkan Groß", unavailableLore());
+      ItemStack var15 = plainHead("§ePlot Donner Groß", unavailableLore());
+      var2.setItem(9, var3);
+      var2.setItem(10, var5.clone());
+      var2.setItem(11, var8);
+      var2.setItem(12, var9);
+      var2.setItem(13, var10);
+      var2.setItem(14, var11);
+
+      for (int var16 = 18; var16 <= 26; var16++) {
+         var2.setItem(var16, var5.clone());
+      }
+
+      var2.setItem(27, var4);
+      var2.setItem(28, var5.clone());
+      var2.setItem(29, var12);
+      var2.setItem(30, var13);
+      var2.setItem(31, var14);
+      var2.setItem(32, var15);
+      String var17 = playerWorldName(var0);
+      if ("CBSMALL".equalsIgnoreCase(var17)) {
+         var2.setItem(
+            2,
+            textured(
+               "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzk5ZTkzODE4MWQ4Yzk2YjRmNThmNjMzMmQzZGQyMzNlYzVmYjg1MWI1YTg0MDQzOGVhY2RiYjYxOWEzZjVmIn19fQ==",
+               "§b§oHier bist du aktuell!",
+               Collections.emptyList(),
+               false
+            )
+         );
+      } else if ("CBBIG".equalsIgnoreCase(var17)) {
+         var2.setItem(
+            38,
+            textured(
+               "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlL2RmZWIzOWQ3MWVmOGU2YTQyNjQ2NTkzMzkzYTU3NTNjZTI2YTFiZWUyN2EwY2E4YTMyY2I2MzdiMWZmYWUifX19",
+               "§b§oHier bist du aktuell!",
+               Collections.emptyList(),
+               false
+            )
+         );
+      }
+
+      var0.openInventory(var2);
+   }
+
+   private static List<String> unavailableLore() {
+      return Arrays.asList("§8<§c§l!§8> §cDiese Welt ist aktuell", "    §cnicht erreichbar!");
+   }
+
+   private static ItemStack infoHead(String var0, List<String> var1) {
+      ItemStack var2 = textured(
+         "eyJ0ZXh0dHVyZXMiOnsic0tJTiI6eyJ1cmwiOiJodHRwOi8vdGV4dHR1cmVzLm1pbmVjcmFmdC5uZXQvdGV4dHVyZS9iYWRjMDQ4YTdjZTc4ZjdkYWQ3MmEwN2RhMjdkODVjMDkxNjg4MWU1NTIyZWVlZDFlM2RhZjIxN2EzOGMxYSJ9fX0=",
+         var0,
+         var1,
+         false
+      );
+      ItemMeta var3 = var2.getItemMeta();
+      if (var3 != null) {
+         var3.setDisplayName(var0);
+         var3.setLore(new ArrayList(var1));
+         setHideTooltip(var3, false);
+         var2.setItemMeta(var3);
+      }
+
+      return var2;
+   }
+
+   private static ItemStack plainHead(String var0, List<String> var1) {
+      return simple(Material.PLAYER_HEAD, var0, var1, false);
+   }
+
+   private static ItemStack textured(String var0, String var1, List<String> var2, boolean var3) {
+      String var4 = decodeTextureUrl(var0);
+      ItemStack var5 = HeadUtil.createHeadFromTextureUrl(var4);
+      ItemMeta var6 = var5.getItemMeta();
+      if (var6 != null) {
+         if (var1 != null) {
+            var6.setDisplayName(var1);
+         }
+
+         if (var2 != null) {
+            var6.setLore(new ArrayList(var2));
+         }
+
+         setHideTooltip(var6, var3);
+         var5.setItemMeta(var6);
+      }
+
+      return var5;
+   }
+
+   private static ItemStack simple(Material var0, String var1, List<String> var2, boolean var3) {
+      ItemStack var4 = new ItemStack(var0);
+      ItemMeta var5 = var4.getItemMeta();
+      if (var5 != null) {
+         if (var1 != null) {
+            var5.setDisplayName(var1);
+         }
+
+         if (var2 != null && !var2.isEmpty()) {
+            var5.setLore(new ArrayList(var2));
+         }
+
+         setHideTooltip(var5, var3);
+         var4.setItemMeta(var5);
+      }
+
+      return (ItemStack)GuiSkin490.icon(var4, "de/maxzwo/tpodcore/PlotweltMenu202", -1);
+   }
+
+   private static void setHideTooltip(ItemMeta var0, boolean var1) {
+      try {
+         GuiSkin490.invoke(var0.getClass().getMethod("setHideTooltip", boolean.class), var0, new Object[]{var1});
+      } catch (Throwable var3) {
+      }
+   }
+
+   private static String playerWorldName(Player var0) {
+      try {
+         Object var1 = GuiSkin490.invoke(var0.getClass().getMethod("getWorld"), var0, new Object[0]);
+         return String.valueOf(GuiSkin490.invoke(var1.getClass().getMethod("getName"), var1, new Object[0]));
+      } catch (Throwable var2) {
+         return "";
+      }
+   }
+
+   private static int onlineInWorld(String var0) {
+      try {
+         Object var1 = GuiSkin490.invoke(Bukkit.class.getMethod("getWorld", String.class), null, new Object[]{var0});
+         if (var1 == null) {
+            return 0;
+         }
+
+         if (GuiSkin490.invoke(var1.getClass().getMethod("getPlayers"), var1, new Object[0]) instanceof Collection var3) {
+            return var3.size();
+         }
+      } catch (Throwable var4) {
+      }
+
+      return 0;
+   }
+
+   private static String decodeTextureUrl(String var0) {
+      try {
+         String var1 = new String(Base64.getDecoder().decode(var0), StandardCharsets.UTF_8);
+         int var2 = var1.indexOf("\"url\":\"");
+         if (var2 < 0) {
+            return "";
+         }
+
+         var2 += 7;
+         int var3 = var1.indexOf(34, var2);
+         if (var3 < 0) {
+            return "";
+         }
+
+         String var4 = var1.substring(var2, var3);
+         return var4.replace("texttures.minecraft.net", "textures.minecraft.net")
+            .replace("/textture/", "/texture/")
+            .replace("http://textures.minecraft.net/", "https://textures.minecraft.net/");
+      } catch (Throwable var5) {
+         return "";
+      }
+   }
+
+   private static void patchPlotPortals() {
+      try {
+         File var0 = new File(plugin.getDataFolder(), "portals.yml");
+         if (var0.isFile()) {
+            String var1 = Files.readString(var0.toPath(), StandardCharsets.UTF_8);
+            String var2 = var1.replace("zmenu open zmenu:CBMenu", "plotwelt");
+            if (!var2.equals(var1)) {
+               Files.writeString(var0.toPath(), var2, StandardCharsets.UTF_8);
+            }
+         }
+
+         Field var4 = findField(plugin.getClass(), "portals");
+         if (var4 != null) {
+            var4.setAccessible(true);
+            Object var5 = var4.get(plugin);
+            if (var5 != null) {
+               GuiSkin490.invoke(var5.getClass().getMethod("reload"), var5, new Object[0]);
+            }
+         }
+      } catch (Throwable var3) {
+         log("[202] Portal-Patch: " + root(var3));
+      }
+   }
+
+   private static Field findField(Class<?> var0, String var1) {
+      for (Class var2 = var0; var2 != null; var2 = var2.getSuperclass()) {
+         try {
+            return var2.getDeclaredField(var1);
+         } catch (NoSuchFieldException var4) {
+         }
+      }
+
+      return null;
+   }
+
+   private static void log(String var0) {
+      try {
+         Logger var1 = plugin == null ? Logger.getLogger("TPoD-Core") : plugin.getLogger();
+         var1.info(var0);
+      } catch (Throwable var2) {
+      }
+   }
+
+   private static String root(Throwable var0) {
+      Throwable var1 = var0;
+
+      while (var1.getCause() != null && var1.getCause() != var1) {
+         var1 = var1.getCause();
+      }
+
+      return String.valueOf(var1);
+   }
+
+   private static final class PlotHolder implements InventoryHolder {
+      private Inventory inventory;
+
+      public Inventory getInventory() {
+         return this.inventory;
+      }
+   }
+}
