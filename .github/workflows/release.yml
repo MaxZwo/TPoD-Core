@@ -1,11 +1,10 @@
 name: TPoD-Core Build und Release
 on:
   push:
-    branches: [main]
+    branches: [main, 'sources/**']
     paths:
       - 'src/**'
       - 'resourcepack/**'
-      - 'build-base/**'
       - 'pack.properties'
       - '*.gradle.kts'
       - '.github/workflows/release.yml'
@@ -18,18 +17,14 @@ concurrency:
 
 jobs:
   build:
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - name: Basis und Ressourcenpaket vorbereiten
+      - name: Ressourcenpaket vorbereiten
         run: |
           set -euo pipefail
-          base=build-base/TPoD-Core-1.0.669.jar
-          cat build-base/part0[0-3] > "$base"
-          echo "a178de09ea386d88b63541093f9bda858e944727015cb042d44461aeef3997e4  $base" | sha256sum -c -
           pv=$(sed -n 's/^version=//p' pack.properties)
           sha=$(sed -n 's/^sha1=//p' pack.properties)
           [[ "$pv" =~ ^[0-9]+\.[0-9]+$ && "$sha" =~ ^[a-f0-9]{40}$ ]]
@@ -49,6 +44,7 @@ jobs:
           if-no-files-found: error
   release:
     needs: build
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -75,10 +71,6 @@ jobs:
           sha=$(sed -n 's/^sha1=//p' pack.properties)
           pack="resourcepack/TPoD-Ressourcenpaket-$pv.zip"
           jar="compiled/TPoD-Core-$v.jar"
-          if [[ "$v" == 1.0.669 ]]; then
-            jar="TPoD-Core-$v.jar"
-            cat build-base/part0[0-3] > "$jar"
-          fi
           unzip -p "$jar" TPoD-Ressourcenpaket.zip | cmp - "$pack"
           notes=$(awk -v v="$v" '/^## /{active=($2==v);next}active' CHANGELOG.md)
           [[ -n "$notes" ]]
