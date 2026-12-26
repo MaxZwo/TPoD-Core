@@ -1,0 +1,5 @@
+package de.maxzwo.tpodcore;
+import java.nio.file.*;import org.bukkit.configuration.file.YamlConfiguration;import org.bukkit.plugin.java.JavaPlugin;
+final class LuxuryMigration585 {
+ static void apply(JavaPlugin owner,CrateEngine556.Type before)throws Exception{YamlConfiguration cfg=new YamlConfiguration();cfg.loadFromString(before.cfg.saveToString());cfg.set("rewards.l582_luxury_brush",null);cfg.set("items.l582_luxury_brush",null);cfg.set("items.l582_luxury_brush_0",null);cfg.set("luxury-catalog585",true);var next=new CrateEngine556.Type("Luxus",cfg);if(next.rewards.size()!=before.rewards.size()-1)throw new IllegalStateException("Luxus-Pinsel konnte nicht eindeutig entfernt werden");Path file=owner.getDataFolder().toPath().resolve("crates/Luxus.yml"),backup=owner.getDataFolder().toPath().resolve("crate-migration-backup/brush585/Luxus.yml");Files.createDirectories(backup.getParent());if(!Files.exists(backup))Files.copy(file,backup);LuxuryAccounts582.atomic(cfg,file);LuxuryCatalog582.legacy.put("l582_luxury_brush",before.rewards.stream().filter(r->r.id.equals("l582_luxury_brush")).findFirst().orElseThrow());CrateEngine556.types.put("Luxus",next);}
+}

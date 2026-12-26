@@ -1,0 +1,838 @@
+name: TPoD-Core
+version: 1.0.669
+main: de.maxzwo.tpodcore.TPoDCore419
+api-version: '1.21'
+authors:
+- maxzwo
+depend:
+- Vault
+- PlaceholderAPI
+softdepend:
+- ViaVersion
+- LuckPerms
+- ajLeaderboards
+- Multiverse-Core
+- zMenu
+- ProtocolLib
+- WorldGuard
+- FancyNpcs
+- VotifierPlus
+- SpecialItems
+- Jobs
+- DiscordSRV
+- floodgate
+- Geyser-Spigot
+- TAB
+loadbefore:
+- TAB
+commands:
+  adminresourcepack:
+    description: Prüft das TPoD-Ressourcenpaket und öffnet eine Icon-Testansicht.
+    usage: /adminresourcepack [test]
+  trade:
+    aliases:
+    - handel
+    - handeln
+    description: Handelt Items und Münzen mit einem Spieler in deiner Nähe.
+    usage: /trade <Spielername>
+  invsee:
+    description: Zeigt ab Legend das Inventar eines Spielers an.
+    usage: /invsee <Spielername>
+  profil:
+    description: Öffnet das Profil eines Spielers.
+    usage: /profil [Spielername]
+    permission: tpodcore.profil
+    permission-message: §cDazu hast du keine Berechtigung!
+    aliases:
+    - profile
+  adminweltreset:
+    description: Verwaltet den Neustart-Reset von Ikea, Lobby und PVP.
+    permission: tpodcore.admin
+    permission-message: §cDazu hast du keine Berechtigung!
+    aliases:
+    - adminworldreset
+  rank:
+    aliases:
+    - rang
+    description: Zeigt deinen LuckPerms-Rang.
+  adminrank:
+    aliases:
+    - adminrang
+    description: Verwaltet LuckPerms-Raenge.
+    permission: tpodcore.admin
+    permission-message: §cDazu hast du keine Berechtigung!
+  adminserverneustart:
+    description: Wartungsmodus mit Countdown.
+    permission: tpodcore.admin
+    permission-message: §cDazu hast du keine Berechtigung!
+    aliases:
+    - adminrestart
+  adminwhitelist:
+    description: Wartungs-Whitelist.
+    permission: tpodcore.admin
+    permission-message: §cDazu hast du keine Berechtigung!
+  adminmotd:
+    description: Serverlisten-MOTD verwalten.
+    permission: tpodcore.admin
+    permission-message: §cDazu hast du keine Berechtigung!
+  tpodcore:
+    aliases:
+    - tcore
+    description: TPoD-Core Verwaltung.
+  adminautomessage:
+    description: Sendet AutoMessages sofort.
+    permission: tpodcore.admin
+    usage: /adminautomessage [PvP]
+    permission-message: §cDazu hast du keine Berechtigung!
+  befehleregelnreload:
+    description: Lädt den integrierten Befehle/Regeln-Bereich neu.
+    permission: tpodcore.befehleregeln.reload
+    aliases:
+    - commandsreload
+  money:
+    permission: tpodcore.money
+    description: Zeigt deinen Münz-Kontostand an.
+  muenzen:
+    aliases:
+    - münzen
+    permission: tpodcore.money
+    description: Zeigt deinen Münz-Kontostand an.
+  pay:
+    permission: tpodcore.pay
+    description: Überweist ausschließlich Münzen an einen anderen Spieler.
+    usage: /pay <Spieler> <Betrag>
+  adminmuenzen:
+    aliases:
+    - adminmünzen
+    - admincoins
+    permission: tpodcore.admin
+    description: Verwaltet Münzen.
+    usage: /adminmünzen <give|take|set> <Spieler> <Betrag>
+    permission-message: §cDazu hast du keine Berechtigung!
+  admintp-taler:
+    permission: tpodcore.admin
+    description: Verwaltet TP-Taler.
+    usage: /admintp-taler <give|take|set> <Spieler> <Betrag>
+    permission-message: §cDazu hast du keine Berechtigung!
+    aliases:
+    - admintptokens
+  adminmoebeltokens:
+    aliases:
+    - adminmöbeltokens
+    - adminfurnituretokens
+    permission: tpodcore.admin
+    description: Verwaltet Möbeltokens.
+    usage: /adminmöbeltokens <give|take|set> <Spieler> <Betrag>
+    permission-message: §cDazu hast du keine Berechtigung!
+  spawn:
+    permission: tpodcore.spawn
+    description: Teleportiert dich zum Spawn.
+  tpa:
+    permission: tpodcore.tpa
+    description: Sendet eine Teleport-Anfrage.
+    usage: /tpa <Spieler>
+  tpahere:
+    permission: tpodcore.tpahere
+    description: Bittet einen Spieler, sich zu dir zu teleportieren.
+    usage: /tpahere <Spieler>
+  tpaccept:
+    permission: tpodcore.tpaccept
+    description: Akzeptiert eine Teleport-Anfrage.
+  tpdeny:
+    permission: tpodcore.tpaccept
+    description: Lehnt eine Teleport-Anfrage ab.
+  plotwelt:
+    description: Öffnet das Plotwelt-Menü.
+    aliases:
+    - plotworld
+  freebuild:
+    description: Farmwelt-Auswahl
+    usage: /freebuild
+    aliases:
+    - farmwelt
+  rtpsystem:
+    aliases:
+    - rtps
+    description: Verwaltung des integrierten RTP-Systems.
+    usage: /rtpsystem reload
+  afk:
+    permission: tpodcore.afk
+    description: Teleportiert dich auf den AFK-Server.
+  afkadmin:
+    permission: tpodcore.admin
+    description: Schaltet AFK-Admin-Bewegung um.
+    permission-message: §cDazu hast du keine Berechtigung!
+  fly:
+    aliases:
+    - fl
+    permission: tpodcore.fly
+    description: Schaltet den Flugmodus um.
+  modify:
+    description: Schaltet den WorldGuard-Modify-Modus um.
+    usage: /modify
+  gamemode:
+    aliases:
+    - gm
+    permission: minecraft.command.gamemode
+    description: Ändert deinen Spielmodus.
+  msg:
+    aliases:
+    - message
+    - tell
+    - w
+    - whisper
+    permission: tpodcore.msg
+    description: Sendet eine private Nachricht an einen Spieler.
+    usage: /msg <Spieler> <Nachricht>
+  reply:
+    aliases:
+    - r
+    permission: tpodcore.msg
+    description: Antwortet auf die letzte private Nachricht.
+    usage: /r <Nachricht>
+  chat:
+    aliases:
+    - chats
+    description: Öffnet die Chat-Einstellungen.
+  handelchat:
+    aliases:
+    - handelschat
+    - tradechat
+    description: Sendet eine Nachricht in den Handels Chat.
+    usage: /handelchat <Nachricht>
+  chatcolores:
+    description: Öffnet das Chatfarben-Menü.
+    aliases:
+    - chatfarben
+    - chatcolors
+  chatsmileys:
+    description: Öffnet das Chat-Smileys-Buch.
+  sign:
+    aliases:
+    - signieren
+    description: Signiert Items oder gibt Rang-Blumen.
+    usage: /sign [Text|remove|flower|help]
+  skull:
+    aliases:
+    - kopf
+    - head
+    description: Gibt dir den Kopf eines Spielers.
+    usage: /skull <Spielername>
+  cooldowns:
+    aliases:
+    - cd
+    - admincooldowns
+    description: Zeigt deine aktuellen Cooldowns.
+    usage: /cooldowns
+  skullvalue:
+    aliases:
+    - kopfvalue
+    - headvalue
+    description: Gibt dir einen Kopf anhand einer Minecraft-Heads-Value.
+    usage: /skullvalue <Value>
+  command:
+    aliases:
+    - commands
+    - befehl
+    - befehle
+    description: Öffnet das Befehlsbuch.
+    usage: /befehle [Seite|info <Befehl>]
+  regeln:
+    description: Zeigt die Server-Regeln.
+    aliases:
+    - rules
+  discord:
+    description: Discord-Verifizierung
+    usage: /discord [verify|unverify]
+  onlineshop:
+    description: Zeigt den Onlineshop-Link.
+  bug:
+    aliases:
+    - bugs
+    description: Zeigt Informationen zum Melden von Fehlern.
+  auction:
+    aliases:
+    - ah
+    - auktion
+    description: Öffnet das Auktionshaus.
+    usage: /auction
+  auctionexpired:
+    description: Interner Direktaufruf für verfallene eigene Auktionen.
+  bannersichern:
+    description: Sichert gemusterte Banner dauerhaft.
+    usage: /bannersichern
+  clearlag:
+    description: Startet den ClearLag oder zeigt Infos.
+    usage: /clearlag [next|reload]
+  tpodcorepvpjoin:
+    description: Interner PvP-Teleport für die AutoMessage.
+  fahrstuhl:
+    description: Fahrstuhl-Hauptbefehl.
+    usage: /fahrstuhl reload
+    aliases:
+    - fs
+    - lift
+  spielzeit:
+    aliases:
+    - playtime
+    - ot
+    description: Zeigt deine Spielzeit und die aktuelle Session.
+    usage: /playtime
+    permission: tpodcore.spielzeit
+    permission-message: §cDazu hast du keine Berechtigung!
+  friend:
+    aliases:
+    - f
+    description: Öffnet deine Freunde und verwaltet Freundschaftsanfragen.
+    usage: /friend [help|add|revoke|requested|accept|deny|requests|remove|list|online]
+      [Spieler]
+  admininvsee:
+    aliases:
+    - admininventar
+    description: Bearbeitet ab Admin das aktuelle Inventar eines Spielers.
+    usage: /admininvsee <Spielername>
+  enderchest:
+    aliases:
+    - ec
+    description: Öffnet ab Legend deine eigene Enderchest.
+    usage: /enderchest
+  adminenderchest:
+    aliases:
+    - adminec
+    description: Öffnet ab Admin die Enderchest eines Online-Spielers.
+    usage: /adminenderchest <Spielername>
+  help:
+    aliases:
+    - hilfe
+    description: Öffnet das TPoD-Hilfebuch.
+    usage: /help
+  list:
+    description: Zeigt die Spieler in deiner Welt und im gesamten Netzwerk.
+    usage: /list
+  feed:
+    description: Füllt deinen Hunger ab Hero vollständig auf.
+    usage: /feed
+  config:
+    aliases:
+    - settings
+    description: Öffnet deine Einstellungen.
+    usage: /config
+  nightvision:
+    aliases:
+    - nachtsicht
+    description: Schaltet dauerhafte Nachtsicht ab Platin um.
+    usage: /nightvision
+  glow:
+    description: Schaltet dauerhaftes Leuchten ab Legend um.
+    usage: /glow
+  report:
+    description: Meldet einen Spieler oder öffnet ab JrSupporter die Report-Übersicht.
+    usage: /report [Spieler|view <Nummer>|list [Seite]]
+  ban:
+    description: Öffnet ab Supporter den Bann-Dialog.
+    usage: /ban <Spieler>
+  mute:
+    description: Öffnet ab Supporter den Chatsperren-Dialog.
+    usage: /mute <Spieler>
+  unban:
+    description: Hebt ab Supporter eine Netzwerksperre auf.
+    usage: /unban <Spieler>
+  unmute:
+    description: Hebt ab Supporter eine Chatsperre auf.
+    usage: /unmute <Spieler>
+  history:
+    aliases:
+    - akte
+    description: Öffnet ab Supporter die Spielerakte.
+    usage: /history <Spieler>
+  chatclear:
+    description: Leert ab JrSupporter den Chat um mindestens 250 Zeilen.
+    usage: /chatclear
+  warn:
+    aliases:
+    - ermahnen
+    description: Öffnet ab Supporter eine Ermahnung.
+    usage: /warn <Spieler>
+  repair:
+    aliases:
+    - fix
+    description: Repariert einen beschädigten Gegenstand über ein Menü.
+    usage: /repair
+  ignore:
+    description: Ignoriert einen Spieler oder zeigt die Ignorierliste.
+    usage: /ignore [Spieler]
+  ignorelist:
+    description: Zeigt deine Ignorierliste.
+    usage: /ignorelist
+  unignore:
+    description: Entfernt einen Spieler aus deiner Ignorierliste.
+    usage: /unignore <Spieler>
+  teamchat:
+    aliases:
+    - tc
+    description: Teamchat ab JrSupporter.
+    usage: /teamchat <Nachricht>
+  vanish:
+    aliases:
+    - v
+    description: Schaltet Vanish ab JrSupporter um.
+    usage: /vanish
+  teamlist:
+    description: Listet alle Teammitglieder ab JrSupporter auf.
+    usage: /teamlist
+  werbung:
+    description: Verwaltet Twitch-Werbung ab Streamer.
+    usage: /werbung <broadcast|link|description>
+  streamermode:
+    description: Schaltet ab Streamer den Streamermode um.
+    usage: /streamermode
+  usershop:
+    description: Usershop Wiki
+    usage: /usershop
+  support:
+    description: Hilfe und Kontakt zum Support.
+    usage: /support
+  vote:
+    description: Öffnet das Vote-System.
+    usage: /vote
+    aliases:
+    - votegui
+    - vgui
+    - voteurl
+    - vurl
+  voteshop:
+    description: Öffnet die Vote-Shop-Übersicht.
+    usage: /voteshop
+    aliases:
+    - vshop
+  adminvote:
+    description: Verwaltet das Vote-System.
+    usage: /adminvote
+    aliases:
+    - adminvotesystem
+  crate:
+    description: Öffnet deine Crates, Gewinne und Wunschliste.
+    usage: /crate
+    aliases:
+    - crates
+  admincrate:
+    description: Verwaltet Crate-Schlüssel und Crate-Einstellungen.
+    usage: /admincrate
+    aliases:
+    - admincrates
+  specialitem:
+    description: Verwaltet die Spezialitems.
+    aliases:
+    - si
+  verzauberermenü:
+    description: Öffnet den Verzauberer.
+  booster:
+    description: Dein Booster-Bomben-Konto
+    usage: /booster
+  versicherung:
+    description: Öffnet deine Todesversicherung.
+    aliases:
+    - versichung
+  adminversicherung:
+    description: Verwaltet die Schilder der Todesversicherung.
+  pvp:
+    description: Teleportiert dich zur PvP-Lobby.
+    usage: /pvp
+  wiki:
+    description: Öffnet den Link zur TPoD-Wiki.
+    usage: /wiki
+  plugins:
+    description: Informationen über die öffentlichen Plugins.
+    usage: /plugins
+    aliases:
+    - pl
+  adminplugins:
+    description: Zeigt die tatsächlich installierten Plugins.
+    usage: /adminplugins
+  trash:
+    description: Öffnet deinen Mülleimer.
+    usage: /trash
+    aliases:
+    - müll
+    - mülleimer
+  pet:
+    description: Haustiere, Vorschau und passive Effekte.
+    usage: /pet
+    aliases:
+    - pets
+    - haustiere
+    - haustier
+  adminpet:
+    description: Haustiere freischalten.
+    usage: /adminpet give [Spieler] <Haustier|all>
+  furniture:
+    description: Möbelübersicht
+    aliases:
+    - möbel
+  chatmute:
+    description: Allgemeinen Chat aktivieren oder deaktivieren
+  adminfurniture:
+    description: Möbel und Ausstellungsstücke verwalten
+    aliases:
+    - adminmöbel
+  sit:
+    description: Ab Hero auf einen festen Block setzen
+    usage: /sit
+  store:
+    description: TP-Taler Shop
+    usage: /store
+    aliases:
+    - shop
+  workbench:
+    description: workbench
+    usage: /workbench
+    aliases:
+    - wb
+  anvil:
+    description: anvil
+    usage: /anvil
+    aliases: []
+  stonecutter:
+    description: stonecutter
+    usage: /stonecutter
+    aliases: []
+  smithingtable:
+    description: smithingtable
+    usage: /smithingtable
+    aliases: []
+  hat:
+    description: hat
+    usage: /hat
+    aliases: []
+  gg:
+    description: gg
+    usage: /gg
+    aliases: []
+  enchants:
+    description: enchants
+    usage: /enchants
+    aliases:
+    - enchats
+  speed:
+    description: speed
+    usage: /speed
+    aliases: []
+  ping:
+    description: ping
+    usage: /ping
+    aliases: []
+  top:
+    description: top
+    usage: /top
+    aliases:
+    - bestenliste
+  testmessage:
+    description: testmessage
+    usage: /testmessage
+    aliases: []
+  youtube:
+    description: youtube
+    usage: /youtube
+    aliases: []
+  tiktok:
+    description: tiktok
+    usage: /tiktok
+    aliases: []
+  instagram:
+    description: instagram
+    usage: /instagram
+    aliases: []
+  whatsapp:
+    description: whatsapp
+    usage: /whatsapp
+    aliases: []
+  homepage:
+    description: homepage
+    usage: /homepage
+    aliases: []
+  website:
+    description: website
+    usage: /website
+    aliases: []
+  warp:
+    description: warp
+    usage: /warp
+    aliases:
+    - warplist
+    - warps
+    - citybuild
+    - cb
+  home:
+    description: Homes
+    usage: /home [Name]
+    aliases:
+    - homes
+    - homelist
+  sethome:
+    description: Home setzen
+    usage: /sethome <Name>
+  delhome:
+    description: Home löschen
+    usage: /delhome <Name>
+  adminnpc:
+    description: TPoD NPCs
+    usage: /adminnpc
+    permission: tpodcore.npc.admin
+permissions:
+  tpodcore.profil:
+    description: Erlaubt das Öffnen von Spielerprofilen.
+    default: true
+  tpodcore.adminrang:
+    default: false
+  group.op:
+    description: Interne LuckPerms-Gruppe fuer Inhaber.
+    default: false
+    children:
+      signsystem.flower: true
+      signsystem.flower.cooldown.bypass: true
+      tpodcore.internal.flower.weekly.op-only: true
+  tpodcore.player:
+    description: Grundrechte fuer normale Spieler.
+    default: true
+    children:
+      tpodcore.money: true
+      tpodcore.pay: true
+      tpodcore.spawn: true
+      tpodcore.tpa: true
+      tpodcore.tpahere: true
+      tpodcore.tpaccept: true
+      tpodcore.afk: true
+      tpodcore.msg: true
+      rtpsystem.use: true
+      fahrstuhl.create: true
+      fahrstuhl.use: true
+      signsystem.use: true
+      tpodcore.portal.*: true
+  tpodcore.admin:
+    description: Alle TPoD-Core-Adminfunktionen plus Spielerrechte.
+    default: false
+    children:
+      tpodcore.player: true
+      tpodcore.reload: true
+      tpodcore.befehleregeln.reload: true
+      tpodcore.adminautomessage: true
+      tpodcore.adminmuenzen: true
+      tpodcore.admintp-taler: true
+      tpodcore.adminmoebeltokens: true
+      tpodcore.afk.admin: true
+      tpodcore.fly: true
+      minecraft.command.gamemode: true
+      tpodcore.chat.bypass.duplicate: true
+      tpodcore.chat.bypass.generalcooldown: true
+      tpodcore.chat.bypass.tradecooldown: true
+      signsystem.flower: true
+      clearlag.admin: true
+      rtpsystem.reload: true
+      tpodcore.holograms.admin: true
+      tpodcore.portals.admin: true
+      fahrstuhl.reload: true
+      fahrstuhl.jumppad.create: true
+      tpodcore.adminrang: true
+      tpodcore.maintenance.admin: true
+  tpodcore.all:
+    description: Vollzugriff auf alle TPoD-Core-Funktionen.
+    default: false
+    children:
+      tpodcore.admin: true
+      tpodcore.chatcolor.*: true
+      signsystem.customtext: true
+      signsystem.color: true
+      signsystem.remove: true
+      signsystem.cooldown.bypass: true
+      signsystem.flower.cooldown.bypass: true
+  fahrstuhl.create:
+    description: Erlaubt das Erstellen von Aufzügen.
+    default: true
+  fahrstuhl.use:
+    description: Erlaubt die Benutzung von Aufzügen.
+    default: true
+  fahrstuhl.reload:
+    description: Erlaubt /fahrstuhl reload.
+    default: op
+  fahrstuhl.jumppad.create:
+    description: Erlaubt das Erstellen von JumpPads mit der Steinaxt.
+    default: op
+  tpodcore.reload:
+    description: Erlaubt /tpodcore reload.
+    default: op
+  tpodcore.befehleregeln.reload:
+    description: Erlaubt /befehleregelnreload.
+    default: op
+  tpodcore.adminautomessage:
+    description: Erlaubt /adminautomessage.
+    default: false
+  tpodcore.money:
+    description: Erlaubt /money und /münzen.
+    default: true
+  tpodcore.pay:
+    description: Erlaubt /pay.
+    default: true
+  tpodcore.adminmuenzen:
+    description: Erlaubt die Münzen-Administration.
+    default: false
+  tpodcore.admintp-taler:
+    description: Erlaubt die TP-Taler-Administration.
+    default: false
+  tpodcore.adminmoebeltokens:
+    description: Erlaubt die Möbeltoken-Administration.
+    default: false
+  tpodcore.spawn:
+    default: true
+  tpodcore.tpa:
+    default: true
+  tpodcore.tpahere:
+    default: true
+  tpodcore.tpaccept:
+    default: true
+  tpodcore.afk:
+    default: true
+  tpodcore.afk.admin:
+    default: op
+  tpodcore.fly:
+    default: op
+  tpodcore.msg:
+    default: true
+  tpodcore.chat.bypass.duplicate:
+    default: op
+  tpodcore.chat.bypass.generalcooldown:
+    default: op
+  tpodcore.chat.bypass.tradecooldown:
+    default: op
+  tpodcore.chatcolor.*:
+    description: Zugriff auf alle ChatColor-Codes.
+    default: false
+    children:
+      tpodcore.chatcolor.0: true
+      tpodcore.chatcolor.1: true
+      tpodcore.chatcolor.2: true
+      tpodcore.chatcolor.3: true
+      tpodcore.chatcolor.4: true
+      tpodcore.chatcolor.5: true
+      tpodcore.chatcolor.6: true
+      tpodcore.chatcolor.7: true
+      tpodcore.chatcolor.8: true
+      tpodcore.chatcolor.9: true
+      tpodcore.chatcolor.a: true
+      tpodcore.chatcolor.b: true
+      tpodcore.chatcolor.c: true
+      tpodcore.chatcolor.d: true
+      tpodcore.chatcolor.e: true
+      tpodcore.chatcolor.f: true
+      tpodcore.chatcolor.l: true
+      tpodcore.chatcolor.m: true
+      tpodcore.chatcolor.n: true
+      tpodcore.chatcolor.o: true
+      tpodcore.chatcolor.r: true
+      tpodcore.chatcolor.g: true
+      tpodcore.chatcolor.h: true
+      tpodcore.chatcolor.i: true
+      tpodcore.chatcolor.j: true
+      tpodcore.chatcolor.p: true
+      tpodcore.chatcolor.q: true
+  tpodcore.chatcolor.0:
+    default: false
+  tpodcore.chatcolor.1:
+    default: false
+  tpodcore.chatcolor.2:
+    default: false
+  tpodcore.chatcolor.3:
+    default: false
+  tpodcore.chatcolor.4:
+    default: false
+  tpodcore.chatcolor.5:
+    default: false
+  tpodcore.chatcolor.6:
+    default: false
+  tpodcore.chatcolor.7:
+    default: false
+  tpodcore.chatcolor.8:
+    default: false
+  tpodcore.chatcolor.9:
+    default: false
+  tpodcore.chatcolor.a:
+    default: false
+  tpodcore.chatcolor.b:
+    default: false
+  tpodcore.chatcolor.c:
+    default: false
+  tpodcore.chatcolor.d:
+    default: false
+  tpodcore.chatcolor.e:
+    default: false
+  tpodcore.chatcolor.f:
+    default: false
+  tpodcore.chatcolor.l:
+    default: false
+  tpodcore.chatcolor.m:
+    default: false
+  tpodcore.chatcolor.n:
+    default: false
+  tpodcore.chatcolor.o:
+    default: false
+  tpodcore.chatcolor.r:
+    default: false
+  tpodcore.chatcolor.g:
+    default: false
+  tpodcore.chatcolor.h:
+    default: false
+  tpodcore.chatcolor.i:
+    default: false
+  tpodcore.chatcolor.j:
+    default: false
+  tpodcore.chatcolor.p:
+    default: false
+  tpodcore.chatcolor.q:
+    default: false
+  signsystem.use:
+    description: Erlaubt das normale Signieren von Items.
+    default: false
+  signsystem.customtext:
+    description: Erlaubt eigenen Text unter der Signatur.
+    default: false
+  signsystem.color:
+    description: Erlaubt Farbcodes im eigenen Signaturtext.
+    default: false
+  signsystem.remove:
+    description: Erlaubt das Entfernen normaler Signaturen.
+    default: false
+  signsystem.cooldown.bypass:
+    description: Umgeht den normalen Sign-Cooldown.
+    default: false
+  signsystem.flower:
+    description: Erlaubt /sign flower. Die Rang-Blume wird automatisch über den LuckPerms-Rang
+      bestimmt.
+    default: op
+  signsystem.flower.cooldown.bypass:
+    description: Umgeht den wöchentlichen Blumen-Cooldown.
+    default: false
+  clearlag.admin:
+    default: op
+  rtpsystem.use:
+    description: Erlaubt die Nutzung des integrierten RTP-Systems.
+    default: true
+  rtpsystem.reload:
+    description: Erlaubt /rtpsystem reload.
+    default: op
+  tpodcore.holograms.admin:
+    default: op
+  tpodcore.portal.*:
+    description: Erlaubt alle normalen Portal-Ziele.
+    default: true
+  tpodcore.portals.admin:
+    default: op
+  tpodcore.tab.rankcolor:
+    default: false
+  tpodcore.maintenance.admin:
+    default: false
+  tpodcore.maintenance.bypass:
+    default: op
+  tpodcore.spielzeit:
+    description: Erlaubt die Spielzeitanzeige.
+    default: true
+  tpodcore.npc.admin:
+    default: false

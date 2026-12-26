@@ -1,0 +1,24 @@
+package de.maxzwo.tpodcore;
+import java.util.*;import java.util.concurrent.*;import java.lang.reflect.Array;
+/** Position-scoped outgoing masks; no mutation of shared packet instances. */
+public final class SignalMask541 {
+ record Pos(UUID world,int x,int y,int z){}
+ static final Map<Pos,Object> masks=new ConcurrentHashMap<>();static final Set<String> pending=ConcurrentHashMap.newKeySet();static Object owner,manager,listener;
+ static Object c(Object o,String m,Object...a)throws Exception{return Settings503.call(o,m,a);}
+ static int n(Object o,String m)throws Exception{return ((Number)c(o,m)).intValue();}
+ static UUID world(Object p)throws Exception{return (UUID)c(c(p,"getWorld"),"getUID");}
+ static Pos pos(Object b)throws Exception{return new Pos((UUID)c(c(b,"getWorld"),"getUID"),n(b,"getX"),n(b,"getY"),n(b,"getZ"));}
+ static void begin(Object b,String data)throws Exception{Object bd=Settings503.stat("org.bukkit.Bukkit","createBlockData",data);Object wrapped=Settings503.stat("com.comphenix.protocol.wrappers.WrappedBlockData","createData",bd);masks.put(pos(b),wrapped);}
+ static void end(Object b)throws Exception{masks.remove(pos(b));}
+ static boolean chunk(UUID w,int x,int z){return masks.keySet().stream().anyMatch(p->p.world.equals(w)&&(p.x>>4)==x&&(p.z>>4)==z);}
+ static void later(Runnable r,long ticks)throws Exception{c(Settings503.stat("org.bukkit.Bukkit","getScheduler"),"runTaskLater",owner,r,ticks);}
+ static void resend(Object p,UUID expected,int x,int z,String key){try{if(!Boolean.TRUE.equals(c(p,"isOnline"))||!world(p).equals(expected)){pending.remove(key);return;}UUID w=world(p);if(chunk(w,x,z)){later(()->resend(p,w,x,z,key),2L);return;}pending.remove(key);c(c(p,"getWorld"),"refreshChunk",x,z);}catch(Exception ex){pending.remove(key);PlayerSystems479.error(ex);}}
+ public static void packet(Object e){try{
+  if(masks.isEmpty())return;Object p=c(e,"getPlayer"),packet=c(e,"getPacket"),type=c(e,"getPacketType");UUID w=world(p);String name=type.toString();
+  if(name.contains("MAP_CHUNK")){Object ints=c(packet,"getIntegers");int x=((Number)c(ints,"read",0)).intValue(),z=((Number)c(ints,"read",1)).intValue();if(chunk(w,x,z)){c(e,"setCancelled",true);String key=c(p,"getUniqueId")+":"+w+":"+x+":"+z;if(pending.add(key))later(()->{try{if(!world(p).equals(w)){pending.remove(key);return;}resend(p,w,x,z,key);}catch(Exception ex){pending.remove(key);PlayerSystems479.error(ex);}},2L);}return;}
+  if(name.contains("MULTI_BLOCK_CHANGE")){Object section=c(c(packet,"getSectionPositions"),"read",0);int sx=n(section,"getX"),sy=n(section,"getY"),sz=n(section,"getZ");short[] indices=(short[])c(c(packet,"getShortArrays"),"read",0);Object data=c(c(packet,"getBlockDataArrays"),"read",0),copy=null;for(int i=0;i<indices.length;i++){int v=indices[i]&4095;Object replacement=masks.get(new Pos(w,(sx<<4)|((v>>8)&15),(sy<<4)|(v&15),(sz<<4)|((v>>4)&15)));if(replacement!=null){if(copy==null){copy=Packets526.copy(packet,type);Object old=c(c(copy,"getBlockDataArrays"),"read",0);data=Array.newInstance(old.getClass().getComponentType(),Array.getLength(old));System.arraycopy(old,0,data,0,Array.getLength(old));}Array.set(data,i,replacement);}}if(copy!=null){c(c(copy,"getBlockDataArrays"),"write",0,data);c(e,"setPacket",copy);}return;}
+  Object at=c(c(packet,"getBlockPositionModifier"),"read",0);Object replacement=masks.get(new Pos(w,n(at,"getX"),n(at,"getY"),n(at,"getZ")));if(replacement!=null){Object copy=Packets526.copy(packet,type);c(c(copy,"getBlockData"),"write",0,replacement);c(e,"setPacket",copy);}
+ }catch(Exception ex){PlayerSystems479.error(ex);}}
+ public static void install(Object core)throws Exception{if(listener!=null)return;owner=core;manager=Settings503.stat("com.comphenix.protocol.ProtocolLibrary","getProtocolManager");Class<?> type=Class.forName("com.comphenix.protocol.PacketType$Play$Server");List<Object>types=new ArrayList<>();for(String name:List.of("BLOCK_CHANGE","MULTI_BLOCK_CHANGE","MAP_CHUNK"))types.add(type.getField(name).get(null));Object b=Settings503.stat("com.comphenix.protocol.events.ListeningWhitelist","newBuilder");c(b,"types",types);Object whitelist=c(b,"build"),empty=Class.forName("com.comphenix.protocol.events.ListeningWhitelist").getField("EMPTY_WHITELIST").get(null);listener=PlayerSystems479.proxy("com.comphenix.protocol.events.PacketListener",(p,m,a)->{switch(m.getName()){case "getPlugin":return owner;case "getSendingWhitelist":return whitelist;case "getReceivingWhitelist":return empty;case "onPacketSending":packet(a[0]);return null;case "onPacketReceiving":return null;default:return PlayerSystems479.objectMethod(p,m,a);}});c(manager,"addPacketListener",listener);}
+ public static void stop(){try{if(listener!=null)c(manager,"removePacketListener",listener);}catch(Exception ex){PlayerSystems479.error(ex);}listener=null;masks.clear();pending.clear();}
+}

@@ -1,0 +1,6 @@
+package de.maxzwo.tpodcore;
+import org.bukkit.*;import org.bukkit.entity.*;import org.bukkit.inventory.*;import org.bukkit.persistence.*;
+final class BarrierView614 {
+ static boolean tool(ItemStack i){return i!=null&&i.hasItemMeta()&&"barrier".equals(i.getItemMeta().getPersistentDataContainer().get(new NamespacedKey("specialitems","utility_type"),PersistentDataType.STRING));}
+ static void tick(){for(Player p:Bukkit.getOnlinePlayers()){boolean held=false;for(ItemStack i:p.getInventory().getContents())if(tool(i)){if(i.getType()!=Material.RED_STAINED_GLASS)i.setType(Material.RED_STAINED_GLASS);var m=i.getItemMeta();m.setItemModel(NamespacedKey.minecraft("red_stained_glass"));i.setItemMeta(m);}held=tool(p.getInventory().getItemInMainHand())||tool(p.getInventory().getItemInOffHand());if(!held)continue;Location eye=p.getEyeLocation();int x=eye.getBlockX(),y=eye.getBlockY(),z=eye.getBlockZ();for(int dx=-6;dx<=6;dx++)for(int dy=-4;dy<=4;dy++)for(int dz=-6;dz<=6;dz++){if(dx*dx+dy*dy+dz*dz>49)continue;int by=y+dy;if(by<p.getWorld().getMinHeight()||by>=p.getWorld().getMaxHeight()||!p.getWorld().isChunkLoaded((x+dx)>>4,(z+dz)>>4))continue;if(p.getWorld().getBlockAt(x+dx,by,z+dz).getType()==Material.BARRIER)p.spawnParticle(Particle.BLOCK_MARKER,x+dx+.5,by+.5,z+dz+.5,1,0,0,0,0,Material.BARRIER.createBlockData());}}}
+}

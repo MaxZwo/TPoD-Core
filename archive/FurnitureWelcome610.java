@@ -1,0 +1,11 @@
+package de.maxzwo.tpodcore;
+import org.bukkit.*;import org.bukkit.entity.*;import org.bukkit.event.*;import org.bukkit.event.world.*;import org.bukkit.plugin.java.JavaPlugin;import org.joml.*;
+/** Persistent identity, transient display: one welcome hologram per furniture world. */
+final class FurnitureWelcome610 implements Listener{
+ static final java.util.Map<java.util.UUID,TextDisplay> active=new java.util.HashMap<>();static JavaPlugin plugin;static FurnitureWelcome610 listener;static final String TAG="tpod_furniture_welcome610";
+ static String content(){return "&eWillkommen im Möbelhaus\n&fHier kannst du alle &#5645BCTPoD Möbel &fim Detail\n&fanschauen und auch direkt mit\n&fnach Hause nehmen.";}
+ static void spawn(World world){if(!world.getName().equalsIgnoreCase("Ikea"))return;TextDisplay current=active.get(world.getUID());if(current!=null&&current.isValid()){current.text(SpecialRewards576.text(content()));return;}world.getChunkAt(0,0).load();for(Entity entity:world.getEntities())if(entity.getScoreboardTags().contains(TAG))entity.remove();TextDisplay created=world.spawn(new Location(world,.5,65.025,4),TextDisplay.class,e->{e.setPersistent(false);e.setInvulnerable(true);e.setGravity(false);e.setBillboard(Display.Billboard.CENTER);e.setDefaultBackground(false);e.setShadowed(true);e.setLineWidth(350);e.setAlignment(TextDisplay.TextAlignment.CENTER);e.text(SpecialRewards576.text(content()));e.addScoreboardTag(TAG);});active.put(world.getUID(),created);}
+ static void install(JavaPlugin p){plugin=p;listener=new FurnitureWelcome610();Bukkit.getPluginManager().registerEvents(listener,p);for(World world:Bukkit.getWorlds())spawn(world);Bukkit.getScheduler().runTaskTimer(p,()->{for(World world:Bukkit.getWorlds())if(world.getName().equalsIgnoreCase("Ikea")&&world.getEntitiesByClass(TextDisplay.class).stream().noneMatch(e->e.getScoreboardTags().contains(TAG)))spawn(world);},100,100);}
+ @EventHandler public void load(WorldLoadEvent e){spawn(e.getWorld());}
+ static void close(){for(World world:Bukkit.getWorlds())for(Entity entity:world.getEntities())if(entity.getScoreboardTags().contains(TAG))entity.remove();if(listener!=null)HandlerList.unregisterAll(listener);active.clear();listener=null;plugin=null;}
+}

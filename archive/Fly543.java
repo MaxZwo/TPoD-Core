@@ -1,0 +1,5 @@
+package de.maxzwo.tpodcore;
+import java.util.*;
+public final class Fly543 {
+ public static boolean track(Object core,Object event){try{String command=Settings503.call(event,"getMessage").toString().substring(1).split("\\s+",2)[0].toLowerCase(Locale.ROOT);command=command.substring(command.lastIndexOf(':')+1);if(!command.equals("fly"))return false;if(Boolean.TRUE.equals(Settings503.call(event,"isCancelled")))return true;Object p=Settings503.call(event,"getPlayer"),world=Settings503.call(p,"getWorld");boolean before=Boolean.TRUE.equals(Settings503.call(p,"getAllowFlight"));Settings503.call(Settings503.stat("org.bukkit.Bukkit","getScheduler"),"runTaskLater",core,(Runnable)()->{try{if(!Boolean.TRUE.equals(Settings503.call(p,"isOnline"))||!world.equals(Settings503.call(p,"getWorld")))return;boolean after=Boolean.TRUE.equals(Settings503.call(p,"getAllowFlight"));if(before==after)return;Settings503.call(p,"sendActionBar",Format532.legacy("&eFlugmodus &8» "+(after?"&a&oAktiviert":"&c&oDeaktiviert")));}catch(Exception ex){PlayerSystems479.error(ex);}},2L);return true;}catch(Exception ex){PlayerSystems479.error(ex);return true;}}
+}

@@ -1,0 +1,26 @@
+package de.maxzwo.tpodcore;
+import java.util.*;import com.google.gson.*;
+import github.scarsz.discordsrv.dependencies.jda.api.Permission;
+import github.scarsz.discordsrv.dependencies.jda.api.entities.*;
+import github.scarsz.discordsrv.dependencies.jda.api.exceptions.ErrorResponseException;
+import github.scarsz.discordsrv.dependencies.jda.api.utils.data.DataArray;
+import github.scarsz.discordsrv.dependencies.jda.internal.requests.*;
+import github.scarsz.discordsrv.dependencies.okhttp3.RequestBody;
+final class DiscordSync647 {
+ static final List<String> ANNOUNCEMENTS=List.of("1565032372183765132","1565032674081382673","1565032738837499915","1565032779362738347");
+ static final List<String> MARKET=List.of("trade","shops","events","prices","media");
+ static String error(Throwable ex){for(Throwable t=ex;t!=null;t=t.getCause())if(t instanceof ErrorResponseException e)return "Discord "+e.getErrorCode()+" / "+e.getErrorResponse().name()+": "+e.getMeaning();return ex.getClass().getSimpleName();}
+ static JsonArray bootstrap(String everyone,String bot,long owned){long basic=(1L<<10)|(1L<<11)|(1L<<16)|(1L<<14)|(1L<<28)|(1L<<4);JsonArray out=new JsonArray();out.add(DiscordCommunity644.allow(everyone,0,0,(1L<<10)|(1L<<11)));out.add(DiscordCommunity644.allow(bot,1,owned&basic,0));return out;}
+ static JsonArray bootstrap(Guild guild){return bootstrap(guild.getId(),guild.getSelfMember().getId(),Permission.getRaw(guild.getSelfMember().getPermissions()));}
+ static void hoist(DiscordBridge640 bridge){if(!Discord640.config.getBoolean("ranks.show-separately",true))return;for(String id:new HashSet<>(bridge.roles.values())){Role role=bridge.guild.getRoleById(id);if(role==null||role.isHoisted())continue;try{role.getManager().setHoisted(true).reason("TPoD: Minecraft-Ränge getrennt in der Mitgliederliste anzeigen").complete();}catch(Exception ex){bridge.warn("TPoD Rang-Anzeige "+role.getName()+": "+error(ex));}}}
+ static JsonArray positions(Map<String,String> ids){JsonArray out=new JsonArray();int position=0;for(String key:MARKET){String id=ids.get(key);if(id!=null&&id.matches("[0-9]{15,22}")){JsonObject item=new JsonObject();item.addProperty("id",id);item.addProperty("position",position);out.add(item);}position++;}return out;}
+ static void order(DiscordBoards646 boards){Map<String,String> ids=new LinkedHashMap<>();for(String key:MARKET){String id=Discord640.config.getString("boards."+key+".channel-id","");if(id.isBlank())id=boards.bridge.state.getString("community646.boards."+key+".channel","");ids.put(key,id);}JsonArray out=positions(ids);if(out.isEmpty())return;String key="community647.market-order";String hash=out.toString();if(hash.equals(boards.bridge.state.getString(key)))return;new RestActionImpl<Void>(boards.bridge.attached,Route.patch("guilds/{guild_id}/channels").compile(boards.bridge.guildId)){
+   @Override protected RequestBody finalizeData(){return getRequestBody(DataArray.fromJson(out.toString()));}
+  }.complete();boards.bridge.state.set(key,hash);boards.bridge.save();}
+ static void announcements(DiscordBoards646 boards){if(!Discord640.config.getBoolean("announcements.enabled",true))return;var guard=boards.guard;List<String> ids=Discord640.config.getStringList("announcements.channel-ids");if(ids.isEmpty())ids=ANNOUNCEMENTS;if(!boards.bridge.guild.getFeatures().contains("NEWS")){guard.warn("feature","TPoD Ankündigungskanäle: Community-/NEWS-Funktion ist noch nicht freigegeben.");return;}guard.clear("feature");
+ JsonObject guild;try{guild=boards.community.rest(Route.get("guilds/{guild_id}"),null,boards.bridge.guildId);guard.clear("guild");}catch(Exception ex){guard.warn("guild","TPoD Ankündigungskanäle: Community-Zuordnung konnte nicht gelesen werden ("+error(ex)+"). Kanaltypen bleiben bis zur Prüfung erhalten.");return;}
+ Map<String,String> protectedChannels=DiscordGuard649.textOnly(guild);guard.context(protectedChannels.toString()+Permission.getRaw(boards.bridge.guild.getSelfMember().getPermissions()));long now=System.currentTimeMillis();
+ for(String id:ids){if(!id.matches("[0-9]{15,22}"))continue;if(protectedChannels.containsKey(id)){guard.warn(id,"TPoD Ankündigungskanal "+id+": ist als Community-Pflichtkanal für "+protectedChannels.get(id)+" zugeordnet und bleibt Textkanal. Für die Umstellung zuerst in Discord unter Servereinstellungen > Community > Übersicht einen anderen passenden Textkanal zuordnen.");continue;}if(!guard.due(id,now))continue;
+ try{JsonObject channel=boards.community.control.channel(id);int type=channel.get("type").getAsInt();if(type==5){guard.clear(id);continue;}if(type!=0)throw new IllegalStateException("Ankündigungen benötigen einen Textkanal");String key="community647.announcements.original."+id;if(!boards.bridge.state.contains(key)){boards.bridge.state.set(key,channel.toString());boards.bridge.save();}JsonObject update=new JsonObject();update.addProperty("type",5);boards.community.rest(Route.patch("channels/{channel_id}"),update,id);guard.clear(id);}catch(Exception ex){guard.failed(id,now,DiscordGuard649.code(ex));guard.warn(id,"TPoD Ankündigungskanal "+id+": "+error(ex)+(DiscordGuard649.code(ex)==50086?". Community-Pflichtzuordnung in den Discord-Servereinstellungen prüfen; keine automatische Neuzuordnung.":""));}}
+ }
+}

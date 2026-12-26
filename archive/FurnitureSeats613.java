@@ -1,0 +1,19 @@
+package de.maxzwo.tpodcore;
+import java.util.*;import org.bukkit.*;import org.bukkit.entity.*;import org.bukkit.event.*;import org.bukkit.event.entity.*;import org.bukkit.event.player.*;import org.bukkit.plugin.java.JavaPlugin;
+final class FurnitureSeats613 implements Listener{
+ static final Map<UUID,ArmorStand> seats=new HashMap<>();static FurnitureSeats613 listener;static final Map<UUID,UUID>parents=new HashMap<>();
+ static boolean seatType(String id){return id.contains("chair")||id.contains("bench")||id.contains("sofa")||id.contains("stool")||id.contains("toilet")&&!id.contains("paper");}
+ static double seatHeight(String id){return id.equals("gaming/gaming_chair")?.83125:id.contains("toilet")?.5:id.contains("sofa")?.45:id.contains("bench")?.5:.55;}
+ static boolean binType(String id){return id.contains("dustbin")||id.contains("waste_bin")||id.contains("trash_can");}
+ static UUID seatKey(UUID furniture,int side){return side==0?furniture:UUID.nameUUIDFromBytes((furniture+"#seat"+side).getBytes(java.nio.charset.StandardCharsets.UTF_8));}
+ static Location seatPoint(Furniture611.Placed a,int side){double scale=Furniture611.scale(Furniture611.catalog.get(a.type));Location at=a.at().clone().add(0,seatHeight(a.type)*scale+.05,0);if(a.type.equals("summer/red_sofa")){double localX=side==0?-1:0;double angle=Math.toRadians(a.yaw+180);at.add(localX*Math.cos(angle)*scale,0,localX*Math.sin(angle)*scale);}return at;}
+ static boolean use(Player p,Furniture611.Placed a){return use(p,a,p.getLocation());}
+ static boolean use(Player p,Furniture611.Placed a,Location click){if(binType(a.type)){Features607.open(p);p.playSound(p.getLocation(),"block.iron_trapdoor.open",1,1);return true;}if(!seatType(a.type))return false;if(p.isInsideVehicle())return true;int side=a.type.equals("summer/red_sofa")&&seatPoint(a,1).distanceSquared(click)<seatPoint(a,0).distanceSquared(click)?1:0;UUID key=seatKey(a.id,side);ArmorStand seat=seats.get(key);if(seat!=null&&seat.isValid()&&!seat.getPassengers().isEmpty()){occupied(p,seat.getPassengers().get(0));return true;}removeSeat(key);Location at=seatPoint(a,side);seat=at.getWorld().spawn(at,ArmorStand.class,e->{e.setVisible(false);e.setMarker(true);e.setGravity(false);e.setInvulnerable(true);e.setPersistent(false);e.setSmall(true);e.addScoreboardTag("tpod_furniture611");});seats.put(key,seat);parents.put(key,a.id);if(!seat.addPassenger(p))removeSeat(key);return true;}
+ static void occupied(Player p,Entity occupant){String name=occupant instanceof Player other?RankColor446.color(RankResolver314.resolve(other))+other.getName():"&7"+occupant.getName();p.sendActionBar(Pets608.text("&cAuf diesem Stuhl sitzt "+name+" &cbereits."));SpecialRewards576.no(p);}
+ static void removeSeat(UUID key){parents.remove(key);ArmorStand seat=seats.remove(key);if(seat!=null){seat.eject();seat.remove();}}
+ static void remove(UUID id){for(UUID key:new HashSet<>(seats.keySet()))if(key.equals(id)||id.equals(parents.get(key)))removeSeat(key);}
+ @EventHandler public void dismount(EntityDismountEvent e){if(!(e.getDismounted() instanceof ArmorStand seat)||!seats.containsValue(seat))return;if(Furniture611.plugin==null||!Furniture611.plugin.isEnabled())return;Bukkit.getScheduler().runTask(Furniture611.plugin,()->{if(seat.getPassengers().isEmpty())for(var v:new ArrayList<>(seats.entrySet()))if(v.getValue().equals(seat))removeSeat(v.getKey());});}
+ @EventHandler public void quit(PlayerQuitEvent e){for(var v:new ArrayList<>(seats.entrySet()))if(v.getValue().getPassengers().contains(e.getPlayer()))removeSeat(v.getKey());}
+ static void install(JavaPlugin p){listener=new FurnitureSeats613();Bukkit.getPluginManager().registerEvents(listener,p);}
+ static void close(){for(UUID id:new HashSet<>(seats.keySet()))removeSeat(id);parents.clear();if(listener!=null)HandlerList.unregisterAll(listener);listener=null;}
+}

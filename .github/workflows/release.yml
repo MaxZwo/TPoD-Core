@@ -1,0 +1,86 @@
+name: TPoD-Core Build und Release
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'resourcepack/**'
+      - 'build-base/**'
+      - 'pack.properties'
+      - '*.gradle.kts'
+      - '.github/workflows/release.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: core-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Basis und Ressourcenpaket vorbereiten
+        run: |
+          set -euo pipefail
+          base=build-base/TPoD-Core-1.0.669.jar
+          cat build-base/part0[0-3] > "$base"
+          echo "a178de09ea386d88b63541093f9bda858e944727015cb042d44461aeef3997e4  $base" | sha256sum -c -
+          pv=$(sed -n 's/^version=//p' pack.properties)
+          sha=$(sed -n 's/^sha1=//p' pack.properties)
+          [[ "$pv" =~ ^[0-9]+\.[0-9]+$ && "$sha" =~ ^[a-f0-9]{40}$ ]]
+          echo "$sha  resourcepack/TPoD-Ressourcenpaket-$pv.zip" | sha1sum -c -
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '26'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.9.4'
+      - run: gradle --no-daemon jar
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TPoD-Core
+          path: build/libs/TPoD-Core-*.jar
+          if-no-files-found: error
+  release:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: TPoD-Core
+          path: compiled
+      - name: Stabiles Release veröffentlichen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          v=$(awk '/^version:/{print $2}' src/main/resources/plugin.yml)
+          [[ "$v" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          if gh release view "v$v" >/dev/null 2>&1; then
+            echo "Release v$v existiert bereits."
+            exit 0
+          fi
+          pv=$(sed -n 's/^version=//p' pack.properties)
+          sha=$(sed -n 's/^sha1=//p' pack.properties)
+          pack="resourcepack/TPoD-Ressourcenpaket-$pv.zip"
+          jar="compiled/TPoD-Core-$v.jar"
+          if [[ "$v" == 1.0.669 ]]; then
+            jar="TPoD-Core-$v.jar"
+            cat build-base/part0[0-3] > "$jar"
+          fi
+          unzip -p "$jar" TPoD-Ressourcenpaket.zip | cmp - "$pack"
+          notes=$(awk -v v="$v" '/^## /{active=($2==v);next}active' CHANGELOG.md)
+          [[ -n "$notes" ]]
+          printf '%s\n\nRessourcenpaket %s · SHA1 `%s`\n' "$notes" "$pv" "$sha" > notes.md
+          gh release create "v$v" "$jar" "$pack" --target "$GITHUB_SHA" --latest --title "TPoD-Core v$v" --notes-file notes.md

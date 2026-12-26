@@ -1,0 +1,6 @@
+package de.maxzwo.tpodcore;
+import me.clip.placeholderapi.expansion.PlaceholderExpansion;import org.bukkit.OfflinePlayer;import java.util.Locale;
+public final class VoteExpansion550 extends PlaceholderExpansion{
+ public String getIdentifier(){return "VotingPlugin";}public String getAuthor(){return "maxzwo";}public String getVersion(){return "1.0.550";}public boolean persist(){return true;}
+ public String onRequest(OfflinePlayer player,String params){if(player==null||Vote550.store==null)return "0";try{String key=params.toLowerCase(Locale.ROOT);return switch(key){case "points","votepoints"->""+Vote550.store.points(player.getUniqueId());case "alltimetotal","total_alltime","total"->""+Vote550.store.total(player.getUniqueId(),"all");case "dailytotal","total_daily"->""+Vote550.store.total(player.getUniqueId(),"day");case "weeklytotal","total_weekly"->""+Vote550.store.total(player.getUniqueId(),"week");case "monthtotal","total_monthly","monthlytotal"->""+Vote550.store.total(player.getUniqueId(),"month");case "streak","dayvotestreak"->""+Vote550.store.streak(player.getUniqueId(),java.time.LocalDate.now(Vote550.ZONE),false);default->null;};}catch(Exception ex){Vote550.log(ex);return "0";}}
+}
