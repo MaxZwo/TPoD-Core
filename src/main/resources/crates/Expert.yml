@@ -1,0 +1,812 @@
+# TPoD-Core: Eigenständige Crate-Gewinne. Gewicht = relatives Losgewicht.
+name: '&cExpert Crate'
+enabled: true
+permission: ''
+cooldown-seconds: 0
+items:
+  expert_crate:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:red_shulker_box
+    count: 1
+    components:
+      minecraft:lore: '[{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"►
+        ",underlined:0b},{color:"yellow",italic:0b,text:"28 mögliche Gewinne"}],text:""}]'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"red",italic:0b,obfuscated:0b,strikethrough:0b,text:"Expert
+        Crate",underlined:0b}],text:""}'
+    schema_version: 1
+  diamond_pickaxe:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:diamond_pickaxe
+    count: 1
+    schema_version: 1
+  mystisch:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:light_blue_stained_glass_pane
+    count: 1
+    components:
+      minecraft:enchantment_glint_override: 1b
+      minecraft:custom_name: '{extra:[{bold:0b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"Mystisch",underlined:0b}],text:""}'
+    schema_version: 1
+  spawner:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:spawner
+    count: 1
+    schema_version: 1
+  light_gray_stained_glass_pane:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:light_gray_stained_glass_pane
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"-----------------",underlined:0b},{bold:1b,color:"dark_red",italic:0b,text:"×"},{bold:0b,color:"gray",italic:0b,text:"-----------------"}],text:""}'
+    schema_version: 1
+  legendr:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:orange_stained_glass_pane
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"gold",italic:0b,obfuscated:0b,strikethrough:0b,text:"Legendär",underlined:0b}],text:""}'
+    schema_version: 1
+  spawner_schwert:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:netherite_sword
+    count: 1
+    components:
+      minecraft:enchantments: '{"minecraft:fire_aspect":2,"minecraft:looting":5,"minecraft:mending":1,"minecraft:sharpness":7,"minecraft:sweeping_edge":5,"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"dark_red",italic:0b,obfuscated:0b,strikethrough:0b,text:"Spawner
+        ",underlined:0b},{bold:1b,color:"red",italic:0b,text:"Schwert"}],text:""}'
+    schema_version: 1
+  monster_hunter:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:crossbow
+    count: 1
+    components:
+      minecraft:enchantments: '{"minecraft:multishot":1,"minecraft:piercing":6,"minecraft:quick_charge":4}'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"dark_red",italic:0b,obfuscated:0b,strikethrough:0b,text:"Monster
+        ",underlined:0b},{bold:1b,color:"red",italic:0b,text:"Hunter"}],text:""}'
+    schema_version: 1
+  tpod_rucksack:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:cyan_shulker_box
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"gray",extra:[{italic:0b,text:" "},{color:"dark_aqua",italic:0b,text:"TPoD"},{italic:0b,text:"
+        "},{color:"gray",italic:0b,text:"am"},{color:"dark_aqua",italic:0b,text:"
+        "},{color:"aqua",italic:0b,text:"25.09.2025"}],italic:0b,text:"Signiert von"}]'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"dark_aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"TPoD
+        ",underlined:0b},{bold:1b,color:"white",italic:0b,text:"Rucksack"}],text:""}'
+    schema_version: 1
+  bergstiefel:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:leather_boots
+    count: 1
+    components:
+      minecraft:enchantments: '{"minecraft:feather_falling":7,"minecraft:mending":1,"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Bergstiefel",underlined:0b}],text:""}'
+    schema_version: 1
+  end_portal_frame:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:end_portal_frame
+    count: 1
+    schema_version: 1
+  episch:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:purple_stained_glass_pane
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Episch",underlined:0b}],text:""}'
+    schema_version: 1
+  ingamegeld__20000_:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:gold_ingot
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"dark_gray",extra:[{italic:0b,text:" "},{color:"gray",italic:0b,text:"Erhalte
+        "},{color:"gold",italic:0b,text:"20.000 ⛂"},{color:"gray",italic:0b,text:"
+        auf dein Konto gutgeschrieben"}],italic:0b,text:"»"}]'
+      minecraft:enchantments: '{"minecraft:mending":1}'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"INGAMEGELD
+        ",underlined:0b},{bold:0b,color:"gray",italic:0b,text:"| "},{color:"yellow",italic:0b,text:"+20.000
+        ⛂"}],text:""}'
+    schema_version: 1
+  g_taucherhelm_g:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:iron_helmet
+    count: 1
+    components:
+      minecraft:enchantments: '{"minecraft:aqua_affinity":5,"minecraft:respiration":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_blue",italic:0b,obfuscated:1b,strikethrough:0b,text:"G
+        ",underlined:0b},{color:"dark_aqua",italic:0b,obfuscated:0b,text:"Taucherhelm
+        "},{color:"dark_blue",italic:0b,obfuscated:1b,text:"G"}],text:""}'
+    schema_version: 1
+  totem_of_undying:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:totem_of_undying
+    count: 1
+    schema_version: 1
+  bumblebee:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:bee_spawn_egg
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"Bumblebee",underlined:0b}],text:""}'
+    schema_version: 1
+  netherite_ingot:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:netherite_ingot
+    count: 1
+    schema_version: 1
+  luxus_crate_schlssel:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:tripwire_hook
+    count: 1
+    components:
+      minecraft:lore: '[{extra:[{bold:0b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"🛈
+        ",underlined:0b},{color:"gray",italic:0b,text:"Du kannst ihn Einlösen,"}],text:""},{extra:["   ",{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"indem
+        du die ",underlined:0b},{color:"dark_purple",italic:0b,text:"Crate Kiste "},{color:"gray",italic:0b,text:"am"}],text:""},{extra:["   ",{bold:0b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"/spawn
+        ",underlined:0b},{color:"gray",italic:0b,text:"mit dem Schlüssel in"}],text:""},{extra:["   ",{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"der
+        Haupthand anklickst.",underlined:0b}],text:""}]'
+      minecraft:tooltip_display: '{hidden_components:["minecraft:trim","minecraft:attribute_modifiers","minecraft:can_break","minecraft:dyed_color","minecraft:enchantments","minecraft:unbreakable","minecraft:can_place_on","minecraft:banner_patterns","minecraft:firework_explosion","minecraft:bees","minecraft:potion_contents","minecraft:map_id","minecraft:fireworks","minecraft:instrument","minecraft:block_entity_data","minecraft:block_state","minecraft:written_book_content","minecraft:container","minecraft:painting/variant","minecraft:tropical_fish/pattern","minecraft:charged_projectiles","minecraft:bundle_contents","minecraft:container_loot","minecraft:pot_decorations","minecraft:stored_enchantments"]}'
+      minecraft:enchantments: '{"minecraft:unbreaking":1}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Luxus
+        Crate Schlüssel",underlined:0b}],text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"phoenixcrates:key":"example3"}}'
+    schema_version: 1
+  selten:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:blue_stained_glass_pane
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"blue",italic:0b,obfuscated:0b,strikethrough:0b,text:"Selten",underlined:0b}],text:""}'
+    schema_version: 1
+  ingamegeld__8000_:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:gold_ingot
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"dark_gray",extra:[{italic:0b,text:" "},{color:"gray",italic:0b,text:"Erhalte
+        "},{color:"gold",italic:0b,text:"8.000 ⛂"},{color:"gray",italic:0b,text:"
+        auf dein Konto gutgeschrieben"}],italic:0b,text:"»"}]'
+      minecraft:enchantments: '{"minecraft:mending":1}'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"INGAMEGELD
+        ",underlined:0b},{bold:0b,color:"gray",italic:0b,text:"| "},{color:"yellow",italic:0b,text:"+8.000
+        ⛂"}],text:""}'
+    schema_version: 1
+  ghast_tear:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:ghast_tear
+    count: 1
+    schema_version: 1
+  wither_skeleton_skull:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:wither_skeleton_skull
+    count: 1
+    schema_version: 1
+  amethyst_cluster:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:amethyst_cluster
+    count: 1
+    schema_version: 1
+  ominous_trial_key:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:ominous_trial_key
+    count: 1
+    schema_version: 1
+  crying_obsidian:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:crying_obsidian
+    count: 1
+    schema_version: 1
+  gewhnlich:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:green_stained_glass_pane
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Gewöhnlich",underlined:0b}],text:""}'
+    schema_version: 1
+  ingamegeld__4000_:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:gold_ingot
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"dark_gray",extra:[{italic:0b,text:" "},{color:"gray",italic:0b,text:"Erhalte
+        "},{color:"gold",italic:0b,text:"4.000 ⛂"},{color:"gray",italic:0b,text:"
+        auf dein Konto gutgeschrieben"}],italic:0b,text:"»"}]'
+      minecraft:enchantments: '{"minecraft:mending":1}'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"INGAMEGELD
+        ",underlined:0b},{bold:0b,color:"gray",italic:0b,text:"| "},{color:"yellow",italic:0b,text:"+4.000
+        ⛂"}],text:""}'
+    schema_version: 1
+  phantom_membrane:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:phantom_membrane
+    count: 1
+    schema_version: 1
+  slime_ball:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:slime_ball
+    count: 1
+    schema_version: 1
+  ochre_froglight:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:ochre_froglight
+    count: 1
+    schema_version: 1
+  verdant_froglight:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:verdant_froglight
+    count: 1
+    schema_version: 1
+  pearlescent_froglight:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:pearlescent_froglight
+    count: 1
+    schema_version: 1
+  gg_disco_hut_gg1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:leather_helmet
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Rüstung wechselt"}],italic:0b,text:"► "},{color:"white",extra:[{color:"light_purple",italic:0b,text:"F"},{color:"aqua",italic:0b,text:"a"},{color:"red",italic:0b,text:"r"},{color:"yellow",italic:0b,text:"b"},{color:"green",italic:0b,text:"e"},{color:"white",italic:0b,text:"!"}],italic:0b,text:"  stetig
+        ihre "}]'
+      minecraft:enchantments: '{"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"white",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"aqua",italic:0b,text:"D"},{bold:1b,color:"light_purple",italic:0b,text:"i"},{bold:1b,color:"red",italic:0b,text:"s"},{bold:1b,color:"yellow",italic:0b,text:"c"},{bold:1b,color:"green",italic:0b,text:"o"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"dark_blue",italic:0b,text:"Hut "},{bold:0b,color:"white",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"cmilib:cmirainbowarmor":1}}'
+    schema_version: 1
+  gg_disco_hut_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:leather_helmet
+    count: 1
+    components:
+      minecraft:dyed_color: '4687935'
+      minecraft:lore: '["",{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Rüstung wechselt"}],italic:0b,text:"► "},{color:"white",extra:[{color:"light_purple",italic:0b,text:"F"},{color:"aqua",italic:0b,text:"a"},{color:"red",italic:0b,text:"r"},{color:"yellow",italic:0b,text:"b"},{color:"green",italic:0b,text:"e"},{color:"white",italic:0b,text:"!"}],italic:0b,text:"  stetig
+        ihre "}]'
+      minecraft:enchantments: '{"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"white",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"aqua",italic:0b,text:"D"},{bold:1b,color:"light_purple",italic:0b,text:"i"},{bold:1b,color:"red",italic:0b,text:"s"},{bold:1b,color:"yellow",italic:0b,text:"c"},{bold:1b,color:"green",italic:0b,text:"o"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"dark_blue",italic:0b,text:"Hut "},{bold:0b,color:"white",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"cmilib:cmirainbowarmor":1}}'
+    schema_version: 1
+  gg_disco_hemd_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:leather_chestplate
+    count: 1
+    components:
+      minecraft:dyed_color: '4687935'
+      minecraft:lore: '["",{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Rüstung wechselt"}],italic:0b,text:"► "},{color:"white",extra:[{color:"light_purple",italic:0b,text:"F"},{color:"aqua",italic:0b,text:"a"},{color:"red",italic:0b,text:"r"},{color:"yellow",italic:0b,text:"b"},{color:"green",italic:0b,text:"e"},{color:"white",italic:0b,text:"!"}],italic:0b,text:"  stetig
+        ihre "}]'
+      minecraft:enchantments: '{"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"white",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"aqua",italic:0b,text:"D"},{bold:1b,color:"light_purple",italic:0b,text:"i"},{bold:1b,color:"red",italic:0b,text:"s"},{bold:1b,color:"yellow",italic:0b,text:"c"},{bold:1b,color:"green",italic:0b,text:"o"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"dark_blue",italic:0b,text:"Hemd "},{bold:0b,color:"white",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"cmilib:cmirainbowarmor":1}}'
+    schema_version: 1
+  gg_disco_hose_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:leather_leggings
+    count: 1
+    components:
+      minecraft:dyed_color: '4687935'
+      minecraft:lore: '["",{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Rüstung wechselt"}],italic:0b,text:"► "},{color:"white",extra:[{color:"light_purple",italic:0b,text:"F"},{color:"aqua",italic:0b,text:"a"},{color:"red",italic:0b,text:"r"},{color:"yellow",italic:0b,text:"b"},{color:"green",italic:0b,text:"e"},{color:"white",italic:0b,text:"!"}],italic:0b,text:"  stetig
+        ihre "}]'
+      minecraft:enchantments: '{"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"white",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"aqua",italic:0b,text:"D"},{bold:1b,color:"light_purple",italic:0b,text:"i"},{bold:1b,color:"red",italic:0b,text:"s"},{bold:1b,color:"yellow",italic:0b,text:"c"},{bold:1b,color:"green",italic:0b,text:"o"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"dark_blue",italic:0b,text:"Hose "},{bold:0b,color:"white",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"cmilib:cmirainbowarmor":1}}'
+    schema_version: 1
+  gg_disco_schuhe_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:leather_boots
+    count: 1
+    components:
+      minecraft:dyed_color: '4687935'
+      minecraft:lore: '["",{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Rüstung wechselt"}],italic:0b,text:"► "},{color:"white",extra:[{color:"light_purple",italic:0b,text:"F"},{color:"aqua",italic:0b,text:"a"},{color:"red",italic:0b,text:"r"},{color:"yellow",italic:0b,text:"b"},{color:"green",italic:0b,text:"e"},{color:"white",italic:0b,text:"!"}],italic:0b,text:"  stetig
+        ihre "}]'
+      minecraft:enchantments: '{"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"white",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"aqua",italic:0b,text:"D"},{bold:1b,color:"light_purple",italic:0b,text:"i"},{bold:1b,color:"red",italic:0b,text:"s"},{bold:1b,color:"yellow",italic:0b,text:"c"},{bold:1b,color:"green",italic:0b,text:"o"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"dark_blue",italic:0b,text:"Schuhe "},{bold:0b,color:"white",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"cmilib:cmirainbowarmor":1}}'
+    schema_version: 1
+  gg_disco_hemd_gg1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:leather_chestplate
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Rüstung wechselt"}],italic:0b,text:"► "},{color:"white",extra:[{color:"light_purple",italic:0b,text:"F"},{color:"aqua",italic:0b,text:"a"},{color:"red",italic:0b,text:"r"},{color:"yellow",italic:0b,text:"b"},{color:"green",italic:0b,text:"e"},{color:"white",italic:0b,text:"!"}],italic:0b,text:"  stetig
+        ihre "}]'
+      minecraft:enchantments: '{"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"white",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"aqua",italic:0b,text:"D"},{bold:1b,color:"light_purple",italic:0b,text:"i"},{bold:1b,color:"red",italic:0b,text:"s"},{bold:1b,color:"yellow",italic:0b,text:"c"},{bold:1b,color:"green",italic:0b,text:"o"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"dark_blue",italic:0b,text:"Hemd "},{bold:0b,color:"white",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"cmilib:cmirainbowarmor":1}}'
+    schema_version: 1
+  gg_disco_hose_gg1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:leather_leggings
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Rüstung wechselt"}],italic:0b,text:"► "},{color:"white",extra:[{color:"light_purple",italic:0b,text:"F"},{color:"aqua",italic:0b,text:"a"},{color:"red",italic:0b,text:"r"},{color:"yellow",italic:0b,text:"b"},{color:"green",italic:0b,text:"e"},{color:"white",italic:0b,text:"!"}],italic:0b,text:"  stetig
+        ihre "}]'
+      minecraft:enchantments: '{"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"white",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"aqua",italic:0b,text:"D"},{bold:1b,color:"light_purple",italic:0b,text:"i"},{bold:1b,color:"red",italic:0b,text:"s"},{bold:1b,color:"yellow",italic:0b,text:"c"},{bold:1b,color:"green",italic:0b,text:"o"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"dark_blue",italic:0b,text:"Hose "},{bold:0b,color:"white",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"cmilib:cmirainbowarmor":1}}'
+    schema_version: 1
+  gg_disco_schuhe_gg1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:leather_boots
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Rüstung wechselt"}],italic:0b,text:"► "},{color:"white",extra:[{color:"light_purple",italic:0b,text:"F"},{color:"aqua",italic:0b,text:"a"},{color:"red",italic:0b,text:"r"},{color:"yellow",italic:0b,text:"b"},{color:"green",italic:0b,text:"e"},{color:"white",italic:0b,text:"!"}],italic:0b,text:"  stetig
+        ihre "}]'
+      minecraft:enchantments: '{"minecraft:unbreaking":5}'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"white",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"aqua",italic:0b,text:"D"},{bold:1b,color:"light_purple",italic:0b,text:"i"},{bold:1b,color:"red",italic:0b,text:"s"},{bold:1b,color:"yellow",italic:0b,text:"c"},{bold:1b,color:"green",italic:0b,text:"o"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"dark_blue",italic:0b,text:"Schuhe "},{bold:0b,color:"white",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"cmilib:cmirainbowarmor":1}}'
+    schema_version: 1
+  luxus_crate_schlssel1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:tripwire_hook
+    count: 1
+    components:
+      minecraft:lore: '[{extra:[{bold:0b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"🛈
+        ",underlined:0b},{color:"gray",italic:0b,text:"Du kannst ihn Einlösen,"}],text:""},{extra:["   ",{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"indem
+        du die ",underlined:0b},{color:"dark_purple",italic:0b,text:"Crate Kiste "},{color:"gray",italic:0b,text:"am"}],text:""},{extra:["   ",{bold:0b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"/spawn
+        ",underlined:0b},{color:"gray",italic:0b,text:"mit dem Schlüssel in"}],text:""},{extra:["   ",{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"der
+        Haupthand anklickst.",underlined:0b}],text:""}]'
+      minecraft:tooltip_display: '{hidden_components:["minecraft:container_loot","minecraft:bundle_contents","minecraft:firework_explosion","minecraft:instrument","minecraft:map_id","minecraft:bees","minecraft:fireworks","minecraft:banner_patterns","minecraft:potion_contents","minecraft:pot_decorations","minecraft:block_state","minecraft:block_entity_data","minecraft:charged_projectiles","minecraft:container","minecraft:jukebox_playable","minecraft:painting/variant","minecraft:written_book_content","minecraft:tropical_fish/pattern","minecraft:trim","minecraft:attribute_modifiers","minecraft:can_break","minecraft:dyed_color","minecraft:enchantments","minecraft:can_place_on","minecraft:stored_enchantments","minecraft:unbreakable"]}'
+      minecraft:enchantments: '{"minecraft:unbreaking":1}'
+      minecraft:custom_name: '{color:"dark_purple",italic:0b,text:"Luxus Crate Schlüssel"}'
+      minecraft:custom_data: '{PublicBukkitValues:{"phoenixcrates:key":"Luxus_Crate"}}'
+    schema_version: 1
+  gg_glcksbringer_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4671
+    id: minecraft:totem_of_undying
+    count: 1
+    components:
+      minecraft:enchantments: '{"minecraft:fortune":10}'
+      minecraft:custom_name: '{extra:[{color:"white",obfuscated:1b,text:"GG "},{bold:1b,color:"yellow",text:"Glücksbringer
+        "},{color:"white",obfuscated:1b,text:"GG"}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:crate_item":"gluecksbringer"}}'
+    schema_version: 1
+rewards:
+  reward_1755698615986:
+    rarity: MYSTISCH
+    weight: 3.0
+    display:
+      material: custom:gg_disco_hut_gg1
+      amount: 1
+    items:
+    - material: custom:gg_disco_hut_gg1
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698615988:
+    rarity: MYSTISCH
+    weight: 3.0
+    display:
+      material: custom:gg_disco_hemd_gg1
+      amount: 1
+    items:
+    - material: custom:gg_disco_hemd_gg1
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698615990:
+    rarity: MYSTISCH
+    weight: 3.0
+    display:
+      material: custom:gg_disco_hose_gg1
+      amount: 1
+    items:
+    - material: custom:gg_disco_hose_gg1
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698615992:
+    rarity: MYSTISCH
+    weight: 4.0
+    display:
+      material: custom:gg_disco_schuhe_gg1
+      amount: 1
+    items:
+    - material: custom:gg_disco_schuhe_gg1
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698615994:
+    rarity: MYSTISCH
+    weight: 4.0
+    display:
+      material: custom:spawner
+      amount: 1
+    items:
+    - material: custom:spawner
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616000:
+    rarity: LEGENDAER
+    weight: 6.0
+    display:
+      material: custom:spawner_schwert
+      amount: 1
+    items:
+    - material: custom:spawner_schwert
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616002:
+    rarity: LEGENDAER
+    weight: 7.0
+    display:
+      material: custom:monster_hunter
+      amount: 1
+    items:
+    - material: custom:monster_hunter
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616004:
+    rarity: LEGENDAER
+    weight: 7.0
+    display:
+      material: custom:tpod_rucksack
+      amount: 1
+    items:
+    - material: custom:tpod_rucksack
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616006:
+    rarity: LEGENDAER
+    weight: 6.0
+    display:
+      material: custom:bergstiefel
+      amount: 1
+    items:
+    - material: custom:bergstiefel
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616008:
+    rarity: LEGENDAER
+    weight: 5.0
+    display:
+      material: custom:end_portal_frame
+      amount: 1
+    items:
+    - material: custom:end_portal_frame
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616014:
+    rarity: EPISCH
+    weight: 16.0
+    display:
+      material: custom:ingamegeld__20000_
+      amount: 1
+    items: []
+    coins: 20000
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616016:
+    rarity: EPISCH
+    weight: 15.0
+    display:
+      material: custom:g_taucherhelm_g
+      amount: 1
+    items:
+    - material: custom:g_taucherhelm_g
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616018:
+    rarity: EPISCH
+    weight: 20.0
+    display:
+      material: custom:gg_glcksbringer_gg
+      amount: 1
+    items:
+    - material: custom:gg_glcksbringer_gg
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616020:
+    rarity: EPISCH
+    weight: 19.0
+    display:
+      material: custom:bumblebee
+      amount: 1
+    items:
+    - material: custom:bumblebee
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616022:
+    rarity: EPISCH
+    weight: 22.0
+    display:
+      material: custom:netherite_ingot
+      amount: 2
+    items:
+    - material: custom:netherite_ingot
+      amount: 2
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616024:
+    rarity: EPISCH
+    weight: 20.0
+    display:
+      material: custom:luxus_crate_schlssel1
+      amount: 2
+    items: []
+    coins: 0
+    keys:
+      Luxus: 2
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616032:
+    rarity: SELTEN
+    weight: 25.0
+    display:
+      material: custom:ingamegeld__8000_
+      amount: 1
+    items: []
+    coins: 8000
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616034:
+    rarity: SELTEN
+    weight: 30.0
+    display:
+      material: custom:ghast_tear
+      amount: 2
+    items:
+    - material: custom:ghast_tear
+      amount: 2
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616036:
+    rarity: SELTEN
+    weight: 27.0
+    display:
+      material: custom:wither_skeleton_skull
+      amount: 2
+    items:
+    - material: custom:wither_skeleton_skull
+      amount: 2
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616038:
+    rarity: SELTEN
+    weight: 40.0
+    display:
+      material: custom:amethyst_cluster
+      amount: 8
+    items:
+    - material: custom:amethyst_cluster
+      amount: 8
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616040:
+    rarity: SELTEN
+    weight: 30.0
+    display:
+      material: custom:ominous_trial_key
+      amount: 4
+    items:
+    - material: custom:ominous_trial_key
+      amount: 4
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616042:
+    rarity: SELTEN
+    weight: 50.0
+    display:
+      material: custom:crying_obsidian
+      amount: 4
+    items:
+    - material: custom:crying_obsidian
+      amount: 4
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616046:
+    rarity: GEWOEHNLICH
+    weight: 38.0
+    display:
+      material: custom:ingamegeld__4000_
+      amount: 1
+    items: []
+    coins: 4000
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616048:
+    rarity: GEWOEHNLICH
+    weight: 50.0
+    display:
+      material: custom:phantom_membrane
+      amount: 4
+    items:
+    - material: custom:phantom_membrane
+      amount: 4
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616050:
+    rarity: GEWOEHNLICH
+    weight: 50.0
+    display:
+      material: custom:slime_ball
+      amount: 8
+    items:
+    - material: custom:slime_ball
+      amount: 8
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616052:
+    rarity: GEWOEHNLICH
+    weight: 60.0
+    display:
+      material: custom:ochre_froglight
+      amount: 8
+    items:
+    - material: custom:ochre_froglight
+      amount: 8
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616054:
+    rarity: GEWOEHNLICH
+    weight: 60.0
+    display:
+      material: custom:verdant_froglight
+      amount: 8
+    items:
+    - material: custom:verdant_froglight
+      amount: 8
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755698616056:
+    rarity: GEWOEHNLICH
+    weight: 60.0
+    display:
+      material: custom:pearlescent_froglight
+      amount: 8
+    items:
+    - material: custom:pearlescent_froglight
+      amount: 8
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1

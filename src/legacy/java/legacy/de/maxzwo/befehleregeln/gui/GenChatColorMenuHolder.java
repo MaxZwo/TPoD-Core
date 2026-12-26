@@ -1,0 +1,71 @@
+package legacy.de.maxzwo.befehleregeln.gui;
+import org.objectweb.asm.*;
+public final class GenChatColorMenuHolder implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ private Label label1;
+ private Label label2;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V21, ACC_PUBLIC | ACC_SUPER, "de/maxzwo/befehleregeln/gui/ChatColorMenuHolder", null, "java/lang/Object", new String[] { "org/bukkit/inventory/InventoryHolder" });
+  classWriter.visitSource("ChatColorMenuHolder.java", null);
+  fieldVisitor = classWriter.visitField(ACC_PRIVATE, "inventory", "Lorg/bukkit/inventory/Inventory;", null, null);
+  fieldVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "()V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(7, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  methodVisitor.visitInsn(RETURN);
+  label1 = new Label();
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitLocalVariable("this", "Lde/maxzwo/befehleregeln/gui/ChatColorMenuHolder;", null, label0, label1, 0);
+  methodVisitor.visitMaxs(1, 1);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "setInventory", "(Lorg/bukkit/inventory/Inventory;)V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(12, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/befehleregeln/gui/ChatColorMenuHolder", "inventory", "Lorg/bukkit/inventory/Inventory;");
+  label1 = new Label();
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitLineNumber(13, label1);
+  methodVisitor.visitInsn(RETURN);
+  label2 = new Label();
+  methodVisitor.visitLabel(label2);
+  methodVisitor.visitLocalVariable("this", "Lde/maxzwo/befehleregeln/gui/ChatColorMenuHolder;", null, label0, label2, 0);
+  methodVisitor.visitLocalVariable("inventory", "Lorg/bukkit/inventory/Inventory;", null, label0, label2, 1);
+  methodVisitor.visitMaxs(2, 2);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getInventory", "()Lorg/bukkit/inventory/Inventory;", null, null);
+  annotationVisitor0 = methodVisitor.visitAnnotation("Lorg/jetbrains/annotations/NotNull;", false);
+  annotationVisitor0.visitEnd();
+  annotationVisitor0 = methodVisitor.visitTypeAnnotation(335544320, null, "Lorg/jetbrains/annotations/NotNull;", false);
+  annotationVisitor0.visitEnd();
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(17, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitFieldInsn(GETFIELD, "de/maxzwo/befehleregeln/gui/ChatColorMenuHolder", "inventory", "Lorg/bukkit/inventory/Inventory;");
+  methodVisitor.visitInsn(ARETURN);
+  label1 = new Label();
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitLocalVariable("this", "Lde/maxzwo/befehleregeln/gui/ChatColorMenuHolder;", null, label0, label1, 0);
+  methodVisitor.visitMaxs(1, 1);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

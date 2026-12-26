@@ -1,0 +1,74 @@
+package legacy.de.maxzwo.tpodcore;
+import org.objectweb.asm.*;
+public final class GenCrateText570 implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V17, ACC_PUBLIC | ACC_FINAL | ACC_SUPER, "de/maxzwo/tpodcore/CrateText570", null, "java/lang/Object", null);
+  classWriter.visitSource("CrateText570.java", null);
+  classWriter.visitInnerClass("net/kyori/adventure/text/TextReplacementConfig$Builder", "net/kyori/adventure/text/TextReplacementConfig", "Builder", ACC_PUBLIC | ACC_STATIC | ACC_ABSTRACT | ACC_INTERFACE);
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "()V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(3, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(1, 1);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_STATIC, "withCoin", "(Lnet/kyori/adventure/text/Component;Ljava/lang/String;)Lnet/kyori/adventure/text/Component;", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(3, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "net/kyori/adventure/text/TextReplacementConfig", "builder", "()Lnet/kyori/adventure/text/TextReplacementConfig$Builder;", true);
+  methodVisitor.visitLdcInsn("\u26c2");
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/kyori/adventure/text/TextReplacementConfig$Builder", "matchLiteral", "(Ljava/lang/String;)Lnet/kyori/adventure/text/TextReplacementConfig$Builder;", true);
+  methodVisitor.visitLdcInsn("\u26c2");
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "net/kyori/adventure/text/Component", "text", "(Ljava/lang/String;)Lnet/kyori/adventure/text/TextComponent;", true);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "org/bukkit/NamespacedKey", "fromString", "(Ljava/lang/String;)Lorg/bukkit/NamespacedKey;", false);
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/kyori/adventure/text/TextComponent", "font", "(Lnet/kyori/adventure/key/Key;)Lnet/kyori/adventure/text/Component;", true);
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/kyori/adventure/text/TextReplacementConfig$Builder", "replacement", "(Lnet/kyori/adventure/text/ComponentLike;)Lnet/kyori/adventure/text/TextReplacementConfig$Builder;", true);
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/kyori/adventure/text/TextReplacementConfig$Builder", "build", "()Ljava/lang/Object;", true);
+  methodVisitor.visitTypeInsn(CHECKCAST, "net/kyori/adventure/text/TextReplacementConfig");
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "net/kyori/adventure/text/Component", "replaceText", "(Lnet/kyori/adventure/text/TextReplacementConfig;)Lnet/kyori/adventure/text/Component;", true);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "de/maxzwo/tpodcore/CrateNames609", "rewrite", "(Lnet/kyori/adventure/text/Component;)Lnet/kyori/adventure/text/Component;", false);
+  methodVisitor.visitInsn(ARETURN);
+  methodVisitor.visitMaxs(4, 2);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_STATIC, "plainCoin", "(Lnet/kyori/adventure/text/Component;)Lnet/kyori/adventure/text/Component;", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(3, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitLdcInsn("tpod:plain");
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "de/maxzwo/tpodcore/CrateText570", "withCoin", "(Lnet/kyori/adventure/text/Component;Ljava/lang/String;)Lnet/kyori/adventure/text/Component;", false);
+  methodVisitor.visitInsn(ARETURN);
+  methodVisitor.visitMaxs(2, 1);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_STATIC, "crateCoin", "(Lnet/kyori/adventure/text/Component;)Lnet/kyori/adventure/text/Component;", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(3, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitLdcInsn("tpod:interface");
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "de/maxzwo/tpodcore/CrateText570", "withCoin", "(Lnet/kyori/adventure/text/Component;Ljava/lang/String;)Lnet/kyori/adventure/text/Component;", false);
+  methodVisitor.visitInsn(ARETURN);
+  methodVisitor.visitMaxs(2, 1);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

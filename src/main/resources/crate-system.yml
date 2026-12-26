@@ -1,0 +1,14 @@
+# TPoD-Core: Eigenständige Crates, Schlüssel, Gewinne und Wunschliste.
+# Kein zusätzliches Crate-Plugin erforderlich.
+# Gewinne: plugins/TPoD-Core/crates/<Name>.yml
+crates:
+  Beginner:
+    wishlist-after: 5
+  Expert:
+    wishlist-after: 5
+  Luxus:
+    wishlist-after: 5
+  Plot:
+    wishlist-after: 5
+  Prestige:
+    wishlist-after: 5

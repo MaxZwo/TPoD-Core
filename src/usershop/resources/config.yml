@@ -1,0 +1,87 @@
+usershop:
+  sign:
+    header-working: "&a[Usershop]"
+    header-empty: "&c[Usershop]"
+    amount-color: "&f"
+    price-color: "&e"
+    item-color: "&f"
+    price-symbol: " ⛂"
+
+  messages:
+    created: "&aUserShop erstellt."
+    own-shop-working: "&aDein UserShop funktioniert."
+    own-shop-empty: "&cDein UserShop ist gerade leer oder es fehlt ein Item im Frame."
+    no-chest: "&cUnter dem Schild muss eine Kiste sein."
+    invalid-amount: "&cZeile 2 muss eine Zahl von 1 bis 64 sein."
+    invalid-price: "&cZeile 3 muss ein Preis sein."
+    negative-price: "&cDer Preis darf nicht negativ sein."
+    no-item-frame-item: "&cIm Item Frame ist kein Item."
+    no-space: "&cDu hast nicht genug Platz im Inventar."
+    no-money: "&cDu hast nicht genug Geld."
+    shop-empty: "&cDer Shop ist leer."
+    data-broken: "&cShopdaten sind kaputt."
+    buy-success: "&aGekauft: &e%amount%x %item% &7- &e%price% ⛂"
+    sell-notify: "&aUserShop benutzt: &e%amount%x %item% &7- &e%price% ⛂"
+
+  titles:
+    create-title: "&a&l✔"
+    create-subtitle: "&e&oUsershop erfolgreich erstellt!"
+
+offline-earnings:
+  usershop:
+    enabled: true
+    title: "&6&lUserShop Umsätze"
+    line1: "&8► &fWährend du Offline warst, wurde in dieser Plotwelt"
+    line2: "&7%count%x &fmit einem deiner &6User Shops &fGeld verdient."
+    line3: "&8» &7Erworbene Münzen: &e%amount% ⛂"
+    line4: "&8» &fDiese &eMünzen &fwurden dir auf dein Konto"
+    line5: "&fgutgeschrieben."
+
+  signalsign:
+    enabled: true
+    title: "&6&lSignalschild Umsätze"
+    line1: "&8► &fWährend du Offline warst, wurde dein"
+    line2: "&7Signalschild %count%x &fbenutzt."
+    line3: "&8» &7Erworbene Münzen: &e%amount% ⛂"
+    line4: "&8» &fDiese &eMünzen &fwurden dir auf dein Konto"
+    line5: "&fgutgeschrieben."
+
+signalsign:
+  enabled: true
+  min-cooldown: 3
+  max-cooldown: 500
+  redstone-power-ticks: 20
+
+  sign:
+    line2-ready: "&8[&2Signal&8]"
+    line2-cooldown: "&8[&cSignal&8]"
+    free-line: "&a&oKostenlos"
+    price-line: "&e%price% ⛂"
+
+  messages:
+    invalid-cooldown: "&cDie Cooldown-Zeit muss zwischen %min% und %max% Sekunden sein."
+    invalid-price: "&cDer Preis muss eine gültige Zahl sein."
+    created: "&aSignalschild erstellt."
+    cooldown: "&cDu musst noch &e%seconds% Sekunden &cwarten."
+    no-money: "&cDu hast nicht genug Geld."
+    triggered-owner: "&aSignalschild ausgelöst."
+    triggered-player: "&aSignalschild ausgelöst."
+    owner-notify: "&eDein Signalschild wurde &71x &ebenutzt &7- &e%price% ⛂"
+    no-output-block: "&cKein freier Block für das Redstone-Signal gefunden."
+
+  titles:
+    create-title: "&a&l✔"
+    create-subtitle: "&e&oSignalschild erfolgreich erstellt!"
+
+  gui:
+    title: "&6Signalschild"
+    confirm-title: "&cBestätigen"
+    info-name: "&6Information"
+    owner-name: "&eSignalschild Inhaber"
+    owner-lore: "&8► %owner%"
+    confirm-accept: "&aBestätigen"
+    confirm-cancel: "&cAbbrechen"
+
+updater:
+  enabled: true
+  interval-ticks: 40

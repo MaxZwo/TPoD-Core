@@ -1,0 +1,23 @@
+prefix: '&8[&bTPoD&8] '
+no-permission: '&cDazu hast du keine Berechtigung.'
+player-only: '&cDieser Befehl ist nur für Spieler.'
+reloaded: '&aTPoD-Core wurde neu geladen.'
+
+money-self:
+-  
+- '&8► &6Dein Kontostand &8» &e&o%amount% ⛂'
+-  
+- '&8• &fDu kannst Münzen überweisen mit:'
+- '  &e► &7''&o/pay (Spieler) (Geld)&r&7'''
+-  
+
+pay-usage: '&cBenutze: &7''/pay (Spieler) (Münzen)'''
+pay-self: '&cDu kannst dir nicht selbst Münzen senden.'
+pay-invalid: '&cBitte gib einen gültigen Betrag ein.'
+pay-minimum: '&cEs müssen mindestes &e5 Münzen &csein!'
+pay-insufficient: '&cDu hast nur &e%balance% ⛂&c!'
+pay-sent: '&8► &e&o%amount% ⛂ &cversendet &8» %player%'
+pay-received: '&8► &aDu hast &e&o%amount% ⛂ &avon %player% &aerhalten!'
+portal-no-permission: '&cDu hast keine Berechtigung für dieses Portal.'
+unknown-command-1: '&cDieser Befehl existiert nicht!'
+unknown-command-2: '&8• &7Alle für dich ausführbaren Befehle: &e/befehle'

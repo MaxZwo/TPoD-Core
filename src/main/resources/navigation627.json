@@ -1,0 +1,254 @@
+{
+  "overworld": {
+    "slot": 10,
+    "material": "PLAYER_HEAD",
+    "name": "&2&lOVERWORLD",
+    "lore": [
+      " &8► &7Die &2Overworld &7des CityBuilds.",
+      "   &7Hier bekommst du allerhand",
+      "   &7Ressourcen, um dein",
+      "   &7Grundstück aufzubauen.",
+      "",
+      " &8• &e&oKlicke, für eine Übersicht"
+    ],
+    "head": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOThkYWExZTNlZDk0ZmYzZTMzZTFkNGM2ZTQzZjAyNGM0N2Q3OGE1N2JhNGQzOGU3NWU3YzkyNjQxMDYifX19",
+    "worlds": [
+      "Farmwelt",
+      "Farmwelt2",
+      "Farmwelt3",
+      "Farmwelt4"
+    ],
+    "model": "",
+    "cmd": "",
+    "amount": 1
+  },
+  "nether": {
+    "slot": 11,
+    "material": "PLAYER_HEAD",
+    "name": "&c&lNETHER",
+    "lore": [
+      " &8► &7Hier entlang geht es zur",
+      "   &7absoluten Hölle!",
+      "   &7Neben fiesen Gegnern und einer",
+      "   &7immensen Hitze warten im &cNether",
+      "   &7noch mehr Ressourcen auf dich.",
+      "",
+      " &8• &e&oKlicke, für eine Übersicht"
+    ],
+    "head": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmI1MDhjNzc5ZjMxMmRhZmYzMzdkMTM3ZjM0ZGQzNjVhM2Y5YzEzMmJkOTJlYjBjNWZmYWI3YzViNGE1NWM1In19fQ==",
+    "worlds": [
+      "Farmwelt_nether",
+      "Farmwelt_nether2",
+      "Farmwelt_nether3",
+      "Farmwelt_nether4"
+    ],
+    "model": "",
+    "cmd": "",
+    "amount": 1
+  },
+  "plotwarps": {
+    "slot": 13,
+    "material": "PLAYER_HEAD",
+    "name": "&#00AA00&lP&#0CAF0F&lL&#19B41F&lO&#25B92E&lT&#31BE3E&l &#3EC24D&lW&#4AC75D&lA&#56CC6C&lR&#63D17C&lP&#6FD68B&lS",
+    "lore": [
+      " &8► &7Hier erhältst du einen Überblick",
+      "   &7über alle &#00AA00P&#0CAF0Fl&#19B41Fo&#25B92Et&#31BE3E &#3EC24DW&#4AC75Da&#56CC6Cr&#63D17Cp&#6FD68Bs&7, die von",
+      "   &7der &cCommunity &7erstellt wurden.",
+      "",
+      " &8• &e&oKlicke, für eine Übersicht"
+    ],
+    "head": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDM0NjdhNTMxOTc4ZDBiOGZkMjRmNTYyODVjNzI3MzRkODRmNWVjODhlMGI0N2M0OTMyMzM2Mjk3OWIzMjNhZiJ9fX0=",
+    "worlds": [],
+    "model": "",
+    "cmd": "plot warps",
+    "amount": 1
+  },
+  "small": {
+    "slot": 15,
+    "material": "PLAYER_HEAD",
+    "name": "&2&lKLEINE PLOTWELT",
+    "lore": [
+      " &8► &7Innerhalb dieser Welt fangen",
+      "   &7alle einmal an! Du findest",
+      "   &7hier alle &2kleinen Plots&7.",
+      "",
+      " &8• &e&oKlicke, für eine Übersicht"
+    ],
+    "head": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2Y3Y2RlZWZjNmQzN2ZlY2FiNjc2YzU4NGJmNjIwODMyYWFhYzg1Mzc1ZTlmY2JmZjI3MzcyNDkyZDY5ZiJ9fX0=",
+    "worlds": [
+      "CBSMALL"
+    ],
+    "model": "",
+    "cmd": "",
+    "amount": 1
+  },
+  "big": {
+    "slot": 16,
+    "material": "PLAYER_HEAD",
+    "name": "&e&lGROẞE PLOTWELT",
+    "lore": [
+      " &8► &7Diese Plotwelt beinhaltet die",
+      "   &egroßen Plots&7. Auf denen",
+      "   &7hat man gleich mehr Platz!",
+      "",
+      " &8• &e&oKlicke, für eine Übersicht"
+    ],
+    "head": "eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWY2YmIzYWQ4ZGFmMGMxNDk5YjVlNDZkY2Y0MTc2YzgzNDU0MzU1M2ExYTgxODAwOWU3Njc1ZTg5NjI5NWUxYSJ9fX0=",
+    "worlds": [
+      "CBBIG"
+    ],
+    "model": "",
+    "cmd": "",
+    "amount": 1
+  },
+  "auction": {
+    "slot": 28,
+    "material": "GOLD_INGOT",
+    "name": "&e&lAUKTIONSHAUS",
+    "lore": [
+      " &8► &7Im &eAuktionshaus &7findet man alles!",
+      "   &7Kaufe oder verkaufe Items,",
+      "   &7um Münzen zu verdienen.",
+      "",
+      " &8• &e&oKlicke, zum Teleportieren"
+    ],
+    "head": "",
+    "worlds": [],
+    "model": "",
+    "cmd": "",
+    "amount": 1
+  },
+  "enchanter": {
+    "slot": 29,
+    "material": "ENCHANTED_BOOK",
+    "name": "&#801160&lV&#86136D&lE&#8D157A&lR&#931887&lZ&#9A1A94&lA&#A01CA2&lU&#A61EAF&lB&#AD20BC&lE&#B323C9&lR&#BA25D6&lE&#C027E3&lR",
+    "lore": [
+      " &8► &7Hier kannst du deine &#801160T&#95188CP&#AB20B7o&#C027E3D",
+      "   &#801160V&#85136Ae&#8A1474r&#8F167Ez&#941888a&#991992u&#9E1B9Cb&#A21DA7e&#A71FB1r&#AC20BBu&#B122C5n&#B624CFg&#BB25D9e&#C027E3n &7auf deine",
+      "   &7Items anwenden.",
+      "",
+      " &8• &e&oKlicke, zum Teleportieren"
+    ],
+    "head": "",
+    "worlds": [],
+    "model": "",
+    "cmd": "",
+    "amount": 1
+  },
+  "storage": {
+    "slot": 31,
+    "material": "BARREL",
+    "name": "&#ECCC88&lL&#ECCD8A&lA&#EDCE8C&lG&#EDCF8E&lE&#EDD091&lR&#EDD193&lK&#EED295&lI&#EED397&lS&#EED499&lT&#EED59C&lE&#EFD69E&lN&#EFD7A0&l &#EFD8A2&lH&#F0D9A4&lÄ&#F0DAA6&lN&#F0DBA8&lD&#F0DCAB&lL&#F1DDAD&lE&#F1DEAF&lR",
+    "lore": [
+      " &8► &7Hier kannst du dir &#ECCC88L&#ECCE8Ca&#EDD090g&#EED194e&#EED398r&#EED59Ck&#EFD79Fi&#F0D9A3s&#F0DAA7t&#F0DCABe&#F1DEAFn",
+      "   &7einkaufen, um deine Items &abesser",
+      "   &7und &aeffizienter &7zu lagern!",
+      "",
+      " &8• &e&oKlicke, zum Teleportieren"
+    ],
+    "head": "",
+    "worlds": [],
+    "model": "",
+    "cmd": "",
+    "amount": 1
+  },
+  "insurance": {
+    "slot": 32,
+    "material": "TOTEM_OF_UNDYING",
+    "name": "&c&lTODESVERSICHERUNG",
+    "lore": [
+      " &8► &7Du bist &cgestorben&7?",
+      "   &7Hier kannst du sehen, in welcher",
+      "   &7Welt und aus welchem Grund",
+      "   &7du gestorben bist und kannst",
+      "   &7dir Items zurückkaufen.",
+      "",
+      " &8• &e&oKlicke, zum Teleportieren"
+    ],
+    "head": "",
+    "worlds": [],
+    "model": "",
+    "cmd": "",
+    "amount": 1
+  },
+  "pvp": {
+    "slot": 33,
+    "material": "DIAMOND_SWORD",
+    "name": "&c&lPvP",
+    "lore": [
+      " &8► &7Kämpfe gegen andere Spieler",
+      "   &7und stelle dein Können unter Beweis.",
+      "",
+      " &8• &e&oKlicke, zum Teleportieren"
+    ],
+    "head": "",
+    "worlds": [],
+    "model": "",
+    "cmd": "pvp",
+    "amount": 1
+  },
+  "furniture": {
+    "slot": 34,
+    "material": "PAPER",
+    "name": "&#1B298E&lM&#222D94&lÖ&#2A309A&lB&#3134A0&lE&#3838A6&lL&#403BAC&lH&#473FB2&lA&#4F42B8&lU&#5646BE&lS",
+    "lore": [
+      " &8► &7Hier kannst du alle TPoD",
+      "   &#1B298EM&#2A309Aö&#3838A6b&#473FB2e&#5646BEl &7im Detail ansehen.",
+      "",
+      " &8• &e&oKlicke, zum Teleportieren"
+    ],
+    "head": "",
+    "worlds": [],
+    "model": "tpod/gui/furniture_normal",
+    "cmd": "",
+    "amount": 1
+  },
+  "spawn": {
+    "slot": 49,
+    "material": "BEACON",
+    "name": "&9&lSPAWN",
+    "lore": [
+      " &8► &7Dieser Warp bringt dich",
+      "   &7zum Beginn von allem:",
+      "   &7Dem &9Spawn &7des CityBuilds.",
+      "",
+      " &8• &e&oKlicke, zum Teleportieren"
+    ],
+    "head": "",
+    "worlds": [
+      "Lobby",
+      "Ikea"
+    ],
+    "model": "",
+    "cmd": "spawn",
+    "amount": 1
+  },
+  "smith": {
+    "slot": 30,
+    "material": "ANVIL",
+    "name": "&6&lSCHMIED",
+    "lore": [
+      " &8► &7Hier findest du den &6Schmied&7.",
+      "",
+      " &8• &e&oKlicke, zum Teleportieren"
+    ],
+    "head": "",
+    "worlds": [],
+    "model": "",
+    "cmd": ""
+  },
+  "teamroom": {
+    "slot": 40,
+    "material": "NETHER_STAR",
+    "name": "&e&lTEAMRAUM",
+    "lore": [
+      " &8► &7Ein Treffpunkt für das &eServerteam&7.",
+      "",
+      " &8• &e&oKlicke, zum Teleportieren"
+    ],
+    "head": "",
+    "worlds": [],
+    "model": "",
+    "cmd": ""
+  }
+}

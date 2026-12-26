@@ -1,0 +1,996 @@
+[
+  {
+    "id": "rank_hero",
+    "category": "ranks",
+    "name": "&dHero",
+    "material": "COPPER_INGOT",
+    "price": 4000,
+    "rank": "hero",
+    "lore": [
+      "&a+ &fPermanente Laufzeit",
+      "&a+ &fAlle Rechte der niedrigeren Ränge"
+    ]
+  },
+  {
+    "id": "rank_legend",
+    "category": "ranks",
+    "name": "&aLegend",
+    "material": "DIAMOND",
+    "price": 6700,
+    "rank": "legend",
+    "lore": [
+      "&a+ &fPermanente Laufzeit",
+      "&a+ &fAlle Rechte der niedrigeren Ränge"
+    ]
+  },
+  {
+    "id": "rank_platin",
+    "category": "ranks",
+    "name": "&bPlatin",
+    "material": "EMERALD",
+    "price": 10000,
+    "rank": "platin",
+    "lore": [
+      "&a+ &fPermanente Laufzeit",
+      "&a+ &fAlle Rechte der niedrigeren Ränge"
+    ]
+  },
+  {
+    "id": "upgrade_legend",
+    "category": "ranks",
+    "name": "Hero &8► Legend",
+    "material": "NETHERITE_UPGRADE_SMITHING_TEMPLATE",
+    "price": 2700,
+    "rank": "legend",
+    "requires": "hero",
+    "lore": [
+      "&8► &fUpgrade deinen aktuellen Rang."
+    ]
+  },
+  {
+    "id": "upgrade_platin",
+    "category": "ranks",
+    "name": "Legend &8► Platin",
+    "material": "NETHERITE_UPGRADE_SMITHING_TEMPLATE",
+    "price": 3300,
+    "rank": "platin",
+    "requires": "legend",
+    "lore": [
+      "&8► &fUpgrade deinen aktuellen Rang."
+    ]
+  },
+  {
+    "id": "crate_beginner_1",
+    "category": "crates",
+    "name": "1 Beginner Crate",
+    "material": "PAPER",
+    "price": 50,
+    "crate": "Beginner",
+    "count": 1,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_beginner_5",
+    "category": "crates",
+    "name": "5 Beginner Crates",
+    "material": "PAPER",
+    "price": 200,
+    "crate": "Beginner",
+    "count": 5,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_beginner_11",
+    "category": "crates",
+    "name": "11 Beginner Crates",
+    "material": "PAPER",
+    "price": 400,
+    "crate": "Beginner",
+    "count": 11,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_expert_1",
+    "category": "crates",
+    "name": "1 Expert Crate",
+    "material": "PAPER",
+    "price": 100,
+    "crate": "Expert",
+    "count": 1,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_expert_5",
+    "category": "crates",
+    "name": "5 Expert Crates",
+    "material": "PAPER",
+    "price": 400,
+    "crate": "Expert",
+    "count": 5,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_expert_11",
+    "category": "crates",
+    "name": "11 Expert Crates",
+    "material": "PAPER",
+    "price": 800,
+    "crate": "Expert",
+    "count": 11,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_luxus_1",
+    "category": "crates",
+    "name": "1 Luxus Crate",
+    "material": "PAPER",
+    "price": 250,
+    "crate": "Luxus",
+    "count": 1,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_luxus_5",
+    "category": "crates",
+    "name": "5 Luxus Crates",
+    "material": "PAPER",
+    "price": 1000,
+    "crate": "Luxus",
+    "count": 5,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_luxus_11",
+    "category": "crates",
+    "name": "11 Luxus Crates",
+    "material": "PAPER",
+    "price": 2000,
+    "crate": "Luxus",
+    "count": 11,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_plot_1",
+    "category": "crates",
+    "name": "1 Plot Crate",
+    "material": "PAPER",
+    "price": 500,
+    "crate": "Plot",
+    "count": 1,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_plot_5",
+    "category": "crates",
+    "name": "5 Plot Crates",
+    "material": "PAPER",
+    "price": 2000,
+    "crate": "Plot",
+    "count": 5,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_plot_11",
+    "category": "crates",
+    "name": "11 Plot Crates",
+    "material": "PAPER",
+    "price": 4000,
+    "crate": "Plot",
+    "count": 11,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_prestige_1",
+    "category": "crates",
+    "name": "1 Prestige Crate",
+    "material": "PAPER",
+    "price": 1000,
+    "crate": "Prestige",
+    "count": 1,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_prestige_5",
+    "category": "crates",
+    "name": "5 Prestige Crates",
+    "material": "PAPER",
+    "price": 4000,
+    "crate": "Prestige",
+    "count": 5,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "crate_prestige_11",
+    "category": "crates",
+    "name": "11 Prestige Crates",
+    "material": "PAPER",
+    "price": 8000,
+    "crate": "Prestige",
+    "count": 11,
+    "lore": [
+      "&bⓘ &fGenaue Auflistung der Items",
+      "  &funter &e/crate &fzu sehen.",
+      "",
+      "&c[!] &7Landet nicht im Inventar!"
+    ]
+  },
+  {
+    "id": "booster_fly",
+    "category": "boosters",
+    "name": "&aFly Booster",
+    "material": "FEATHER",
+    "price": 400,
+    "blocked": true,
+    "lore": [
+      "&7Eine Stunde für das gesamte Netzwerk.",
+      "&cBooster-System noch nicht verfügbar."
+    ]
+  },
+  {
+    "id": "booster_lumberjack",
+    "category": "boosters",
+    "name": "&aHolzfäller Booster",
+    "material": "WOODEN_AXE",
+    "price": 200,
+    "blocked": true,
+    "lore": [
+      "&7Eine Stunde für das gesamte Netzwerk.",
+      "&cBooster-System noch nicht verfügbar."
+    ]
+  },
+  {
+    "id": "booster_miner",
+    "category": "boosters",
+    "name": "&aMiner Booster",
+    "material": "IRON_PICKAXE",
+    "price": 300,
+    "blocked": true,
+    "lore": [
+      "&7Eine Stunde für das gesamte Netzwerk.",
+      "&cBooster-System noch nicht verfügbar."
+    ]
+  },
+  {
+    "id": "booster_farmer",
+    "category": "boosters",
+    "name": "&aFarmer Booster",
+    "material": "WHEAT",
+    "price": 400,
+    "blocked": true,
+    "lore": [
+      "&7Eine Stunde für das gesamte Netzwerk.",
+      "&cBooster-System noch nicht verfügbar."
+    ]
+  },
+  {
+    "id": "booster_hunter",
+    "category": "boosters",
+    "name": "&aJäger Booster",
+    "material": "BONE",
+    "price": 400,
+    "blocked": true,
+    "lore": [
+      "&7Eine Stunde für das gesamte Netzwerk.",
+      "&cBooster-System noch nicht verfügbar."
+    ]
+  },
+  {
+    "id": "booster_fisher",
+    "category": "boosters",
+    "name": "&aFischer Booster",
+    "material": "FISHING_ROD",
+    "price": 400,
+    "blocked": true,
+    "lore": [
+      "&7Eine Stunde für das gesamte Netzwerk.",
+      "&cBooster-System noch nicht verfügbar."
+    ]
+  },
+  {
+    "id": "pet_mini_monty",
+    "category": "pets",
+    "name": "&#5CABD1M&#56A4C8i&#519DBFn&#4B96B5i&#468FAC &#4088A3M&#3B819Ao&#357A90n&#307387t&#2A6C7Ey",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "mini_monty",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &5Luxus Crate Glück",
+      "  &8- &bEis Schwung",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_dr_eye",
+    "category": "pets",
+    "name": "&#9DBC20D&#97B620r&#91B01F.&#8BAA1F &#85A41FA&#7F9E1Fu&#79981Eg&#73921Ee",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "dr_eye",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bJäger XP Boost",
+      "  &8- &cMonster Scan",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_professor_nose",
+    "category": "pets",
+    "name": "&#C78933P&#CA8D37r&#CC913Ao&#CF953Ef&#D29941e&#D49D45s&#D7A148s&#DAA54Co&#DDA94Fr&#DFAD53 &#E2B156N&#E5B55Aa&#E7B95Ds&#EABD61e",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "professor_nose",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bHolzfäller XP Boost",
+      "  &8- &6Mini Raserei (Holzfäller)",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_pixi",
+    "category": "pets",
+    "name": "&#86B53CP&#75A135i&#648D2Dx&#537926i",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "pixi",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &2Genie",
+      "  &8- &bFarmer XP Boost",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_mr_blop",
+    "category": "pets",
+    "name": "&#F84239M&#ED3A32r&#E1322C.&#D62A25 &#CA231FB&#BF1B18l&#B31312o&#A80B0Bp",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "mr_blop",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bFischer XP Boost",
+      "  &8- &bAngler",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_olaf",
+    "category": "pets",
+    "name": "&#8A9FB3O&#9FAEBBl&#B5BCC3a&#CACBCBf",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "olaf",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bHolzfäller XP Boost",
+      "  &8- &fSchneeballschlacht",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_flying_jack",
+    "category": "pets",
+    "name": "&#E67D4EF&#D6774Dl&#C5714Cy&#B56C4Bi&#A5664An&#956049g&#845A48 &#745447J&#644F46a&#534945c&#434344k",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "flying_jack",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &9Airbag",
+      "  &8- &6Superkürbiskuchen",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_robo_mixel",
+    "category": "pets",
+    "name": "&#7094BDR&#7C9EC4o&#88A8CCb&#95B2D3o&#A1BCDA-&#ADC6E1T&#BAD0E8P&#C6DAF0o&#D2E4F7D",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "robo_mixel",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bMiner XP Boost",
+      "  &8- &6Mini Raserei (Miner)",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_easter_rabbit",
+    "category": "pets",
+    "name": "&#FF0000O&6s&#A9FF00t&#00FF00e&#00FFAAr&#00A9FFh&#0000FFa&#AA00FFs&#FF00A9e",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "easter_rabbit",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &4Expert Crate Glück",
+      "  &8- &dOstereiersuche!",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_sarina",
+    "category": "pets",
+    "name": "&#580B91S&#6712A6a&#7618BCr&#861FD1i&#9525E7n&#A42CFCa",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "sarina",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &2Genie",
+      "  &8- &cNotfalltrank",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_bellatrix",
+    "category": "pets",
+    "name": "&#416D1BB&#527B1Fe&#638823l&#749626l&#85A32Aa&#849747t&#838B63r&#817E80i&#80729Cx",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "bellatrix",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bFarmer XP Boost",
+      "  &8- &5Trankexperte",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_baron_break_wood",
+    "category": "pets",
+    "name": "&6Baron Brechholz",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "baron_break_wood",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bHolzfäller XP Boost",
+      "  &8- &6Mini Raserei (Miner)",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_rudolf",
+    "category": "pets",
+    "name": "&#98796AR&#AD6F5Du&#C16550d&#D65B43o&#EA5136l&#FF4729f",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "rudolf",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bJäger XP Boost",
+      "  &8- &6Pferdestärke",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_tico",
+    "category": "pets",
+    "name": "&#7CB838T&#97B02Fi&#B1A827c&#CCA01Eo",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "tico",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &9Airbag",
+      "  &8- &bFarmer XP Boost",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_diego",
+    "category": "pets",
+    "name": "&#2F805AD&#398858i&#449157e&#4E9955g&#58A153o",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "diego",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bFischer XP Boost",
+      "  &8- &bSchnipp Schnapp",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_honey",
+    "category": "pets",
+    "name": "&#D1BE15H&#D0B312o&#CFA810n&#CD9D0De&#CC920Ay",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "honey",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &9Airbag",
+      "  &8- &eFleißige Hummel",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_big_foot",
+    "category": "pets",
+    "name": "&#5CC0AFB&#57B6A7i&#52AC9Eg&#4CA296f&#47998Eo&#428F85o&#3D857Dt",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "big_foot",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &6Mini Raserei (Holzfäller)",
+      "  &8- &bEis Schwung",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_krampus",
+    "category": "pets",
+    "name": "&#C72918K&#D03E2Dr&#DA5341a&#E36856m&#EC7D6Bp&#F6927Fu&#FFA794s",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "krampus",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bMiner XP Boost",
+      "  &8- &6Hoot la Dookie, Eh de",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_spooky",
+    "category": "pets",
+    "name": "&#74403DS&#8A5657p&#9F6D71o&#A77F83o&#A28D8Dk&#9C9B97y",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "spooky",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &9Airbag",
+      "  &8- &eQuestcoins Regen",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_grinchy",
+    "category": "pets",
+    "name": "&#518822G&#5F9325r&#6D9F28i&#7CAA2Bn&#8AB52Ec&#98C131h&#A6CC34y",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "grinchy",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &4Expert Crate Glück",
+      "  &8- &9Beginner Crate Glück",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_sky",
+    "category": "pets",
+    "name": "&#74F5FDS&#65A7ADk&#55585Cy",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "sky",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &7Wolfsbändiger",
+      "  &8- &cMonster Scan",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_dragon",
+    "category": "pets",
+    "name": "&#F3D4A5D&#E7A982r&#DC7E5Fa&#D0533Bc&#C42818o",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "dragon",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &7Reißfeste Elytra",
+      "  &8- &6Drachenmagie",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_cake",
+    "category": "pets",
+    "name": "&#B25B43N&#B1553Eo&#B04E38m&#B04833N&#AF412Do&#AE3B28m&#AD3523 &#AC2E1DC&#AC2818a&#AB2112k&#AA1B0De",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "cake",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &6Kuchen Eskalation",
+      "  &8- &eQuestcoins Regen",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_swan",
+    "category": "pets",
+    "name": "&#E2C3C9W&#D7AEB2ö&#CB999Cl&#C08485k&#B46F6Ec&#A95A57h&#9D4541e&#92302An",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "swan",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &fSchwanenlied",
+      "  &8- &5Luxus Crate Glück",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_ignar",
+    "category": "pets",
+    "name": "&#6D1919I&#8D3A14g&#AD5B0En&#BB8C14a&#C9BD1Ar",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "ignar",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &7Reißfeste Elytra",
+      "  &8- &4Inferno Zorn",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_pinata",
+    "category": "pets",
+    "name": "&#F85353K&#F8A553a&#F8F853r&#98FB98l",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "pinata",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &aExtra Füllung",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_lion",
+    "category": "pets",
+    "name": "&#C59563L&#BB855Ce&#B07454o",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "lion",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &6Brüllen des Königs",
+      "  &8- &cMonster Scan",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_crab",
+    "category": "pets",
+    "name": "&#C42818C&#B52013r&#A6180Eu&#98100As&#890805t&#7A0000y",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "crab",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bAngler",
+      "  &8- &bScherenreichweite",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_lich_king",
+    "category": "pets",
+    "name": "&#CCBA3AL&#D2C55Di&#D8D07Fc&#DEDBA2h&#C2DAB6 &#A7D9C9K&#8BD8DDö&#6FAABFn&#547DA0i&#384F82g",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "lich_king",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &5Trankexperte",
+      "  &8- &5Gedankenkontrolle",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_cassandra",
+    "category": "pets",
+    "name": "&#CC3921C&#C23821a&#B83721s&#AE3521s&#A53421a&#9B3320n&#913220d&#873020r&#7D2F20a",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "cassandra",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &6Blutrünstig",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_ginger_bread",
+    "category": "pets",
+    "name": "&#CB986BK&#CE9165r&#D28A60ü&#D5835Am&#D87C54e&#DC754Fl&#DF6E49m&#E26743o&#E6603En&#E95938s&#EC5232t&#F04B2De&#F34427r",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "ginger_bread",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &bJäger XP Boost",
+      "  &8- &6Late Night Snack",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_calestia",
+    "category": "pets",
+    "name": "&#88E3E3C&#A6E5D2e&#C5E7C2l&#E3E9B1e&#F3E4B2s&#F6D7C4t&#F9CAD7i&#FCBDE9a",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "calestia",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &6Pferdestärke",
+      "  &8- &dKunterbunt",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_loot_goblin",
+    "category": "pets",
+    "name": "&#C6E830F&#9FC530l&#78A22Fi&#6B8B35n&#908A48k&#B6895Bz&#AF7950a&#936237h&#774A1En",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "loot_goblin",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &aExtra Füllung",
+      "  &8- &eFlüstern des Schatzes",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "pet_t_rex",
+    "category": "pets",
+    "name": "&#534C2DG&#53482Dr&#54442Ca&#54402Cf&#553C2C &#55382BZ&#56342Ba&#5E3B33h&#6D4D42n&#7C6052s&#8C7261t&#9B8471e&#AB9780i&#BAA990n",
+    "material": "PAPER",
+    "price": 1000,
+    "pet": "t_rex",
+    "lore": [
+      "&8► &fDieses Haustier bringt diese",
+      "  &fpassiven Effekte mit sich:",
+      "  &8- &6Brüllen des Königs",
+      "  &8- &cUrzeitlicher Hunger",
+      "",
+      "&bⓘ &fMehr Infos unter &e/pets"
+    ]
+  },
+  {
+    "id": "starter",
+    "category": "bundles",
+    "name": "&aStarter-Bündel",
+    "material": "CHEST",
+    "price": 500,
+    "once": true,
+    "coins": 25000,
+    "keys": {
+      "Beginner": 5
+    },
+    "deferred": [
+      "Neuankömmling-Titel",
+      "Fly-Booster"
+    ],
+    "lore": [
+      "&fInhalt des Bündels:",
+      "&a+ &e25.000 ⛂",
+      "&a+ &f5 Beginner Crates",
+      "&6• &7Neuankömmling-Titel: folgt später",
+      "&6• &7Fly-Booster: folgt später",
+      "",
+      "&cNur einmal pro Spieler kaufbar.",
+      "&7Titel und Booster werden noch nicht ausgegeben."
+    ]
+  },
+  {
+    "id": "crate_bundle",
+    "category": "bundles",
+    "name": "&5Crate-Bündel",
+    "material": "CHEST",
+    "price": 1500,
+    "keys": {
+      "Beginner": 3,
+      "Expert": 3,
+      "Luxus": 3,
+      "Plot": 1
+    },
+    "lore": [
+      "&e[⭐] &7Bündel! Normalpreis: 2.100 Taler",
+      "&fInhalt des Bündels:",
+      "&a+ &f3 Beginner Crates",
+      "&a+ &f3 Expert Crates",
+      "&a+ &f3 Luxus Crates",
+      "&a+ &f1 Plot Crate"
+    ]
+  },
+  {
+    "id": "booster_bundle",
+    "category": "bundles",
+    "name": "&5Booster-Bündel",
+    "material": "ENDER_CHEST",
+    "price": 1900,
+    "blocked": true,
+    "lore": [
+      "&7Enthält je einen der sechs Booster.",
+      "&cBooster-System noch nicht verfügbar."
+    ]
+  },
+  {
+    "id": "tokens_600",
+    "category": "tokens",
+    "name": "&#5645BC600 Möbeltokens",
+    "material": "PAPER",
+    "price": 500,
+    "tokens": 600,
+    "lore": [
+      "&8► &fMit diesen Möbeltokens kannst",
+      "  &fdu dir Möbel im &6/möbel &fMenü kaufen."
+    ]
+  },
+  {
+    "id": "tokens_1400",
+    "category": "tokens",
+    "name": "&#5645BC1.400 Möbeltokens",
+    "material": "PAPER",
+    "price": 1000,
+    "tokens": 1400,
+    "lore": [
+      "&8► &fMit diesen Möbeltokens kannst",
+      "  &fdu dir Möbel im &6/möbel &fMenü kaufen."
+    ]
+  },
+  {
+    "id": "tokens_4000",
+    "category": "tokens",
+    "name": "&#5645BC4.000 Möbeltokens",
+    "material": "PAPER",
+    "price": 2500,
+    "tokens": 4000,
+    "lore": [
+      "&8► &fMit diesen Möbeltokens kannst",
+      "  &fdu dir Möbel im &6/möbel &fMenü kaufen."
+    ]
+  }
+]

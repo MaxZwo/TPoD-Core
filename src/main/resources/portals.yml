@@ -1,0 +1,58 @@
+# Aus deiner bisherigen CMI Saves/Portals.yml übernommen.
+CBBIG:
+  cbbig_to_citybuild:
+    Loc: "-50.0:64.0:-35.0:-48.0:68.0:-35.0"
+    color: "#FFA500"
+    particleAmount: 20
+    requiresPerm: true
+    commands:
+      - "plotwelt"
+  cbbig_to_farmwelt:
+    Loc: "-38.0:64.0:-35.0:-36.0:68.0:-35.0"
+    color: "#006400"
+    particleAmount: 20
+    requiresPerm: true
+    commands:
+      - "farmwelt"
+CBSMALL:
+  cbsmall_to_citybuild:
+    Loc: "-7.0:64.0:9.0:-5.0:68.0:9.0"
+    color: "#FFA500"
+    particleAmount: 20
+    requiresPerm: true
+    commands:
+      - "plotwelt"
+  cbsmall_to_farmwelt:
+    Loc: "5.0:64.0:9.0:7.0:68.0:9.0"
+    color: "#006400"
+    particleAmount: 20
+    requiresPerm: true
+    commands:
+      - "farmwelt"
+Lobby:
+  lobby_to_citybuild:
+    Loc: "15.0:62.0:49.0:15.0:65.0:51.0"
+    color: "#FFA500"
+    particleAmount: 20
+    requiresPerm: true
+    commands:
+      - "plotwelt"
+  lobby_to_farmworld:
+    Loc: "15.0:62.0:37.0:15.0:65.0:39.0"
+    color: "#006400"
+    particleAmount: 20
+    requiresPerm: true
+    commands:
+      - "farmwelt"
+  lobby_to_ikea:
+    Loc: "-15.0:62.0:49.0:-15.0:65.0:51.0"
+    color: "#FFA500"
+    particleAmount: 20
+    requiresPerm: true
+    teleport: "Ikea;0.5;64.0;0.5;0.04;1.06"
+  lobby_to_pvp:
+    Loc: "-15.0:62.0:37.0:-15.0:65.0:39.0"
+    color: "#731E8F"
+    particleAmount: 20
+    requiresPerm: true
+    teleport: "PVP;-56.5;111.0;44.5;0.0;0.0"

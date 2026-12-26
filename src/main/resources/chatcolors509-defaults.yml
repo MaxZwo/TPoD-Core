@@ -1,0 +1,238 @@
+befehle-regeln:
+  chatcolors:
+    title: '&8     &#ff2b2b&lM&#ff7a00&lö&#ffd400&lg&#7dff00&ll&#00ff9a&li&#00e5ff&lc&#0062ff&lh&#6f00ff&le
+      &#ff00a8&lC&#ff2b2b&lh&#ff7a00&la&#ffd400&lt&#7dff00&lf&#00ff9a&la&#00e5ff&lr&#0062ff&lb&#6f00ff&le&#ff00a8&ln'
+    filler:
+      material: WHITE_STAINED_GLASS_PANE
+      name: ' '
+    minecraft-info-item:
+      material: CREEPER_BANNER_PATTERN
+      slot: 4
+      name: '&2Minecraft Farben'
+    info-item:
+      material: NETHER_STAR
+      slot: 40
+      name: '&eTPoD Farben'
+    items:
+      black:
+        slot: 9
+        code: '&0'
+        permission: tpodcore.chatcolor.0
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzYyN2U5NjdmZWJlNTQ5YmFhOWE0M2ZlMGMyNDViNjA3MTAyZTk3YWI5MDdmNzUyMzZhOTZlNTc0MThlNjJmNCJ9fX0=
+        name: '&0&lSchwarz'
+        example-text: '&0Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_blue:
+        slot: 10
+        code: '&1'
+        permission: tpodcore.chatcolor.1
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2UyYjVkZTljNmUyYjVmYTIwYzgyYzBlODlhMTc3MmFhMGQwYzIyZjk4N2VhN2QwMzg4Y2Y5MDE1MDg1ODkzYSJ9fX0=
+        name: '&1&lDunkelblau'
+        example-text: '&1Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_green:
+        slot: 11
+        code: '&2'
+        permission: tpodcore.chatcolor.2
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2U3MDIwODJhZmI4MDE2ZGUyZTE5MDE0MzYwNWEwOGJlMDVjNGU2NmI2YTE5ODM5MDVhYjgxOTAxZGVkNDQ2NiJ9fX0=
+        name: '&2&lDunkelgrün'
+        example-text: '&2Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_aqua:
+        slot: 12
+        code: '&3'
+        permission: tpodcore.chatcolor.3
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDA2NjZlYTFjNzQ4OWE3ODVkNWIyNDY5ODM3MTc4NmFkMjBmNWFmYTJlNDQwYTk3NzE4NTk3MDQ1ZTUyNGFmOSJ9fX0=
+        name: '&3&lTürkis'
+        example-text: '&3Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_red:
+        slot: 13
+        code: '&4'
+        permission: tpodcore.chatcolor.4
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDNmN2I5YzljOTNkMDBhNGI5NzQwZDZiYzUyODdjYTRlOTRmYzdjZjM4MDI1NDdiM2VlYmE4MzVkMmQ2MGUxYSJ9fX0=
+        name: '&4&lDunkelrot'
+        example-text: '&4Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_purple:
+        slot: 14
+        code: '&5'
+        permission: tpodcore.chatcolor.5
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDE3Yjc2YjE4OTljMjZkNGRhMjcwN2ZkMGNkZjNmOGViYmRjNjMyMDliOGNlYWUzNmQ2OGM3YjI5NjVkNjFlMCJ9fX0=
+        name: '&5&lMagenta'
+        example-text: '&5Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      gold:
+        slot: 15
+        code: '&6'
+        permission: tpodcore.chatcolor.6
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzg4OGQ1NTM3OTMxMmU5MDA1YmNkNDczMThmN2ZiZDM2OWVjMmRiN2FjMzA0ODY3OTQyZmNkMGRjYzg4MzA5In19fQ==
+        name: '&6&lGold'
+        example-text: '&6Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      gray:
+        slot: 16
+        code: '&7'
+        permission: tpodcore.chatcolor.7
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWY4NWVjY2Y5ZjU2ZDc3Y2Y4NWM2M2JiYWU4YTQwMDYwMzJmODhiNzJlZTYwN2RkMGM4NDdlZDRkMWE4YTIzYyJ9fX0=
+        name: '&7&lHellgrau'
+        example-text: '&7Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_gray:
+        slot: 17
+        code: '&8'
+        permission: tpodcore.chatcolor.8
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWZiY2E3ODMzNDk4NjVkZDBkNjM5YTBiNTdlNGI3NzA3MDczOTk4M2U3ZDQ5ZjBjOWUxZTllYWY4NzExNDk3OCJ9fX0=
+        name: '&8&lGrau'
+        example-text: '&8Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      blue:
+        slot: 18
+        code: '&9'
+        permission: tpodcore.chatcolor.9
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNThlODllODk5NTcwOGFlZGU2MWExMjYwODUwMTQyM2E5OTc3YzkxN2QyOGI3OTA0MGExMGZiZDk1MjliM2EwMSJ9fX0=
+        name: '&9&lBlau'
+        example-text: '&9Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      green:
+        slot: 19
+        code: '&a'
+        permission: tpodcore.chatcolor.a
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2IzMTIzZjBjMDc1ZmRmMzNiNDZhNWU1MzQ1ZDA1M2Q3NTExZTI3MmRhMzM1MzYyNTJkYzU2NmU5Mjc2MzRmMCJ9fX0=
+        name: '&a&lGrün'
+        example-text: '&aEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      aqua:
+        slot: 20
+        code: '&b'
+        permission: tpodcore.chatcolor.b
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjM2Y2ExMTdlNDRlNzMwNTIzMmZlZmE3YmJiMjc3NmUxNTgyMGI2MGNlOWMwOWMwOGRjYzJiMmYxZjljMTNkZiJ9fX0=
+        name: '&b&lAqua'
+        example-text: '&bEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      red:
+        slot: 21
+        code: '&c'
+        permission: tpodcore.chatcolor.c
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWRlZDY5N2JjNzdkNTFkN2ZkYTVhNDQ1MTU2YzgwMWE4YjIyNzNhZmVlZGE0MDY2ZDQ5NWU0M2QwYzk0MTEyMSJ9fX0=
+        name: '&c&lRot'
+        example-text: '&cEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      light_purple:
+        slot: 22
+        code: '&d'
+        permission: tpodcore.chatcolor.d
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGY0ZjQwZGU5YTEzYTRhODM0YWRlMWJlN2UxZmIwYWFmZWEyNjQ2ZWVhNzljNDBhMTM2ZGRiZWQwYmQ5ODRkNiJ9fX0=
+        name: '&d&lPink'
+        example-text: '&dEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      yellow:
+        slot: 23
+        code: '&e'
+        permission: tpodcore.chatcolor.e
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjYxZThiNWExODY2ZDZjOGUyNDM4Y2E4NDAzZjZlYzc2Njg2ODFjMDFkYzdjNGNlNzMwZjhmZmY4Y2EyYThkZCJ9fX0=
+        name: '&e&lGelb'
+        example-text: '&eEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      white:
+        slot: 24
+        code: '&f'
+        permission: tpodcore.chatcolor.f
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjJmZTA0NzkwMzRkZjJhODYyMTZlZGY4NjUxNzNkN2U3MzhiNTRjZmQwZTQ5NDAyOTUyYTE5Mjg3NTZhYTBiYiJ9fX0=
+        name: '&f&lWeiß'
+        example-text: '&fEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      l:
+        slot: 27
+        code: '&l'
+        permission: tpodcore.chatcolor.l
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmFkY2Y5NjEwNjYxM2EzM2QzZDJhNDY0YWRiMWIxYTVjNWUwY2IxMWRjZTcyOTI2YjU5OTk0M2UzNjNkZiJ9fX0=
+        name: '&f&lFett'
+        example-text: '&f&lEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      m:
+        slot: 28
+        code: '&m'
+        permission: tpodcore.chatcolor.m
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2Y4MzM0MTUxYzIzNGY0MTY0NzExM2JlM2VhZGYyODdkMTgxNzExNWJhYzk0NDVmZmJiYmU5Y2IyYjI4NGIwIn19fQ==
+        name: '&f&mDurchgestrichen'
+        example-text: '&f&mEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      n:
+        slot: 29
+        code: '&n'
+        permission: tpodcore.chatcolor.n
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmM0ZDc1Yjk5ZmFlYzVlMTJhZDJmOTJkYTYxYWM0OTI2MjZlNTA1YjZhODRmNmQ2OWJiZjI0OTllN2I4NDQyNyJ9fX0=
+        name: '&f&nUnterstrichen'
+        example-text: '&f&nEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      o:
+        slot: 30
+        code: '&o'
+        permission: tpodcore.chatcolor.o
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2JmZjgyMTFlM2Q5ZDE2YjRjYTJjMjBjZDJhNmY5OWNjZThmZTRkOThlZjVjYTU1MTZmNTFmMjVjZjFjMzEifX19
+        name: '&f&oKursiv'
+        example-text: '&f&oEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      r:
+        slot: 31
+        code: '&r'
+        permission: tpodcore.chatcolor.r
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzM5ODg2YTkxNDgxOTM2NDg1OTgzNzAyNGM0YmNmYTg1M2Q4NmJkODJiZTU0MTdkNjhjMDU3Yjg0MzMifX19
+        name: '&fReset'
+        example-text: '&fEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      g:
+        slot: 45
+        code: '&g'
+        permission: tpodcore.chatcolor.g
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODU3ODg0MTdhNzBhYmYzMGY3MjNhNWQzYWNjYTQzOTY0NDQ5ODAzOGUwYmZlNzJjZjdiOWRmOTQwY2Q0MDNmNiJ9fX0=
+        hex: '#0088FF'
+        name: '&#0088FF&l&g'
+        example-text: '&#0088FFEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      h:
+        slot: 46
+        code: '&h'
+        permission: tpodcore.chatcolor.h
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2FiNjFmMjhiNTBjMWM2N2UwNTliNWU0NTcyYmE1YmRiMjg4MzI0N2JkODQ1MzllZTg0Y2Y4NDdmYzgxZTIzNiJ9fX0=
+        hex: '#85D344'
+        name: '&#85D344&l&h'
+        example-text: '&#85D344Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &aLegend'
+      i:
+        slot: 47
+        code: '&i'
+        permission: tpodcore.chatcolor.i
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDhkNTVkODIzYzhiOWNmZjRiYTQwMmU2NDNjYjg0MTU2MWYzOThmNjk3MDcwZGZlZWQ0NzEyNGE1YTc2NGQwNiJ9fX0=
+        hex: '#5A0CEC'
+        name: '&#5A0CEC&l&i'
+        example-text: '&#5A0CECEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &aLegend'
+      j:
+        slot: 48
+        code: '&j'
+        permission: tpodcore.chatcolor.j
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDYxYTU2OTFjMjNhOWIxZmE4ODhhYzgxNGNmZjA1MWFkYmRlOTNmZTMwYjVmYTAzZmZiZGRjYzQ0MmU2Nzc2In19fQ==
+        hex: '#E8CE9B'
+        name: '&#E8CE9B&l&j'
+        example-text: '&#E8CE9BEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &aLegend'
+      p:
+        slot: 49
+        code: '&p'
+        permission: tpodcore.chatcolor.p
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGQ3YmRjNzRiYzkyNGRhN2FhYzYzNGQzN2YzOGRmNWQ1M2E5M2RkNDdiZmY5ZDBlZTQxYWVhZGEzMWQ2MGY1NiJ9fX0=
+        hex: '#712E36'
+        name: '&#712E36&l&p'
+        example-text: '&#712E36Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &dPlatin'
+      q:
+        slot: 50
+        code: '&q'
+        permission: tpodcore.chatcolor.q
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDhhYTM2YzdhODk4MWRjODk5ZDZkN2RlZDFiMTBkYmNmYzBlNmNhNGU5YWVhMjFmZjk3OTFhMzMwYTNhZTkzMiJ9fX0=
+        hex: '#FC5E1F'
+        name: '&#FC5E1F&l&q'
+        example-text: '&#FC5E1FEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &dPlatin'

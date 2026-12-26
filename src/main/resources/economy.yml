@@ -1,0 +1,26 @@
+# TPoD-Core - Economy
+vault:
+  primary-currency: muenzen
+
+currencies:
+  muenzen:
+    name: "Münzen"
+    symbol: "⛂"
+    start-balance: 500.0
+    decimals: true
+    transfer-enabled: true
+    transfer-minimum: 0.01
+  tp-taler:
+    name: "TP-Taler"
+    symbol: "Ⓣ"
+    start-balance: 0
+    decimals: false
+    transfer-enabled: false
+    transfer-minimum: 1
+  moebeltokens:
+    name: "Möbeltokens"
+    symbol: "🪑"
+    start-balance: 0
+    decimals: false
+    transfer-enabled: false
+    transfer-minimum: 1

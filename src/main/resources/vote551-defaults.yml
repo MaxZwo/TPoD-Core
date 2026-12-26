@@ -1,0 +1,70 @@
+enabled: true
+revision551: true
+icons:
+  enabled: true
+debug: false
+normal-coins:
+  maximum: 100
+sites:
+  '0':
+    url: https://minecraft-server.eu/vote/index/20CE5
+    reset: midnight-europe-berlin
+  '1':
+    url: https://www.minecraft-serverlist.net/vote/51950
+    reset: midnight-europe-berlin
+golden-coins:
+  maximum: 5
+  daily-completion-reward: 0
+normal-shop:
+  items:
+    Beginner_crate:
+      enabled: true
+      name: '&9Beginner Crate'
+      material: TRIPWIRE_HOOK
+      cost: 4
+      command: '@crate Beginner 1'
+    Expert_crate:
+      enabled: true
+      name: '&4Expert Crate'
+      material: TRIPWIRE_HOOK
+      cost: 12
+      command: '@crate Expert 1'
+    Luxus_crate:
+      enabled: true
+      name: '&5Luxus Crate'
+      material: TRIPWIRE_HOOK
+      cost: 20
+      command: '@crate Luxus 1'
+golden-shop:
+  items:
+    Prestige_crate:
+      enabled: true
+      name: '&6Prestige Crate'
+      material: CHEST
+      cost: 3
+      slot: 39
+      command: '@crate Prestige 1'
+      lore:
+      - '&8► &fDu erhältst diese Crate direkt'
+      - '  &fin das &b/crate &fMenü gutgeschrieben.'
+    Plot_crate:
+      enabled: true
+      name: '&2Plot Crate'
+      material: CHEST
+      cost: 3
+      slot: 41
+      command: '@crate Plot 1'
+      lore:
+      - '&8► &fDu erhältst diese Crate direkt'
+      - '  &fin das &b/crate &fMenü gutgeschrieben.'
+    furniture_tokens:
+      enabled: true
+      name: '#5645BC500 Möbeltokens'
+      material: NAME_TAG
+      cost: 1
+      slot: 49
+      command: '@tokens 500'
+      lore:
+      - '&8► &fMit &9Möbeltokens &fkannst du dir'
+      - '  &fMöbel im &9/möbel &fMenü oder in'
+      - '  &9/warp Möbelhaus &fkaufen.'

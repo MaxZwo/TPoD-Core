@@ -1,0 +1,24 @@
+# TPoD-Core: Eigenständige Crate-Gewinne. Gewicht = relatives Losgewicht.
+name: '&2Plot Crate'
+enabled: true
+permission: ''
+cooldown-seconds: 0
+items:
+  dirt:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:dirt
+    count: 1
+    schema_version: 1
+  plot_crate:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:green_shulker_box
+    count: 1
+    components:
+      minecraft:lore: '[{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"►
+        ",underlined:0b},{color:"yellow",italic:0b,text:" "},{color:"yellow",italic:0b,text:"24
+        mögliche Gewinne"}],text:""}]'
+      minecraft:custom_name: '{extra:[{color:"dark_green",italic:0b,text:"Plot Crate"}],text:""}'
+    schema_version: 1
+rewards: {}

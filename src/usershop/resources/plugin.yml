@@ -1,0 +1,17 @@
+name: UserShop
+version: 1.0-tpod545
+main: de.maxzwo.usershop.UserShopPlugin
+api-version: '1.21'
+author: maxzwo
+depend:
+- Vault
+- TPoD-Core
+description: UserShop Plugin von maxzwo
+commands:
+  usershop:
+    description: UserShop Hauptbefehl
+    usage: /usershop reload
+permissions:
+  usershop.reload:
+    description: Erlaubt /usershop reload
+    default: op

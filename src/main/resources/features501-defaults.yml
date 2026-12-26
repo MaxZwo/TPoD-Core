@@ -1,0 +1,30 @@
+features:
+  settings:
+    auto-fly-worlds: Lobby,Ikea,CBSMALL,CBBIG
+  discord-url: 'https://discord.gg/udgwSGF26'
+  links:
+    website: 'https://www.TPoD.net'
+    shop: 'https://shop.TPoD.net'
+    rules: 'https://www.TPoD.net/regeln'
+    discord: 'https://discord.gg/udgwSGF26'
+    tiktok: ''
+    instagram: ''
+    whatsapp: ''
+  help:
+    launch-date: ''
+  profile:
+    actions:
+      Titel: ''
+      Haustiere: ''
+      Sammlung: ''
+      Partikel: ''
+      Verwandlungen: ''
+      Effekte: ''
+      Postfach: ''
+    job-levels:
+      woodcutter: '-/-'
+      miner: '-/-'
+      farmer: '-/-'
+      hunter: '-/-'
+      fisher: '-/-'
+

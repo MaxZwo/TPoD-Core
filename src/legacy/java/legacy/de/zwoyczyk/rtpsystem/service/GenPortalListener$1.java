@@ -1,0 +1,78 @@
+package legacy.de.zwoyczyk.rtpsystem.service;
+import org.objectweb.asm.*;
+public final class GenPortalListener$1 implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ private Label label1;
+ private Label label2;
+ private Label label3;
+ private Label label4;
+ private Label label5;
+ private Label label6;
+ private Label label7;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V21, ACC_SUPER | ACC_SYNTHETIC, "de/zwoyczyk/rtpsystem/service/PortalListener$1", null, "java/lang/Object", null);
+  classWriter.visitSource("PortalListener.java", null);
+  classWriter.visitNestHost("de/zwoyczyk/rtpsystem/service/PortalListener");
+  classWriter.visitOuterClass("de/zwoyczyk/rtpsystem/service/PortalListener", null, null);
+  classWriter.visitInnerClass("org/bukkit/event/player/PlayerTeleportEvent$TeleportCause", "org/bukkit/event/player/PlayerTeleportEvent", "TeleportCause", ACC_PUBLIC | ACC_FINAL | ACC_STATIC | ACC_ENUM);
+  classWriter.visitInnerClass("de/zwoyczyk/rtpsystem/service/PortalListener$1", null, null, ACC_STATIC | ACC_SYNTHETIC);
+  fieldVisitor = classWriter.visitField(ACC_FINAL | ACC_STATIC | ACC_SYNTHETIC, "$SwitchMap$org$bukkit$event$player$PlayerTeleportEvent$TeleportCause", "[I", null, null);
+  fieldVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_STATIC, "<clinit>", "()V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  label1 = new Label();
+  label2 = new Label();
+  methodVisitor.visitTryCatchBlock(label0, label1, label2, "java/lang/NoSuchFieldError");
+  label3 = new Label();
+  label4 = new Label();
+  label5 = new Label();
+  methodVisitor.visitTryCatchBlock(label3, label4, label5, "java/lang/NoSuchFieldError");
+  label6 = new Label();
+  methodVisitor.visitLabel(label6);
+  methodVisitor.visitLineNumber(52, label6);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "org/bukkit/event/player/PlayerTeleportEvent$TeleportCause", "values", "()[Lorg/bukkit/event/player/PlayerTeleportEvent$TeleportCause;", false);
+  methodVisitor.visitInsn(ARRAYLENGTH);
+  methodVisitor.visitIntInsn(NEWARRAY, T_INT);
+  methodVisitor.visitFieldInsn(PUTSTATIC, "de/zwoyczyk/rtpsystem/service/PortalListener$1", "$SwitchMap$org$bukkit$event$player$PlayerTeleportEvent$TeleportCause", "[I");
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitFieldInsn(GETSTATIC, "de/zwoyczyk/rtpsystem/service/PortalListener$1", "$SwitchMap$org$bukkit$event$player$PlayerTeleportEvent$TeleportCause", "[I");
+  methodVisitor.visitFieldInsn(GETSTATIC, "org/bukkit/event/player/PlayerTeleportEvent$TeleportCause", "END_PORTAL", "Lorg/bukkit/event/player/PlayerTeleportEvent$TeleportCause;");
+  methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "org/bukkit/event/player/PlayerTeleportEvent$TeleportCause", "ordinal", "()I", false);
+  methodVisitor.visitInsn(ICONST_1);
+  methodVisitor.visitInsn(IASTORE);
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitJumpInsn(GOTO, label3);
+  methodVisitor.visitLabel(label2);
+  methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"java/lang/NoSuchFieldError"});
+  methodVisitor.visitVarInsn(ASTORE, 0);
+  methodVisitor.visitLabel(label3);
+  methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+  methodVisitor.visitFieldInsn(GETSTATIC, "de/zwoyczyk/rtpsystem/service/PortalListener$1", "$SwitchMap$org$bukkit$event$player$PlayerTeleportEvent$TeleportCause", "[I");
+  methodVisitor.visitFieldInsn(GETSTATIC, "org/bukkit/event/player/PlayerTeleportEvent$TeleportCause", "NETHER_PORTAL", "Lorg/bukkit/event/player/PlayerTeleportEvent$TeleportCause;");
+  methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "org/bukkit/event/player/PlayerTeleportEvent$TeleportCause", "ordinal", "()I", false);
+  methodVisitor.visitInsn(ICONST_2);
+  methodVisitor.visitInsn(IASTORE);
+  methodVisitor.visitLabel(label4);
+  label7 = new Label();
+  methodVisitor.visitJumpInsn(GOTO, label7);
+  methodVisitor.visitLabel(label5);
+  methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"java/lang/NoSuchFieldError"});
+  methodVisitor.visitVarInsn(ASTORE, 0);
+  methodVisitor.visitLabel(label7);
+  methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(3, 1);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

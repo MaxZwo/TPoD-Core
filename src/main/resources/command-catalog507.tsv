@@ -1,0 +1,153 @@
+afk	spieler		tpod-registriert	
+auction	spieler	ah,auktion	tpod-registriert	
+auctionexpired	spieler		ausgeblendet	
+backpack	spieler		vorbereitet	
+bannersichern	spieler		tpod-registriert	
+bewerben	spieler		vorbereitet	
+blackmarket	spieler		vorbereitet	
+booster	spieler		vorbereitet	
+bug	spieler	bugs	tpod-registriert	
+chat	spieler	chats	tpod-registriert	
+chatcolores	spieler	chatfarben,chatcolors	tpod-registriert	
+chatsmileys	spieler		tpod-registriert	
+code	spieler		vorbereitet	
+command	spieler	commands,befehl,befehle	tpod-registriert	
+config	spieler	settings	tpod-registriert	
+cooldowns	spieler	cd,admincooldowns	tpod-registriert	
+crate	spieler		vorbereitet	
+deco	spieler		vorbereitet	
+delhome	spieler		vorbereitet	
+discord	spieler		tpod-registriert	
+disguise	spieler		vorbereitet	
+emote	spieler		vorbereitet	
+enchants	spieler		vorbereitet	
+farmwelt	spieler	farmworld	tpod-registriert	
+freebuild	spieler		ausgeblendet	
+friend	spieler	f	tpod-registriert	
+furniture	spieler		vorbereitet	
+gg	spieler		vorbereitet	
+guide	spieler		vorbereitet	
+handelchat	spieler	handelschat,tradechat	tpod-registriert	
+help	spieler	hilfe	tpod-registriert	
+home	spieler		vorbereitet	
+homepage	spieler		vorbereitet	
+homes	spieler		vorbereitet	
+ignore	spieler		tpod-registriert	Persistente Ignorierliste mit automatischem Team-Schutz.
+ignorelist	spieler		tpod-registriert	Persistente Ignorierliste mit automatischem Team-Schutz.
+instagram	spieler		vorbereitet	
+job	spieler		vorbereitet	
+jobs	spieler		vorbereitet	
+jobworkbench	spieler		vorbereitet	
+knockbackffa	spieler		vorbereitet	
+list	spieler		tpod-registriert	
+mail	spieler		vorbereitet	
+money	spieler	balance	tpod-registriert	
+msg	spieler	message,tell,w,whisper	tpod-registriert	
+muenzen	spieler	münzen	tpod-registriert	
+onlineshop	spieler		tpod-registriert	
+particle	spieler	partikel	vorbereitet	
+pay	spieler		tpod-registriert	
+pet	spieler		vorbereitet	
+pinata	spieler		vorbereitet	
+ping	spieler		vorbereitet	
+plot	spieler		vorbereitet	
+plotwelt	spieler	plotworld	tpod-registriert	
+profil	spieler	profile	tpod-registriert	
+quest	spieler		vorbereitet	
+questshop	spieler		vorbereitet	
+rank	spieler	rang	tpod-registriert	
+recipe	spieler		vorbereitet	
+regeln	spieler	rules	tpod-registriert	
+reply	spieler	r	tpod-registriert	
+report	spieler		tpod-registriert	Report- und Moderationssystem mit SQLite-Spielerakte.
+rtp	spieler		vorbereitet	
+sethome	spieler		vorbereitet	
+shop	spieler		vorbereitet	
+sommer	spieler		vorbereitet	
+spawn	spieler		tpod-registriert	
+spawner	spieler		vorbereitet	
+speed	spieler		vorbereitet	
+spielzeit	spieler	playtime,ot	tpod-registriert	
+store	spieler		vorbereitet	
+teamspeak	spieler		vorbereitet	
+tiktok	spieler		vorbereitet	
+title	spieler		vorbereitet	
+top	spieler		vorbereitet	
+tpa	spieler		tpod-registriert	
+tpaccept	spieler		tpod-registriert	
+tpahere	spieler		tpod-registriert	
+tpdeny	spieler		tpod-registriert	
+tpodcorepvpjoin	spieler		ausgeblendet	
+tpodrewind	spieler		vorbereitet	Aus /mixelrewind im Beispiel wird der TPoD-Name /tpodrewind.
+tprevoke	spieler		vorbereitet	
+trade	spieler	handel,handeln	tpod-registriert	
+trash	spieler		vorbereitet	
+undisguise	spieler		vorbereitet	
+unignore	spieler		tpod-registriert	Persistente Ignorierliste mit automatischem Team-Schutz.
+warp	spieler		vorbereitet	
+warplist	spieler		vorbereitet	
+whatsapp	spieler		vorbereitet	
+wiki	spieler		vorbereitet	
+youtube	spieler		vorbereitet	
+anvil	hero		vorbereitet	
+feed	hero		tpod-registriert	15 Minuten bis Moderator+, ab Developer ohne Cooldown.
+repair	hero	fix	tpod-registriert	Reparaturmenü mit Münzen, Erfahrung und Cooldown.
+smithingtable	hero		vorbereitet	
+stonecutter	hero		vorbereitet	
+workbench	hero	wb	vorbereitet	
+champgiveaway	legend		vorbereitet	
+enderchest	legend	ec,endertruhe	tpod-registriert	Eigene Enderchest. Abweichung zur Word-Tabelle (Hero): zuletzt ausdrücklich Legend gewünscht.
+fly	legend	fl	tpod-registriert	Manuell: Legend bis Builder nur CityBuild; JrSupporter auch Spawn; Supporter bis Moderator+ auch PvP; ab Developer überall. Automatisches /fly bleibt gemäß letzter Absprache ausschließlich in CBSMALL/CBBIG.
+glow	legend		tpod-registriert	Abweichung zur Word-Tabelle (Hero): zuletzt ausdrücklich Legend gewünscht.
+hat	legend		vorbereitet	
+invsee	legend		tpod-registriert	
+sign	legend	signieren	tpod-registriert	Legend 30 Minuten; Platin bis Moderator+ 15 Minuten; ab Developer ohne Cooldown.
+sit	legend		vorbereitet	
+skull	legend	kopf,head	tpod-registriert	Legend 30 Minuten; Platin bis Moderator+ 20 Minuten; ab Developer ohne Cooldown.
+nightvision	platin	nachtsicht	tpod-registriert	
+playersit	platin		vorbereitet	
+skullvalue	platin	kopfvalue,headvalue	tpod-registriert	6 Stunden; bestehender Admin-/Inhaber-Bypass.
+storage	platin		vorbereitet	
+gamemode	builder	gm	tpod-registriert	Builder: 0–3 nur Bau-Welt; JrSupporter bis Moderator+: 0 und 3; ab Developer überall. Vorhandene Laufzeitrechte bleiben separat maßgeblich.
+tp	jrsupporter		vorbereitet	
+ban	supporter		tpod-registriert	Report- und Moderationssystem mit SQLite-Spielerakte.
+history	supporter	akte	tpod-registriert	Report- und Moderationssystem mit SQLite-Spielerakte.
+mute	supporter		tpod-registriert	Report- und Moderationssystem mit SQLite-Spielerakte.
+sign flower	supporter		vorbereitet	Blumen erst ab Supporter; JrSupporter bleibt ausgeschlossen. Vorhandener Blumen-Cooldown bleibt unverändert.
+unban	supporter		tpod-registriert	Report- und Moderationssystem mit SQLite-Spielerakte.
+unmute	supporter		tpod-registriert	Report- und Moderationssystem mit SQLite-Spielerakte.
+adminautomessage	admin		tpod-registriert	
+adminenderchest	admin	adminec	tpod-registriert	
+admininvsee	admin	admininventar	tpod-registriert	
+adminmoebeltokens	admin	adminmöbeltokens,adminfurnituretokens	tpod-registriert	
+adminmotd	admin		tpod-registriert	
+adminmuenzen	admin	adminmünzen,admincoins	tpod-registriert	
+adminrank	admin	adminrang	tpod-registriert	
+adminresourcepack	admin		tpod-registriert	
+adminserverneustart	admin	adminrestart	tpod-registriert	
+admintp-taler	admin	admintptokens	tpod-registriert	
+adminweltreset	admin	adminworldreset	tpod-registriert	
+adminwhitelist	admin		tpod-registriert	
+afkadmin	admin		tpod-registriert	
+befehleregelnreload	admin	commandsreload	tpod-registriert	
+clearlag	admin		tpod-registriert	
+fahrstuhl	admin	fs,lift	tpod-registriert	
+modify	moderator+		tpod-registriert	
+plugins	admin		vorbereitet	TPoD-Verwaltungsregel hat Vorrang vor der blauen Spieler-Markierung im Beispiel.
+rtpsystem	admin	rtps	tpod-registriert	
+sign remove	admin		vorbereitet	
+testmessage	admin		vorbereitet	Interner Testbefehl: ab Admin, nicht als öffentlicher Chat-Test freigegeben.
+tpodcore	admin	tcore	tpod-registriert	
+chatclear	jrsupporter		tpod-registriert	Report- und Moderationssystem mit SQLite-Spielerakte.
+warn	supporter	ermahnen	tpod-registriert	Report- und Moderationssystem mit SQLite-Spielerakte.
+teamchat	jrsupporter	tc	tpod-registriert	
+vanish	jrsupporter	v	tpod-registriert	
+teamlist	jrsupporter		tpod-registriert	
+streamermode	streamer		tpod-registriert	
+werbung	streamer		tpod-registriert	
+support	spieler		tpod-registriert	
+usershop	spieler		tpod-registriert	
+vote	spieler		tpod-registriert	
+voteshop	spieler		tpod-registriert	
+adminvotesystem	admin		tpod-registriert	
+pvp	spieler		tpod-registriert	Teleport zur PvP-Lobby.

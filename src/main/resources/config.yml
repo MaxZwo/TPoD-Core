@@ -1,0 +1,2377 @@
+config-version: 59
+systems:
+  auction:
+    enabled: true
+  tpa:
+    enabled: true
+  reload:
+    enabled: true
+  rtp:
+    enabled: true
+  clearlag:
+    enabled: true
+permissions:
+  # =========================================================
+  # ZENTRALE BERECHTIGUNGS-PAKETE
+  # =========================================================
+  # In LuckPerms muessen nur diese Paket-Permissions vergeben werden.
+  # Wenn spaeter neue TPoD-Core-Funktionen hinzukommen, koennen deren
+  # Einzelrechte dem passenden Paket hinzugefuegt werden. Die LP-Gruppen
+  # muessen dann NICHT erneut angepasst werden.
+  bundles:
+    spieler:
+      permission: tpodcore.player
+      permissions:
+      - tpodcore.money
+      - tpodcore.pay
+      - tpodcore.spawn
+      - tpodcore.tpa
+      - tpodcore.tpahere
+      - tpodcore.tpaccept
+      - tpodcore.afk
+      - tpodcore.msg
+      - rtpsystem.use
+      - fahrstuhl.create
+      - fahrstuhl.use
+      - signsystem.use
+      - tpodcore.portal.*
+    admin:
+      permission: tpodcore.admin
+      inherits: spieler
+      permissions:
+      - tpodcore.reload
+      - tpodcore.befehleregeln.reload
+      - tpodcore.adminautomessage
+      - tpodcore.adminmuenzen
+      - tpodcore.admintp-taler
+      - tpodcore.adminmoebeltokens
+      - tpodcore.afk.admin
+      - tpodcore.fly
+      - minecraft.command.gamemode
+      - tpodcore.chat.bypass.duplicate
+      - tpodcore.chat.bypass.generalcooldown
+      - tpodcore.chat.bypass.tradecooldown
+      - signsystem.flower
+      - clearlag.admin
+      - rtpsystem.reload
+      - tpodcore.holograms.admin
+      - tpodcore.portals.admin
+      - fahrstuhl.reload
+      - fahrstuhl.jumppad.create
+    op:
+      permission: tpodcore.all
+      inherits: admin
+      everything: true
+      permissions:
+      - tpodcore.chatcolor.*
+      - signsystem.customtext
+      - signsystem.color
+      - signsystem.remove
+      - signsystem.cooldown.bypass
+      - signsystem.flower.cooldown.bypass
+  by-system:
+    core-admin:
+      tpodcore.reload: /tpodcore reload
+      tpodcore.befehleregeln.reload: /befehleregelnreload
+      tpodcore.adminautomessage: /adminautomessage [PvP]
+    afk:
+      tpodcore.afk: /afk
+      tpodcore.afk.admin: /afkadmin
+    chat:
+      tpodcore.msg: /msg und /r
+      tpodcore.chat.bypass.generalcooldown: Allgemeinen Chat-Cooldown umgehen
+      tpodcore.chat.bypass.tradecooldown: Handelschat-Cooldown umgehen
+      tpodcore.chat.bypass.duplicate: Duplikat-Sperre umgehen
+    chatcolors:
+      tpodcore.chatcolor.0: Chat-Code &0
+      tpodcore.chatcolor.1: Chat-Code &1
+      tpodcore.chatcolor.2: Chat-Code &2
+      tpodcore.chatcolor.3: Chat-Code &3
+      tpodcore.chatcolor.4: Chat-Code &4
+      tpodcore.chatcolor.5: Chat-Code &5
+      tpodcore.chatcolor.6: Chat-Code &6
+      tpodcore.chatcolor.7: Chat-Code &7
+      tpodcore.chatcolor.8: Chat-Code &8
+      tpodcore.chatcolor.9: Chat-Code &9
+      tpodcore.chatcolor.a: Chat-Code &a
+      tpodcore.chatcolor.b: Chat-Code &b
+      tpodcore.chatcolor.c: Chat-Code &c
+      tpodcore.chatcolor.d: Chat-Code &d
+      tpodcore.chatcolor.e: Chat-Code &e
+      tpodcore.chatcolor.f: Chat-Code &f
+      tpodcore.chatcolor.l: Chat-Code &l
+      tpodcore.chatcolor.m: Chat-Code &m
+      tpodcore.chatcolor.n: Chat-Code &n
+      tpodcore.chatcolor.o: Chat-Code &o
+      tpodcore.chatcolor.r: Chat-Code &r
+      tpodcore.chatcolor.g: Chat-Code &g
+      tpodcore.chatcolor.h: Chat-Code &h
+      tpodcore.chatcolor.i: Chat-Code &i
+      tpodcore.chatcolor.j: Chat-Code &j
+      tpodcore.chatcolor.p: Chat-Code &p
+      tpodcore.chatcolor.q: Chat-Code &q
+    signsystem:
+      signsystem.use: /sign - Items signieren
+      signsystem.customtext: /sign <Text> - eigenen Signaturtext verwenden
+      signsystem.color: Farbcodes im eigenen Signaturtext verwenden
+      signsystem.remove: /sign remove - normale Signaturen entfernen
+      signsystem.cooldown.bypass: normalen Signatur-Cooldown umgehen
+      signsystem.flower: /sign flower - eigene Rang-Blume automatisch über LuckPerms
+      signsystem.flower.cooldown.bypass: wöchentlichen Blumen-Cooldown umgehen
+    economy:
+      tpodcore.money: /money und /münzen
+      tpodcore.pay: /pay
+      tpodcore.adminmuenzen: /adminmünzen
+      tpodcore.admintp-taler: /admintp-taler
+      tpodcore.adminmoebeltokens: /adminmöbeltokens
+    teleport:
+      tpodcore.spawn: /spawn
+      tpodcore.tpa: /tpa
+      tpodcore.tpahere: /tpahere
+      tpodcore.tpaccept: /tpaccept und /tpdeny
+    movement:
+      tpodcore.fly: /fly
+      minecraft.command.gamemode: /gamemode und /gm
+    clearlag:
+      clearlag.admin: /clearlag und /clearlag reload
+    rtp:
+      rtpsystem.use: /farmwelt /freebuild / RTP benutzen
+      rtpsystem.reload: /rtpsystem reload
+    holograms:
+      tpodcore.holograms.admin: Hologramm-Verwaltung
+    portals:
+      tpodcore.portal.*: Alle Portal-Ziele
+      tpodcore.portals.admin: Portal-Verwaltung
+    tab:
+      tpodcore.tab.rankcolor: LuckPerms-Rangfarbe im TAB-Placeholder
+  player-commands:
+    afk:
+      command: /afk
+      permission: tpodcore.afk
+    auction:
+      command: /auction
+      permission: none
+    bannersichern:
+      command: /bannersichern
+      permission: none
+    bug:
+      command: /bug
+      permission: none
+    chat:
+      command: /chat
+      permission: none
+    chatcolores:
+      command: /chatcolores
+      permission: none
+    chatsmileys:
+      command: /chatsmileys
+      permission: none
+    command:
+      command: /command
+      permission: none
+    discord:
+      command: /discord
+      permission: none
+    handelchat:
+      command: /handelchat
+      permission: none
+    money:
+      command: /money
+      permission: tpodcore.money
+    msg:
+      command: /msg
+      permission: tpodcore.msg
+    muenzen:
+      command: /muenzen
+      permission: tpodcore.money
+    onlineshop:
+      command: /onlineshop
+      permission: none
+    pay:
+      command: /pay
+      permission: tpodcore.pay
+    regeln:
+      command: /regeln
+      permission: none
+    reply:
+      command: /reply
+      permission: tpodcore.msg
+    sign:
+      command: /sign [Text|remove|flower|help]
+      permission: signsystem.use (für normales Signieren; /sign flower separat über Blumen-Permission)
+    skull:
+      command: /skull (Spielername)
+      permission: Rang Legend oder höher; Rang wird über LuckPerms erkannt
+    spawn:
+      command: /spawn
+      permission: tpodcore.spawn
+    tpa:
+      command: /tpa
+      permission: tpodcore.tpa
+    tpaccept:
+      command: /tpaccept
+      permission: tpodcore.tpaccept
+    tpahere:
+      command: /tpahere
+      permission: tpodcore.tpahere
+    tpdeny:
+      command: /tpdeny
+      permission: tpodcore.tpaccept
+  admin-commands:
+    adminmoebeltokens:
+      command: /adminmoebeltokens
+      permission: tpodcore.adminmoebeltokens
+    adminmuenzen:
+      command: /adminmuenzen
+      permission: tpodcore.adminmuenzen
+    admintp-taler:
+      command: /admintp-taler
+      permission: tpodcore.admintp-taler
+    afkadmin:
+      command: /afkadmin
+      permission: tpodcore.afk.admin
+    befehleregelnreload:
+      command: /befehleregelnreload
+      permission: tpodcore.befehleregeln.reload
+    fly:
+      command: /fly
+      permission: tpodcore.fly
+    gamemode:
+      command: /gamemode
+      permission: minecraft.command.gamemode
+    tpodcore-reload:
+      command: /tpodcore reload
+      permission: tpodcore.reload
+    adminautomessage:
+      command: /adminautomessage PvP
+      permission: tpodcore.adminautomessage
+  extra:
+    tpodcore:
+      chat:
+        bypass:
+          duplicate: Chat-Duplikat-Sperre umgehen
+          generalcooldown: Allgemeinen Chat-Cooldown umgehen
+          tradecooldown: Handelschat-Cooldown umgehen
+      holograms:
+        admin: Hologramm-Verwaltung
+      portal:
+        '*': Zugriff auf alle Portale
+      portals:
+        admin: Portal-Verwaltung
+      tab:
+        rankcolor: LuckPerms-Rangfarbe im TAB-Placeholder
+  tpodcore:
+    adminmoebeltokens: Erlaubt /adminmöbeltokens give|take|set
+    adminmuenzen: Erlaubt /adminmünzen give|take|set
+    admintp-taler: Erlaubt /admintp-taler give|take|set
+    holograms:
+      admin: Hologramm-Status anzeigen/verwalten
+    money: Erlaubt /money und /münzen
+    msg: Erlaubt /msg und /r
+    pay: Erlaubt /pay (nur Münzen)
+    portal:
+      '*': Zugriff auf alle Portale
+      cbbig_to_citybuild: Portal CBBIG -> Citybuild
+      cbbig_to_farmwelt: Portal CBBIG -> Farmwelt
+      cbsmall_to_citybuild: Portal CBSMALL -> Citybuild
+      cbsmall_to_farmwelt: Portal CBSMALL -> Farmwelt
+      lobby_to_citybuild: Portal Lobby -> Citybuild
+      lobby_to_farmworld: Portal Lobby -> Farmwelt
+      lobby_to_ikea: Portal Lobby -> Möbelwelt
+      lobby_to_pvp: Portal Lobby -> PVP
+    portals:
+      admin: Portal-Status anzeigen/verwalten
+    reload: Erlaubt /tpodcore reload
+    spawn: Erlaubt /spawn
+    tab:
+      rankcolor: Erlaubt die LuckPerms-Rangfarbe im TAB-Placeholder %tpodcore_rankcolor%
+    tpa: Erlaubt /tpa
+    tpaccept: Erlaubt /tpaccept
+    tpahere: Erlaubt /tpahere
+    tpdeny: Erlaubt /tpdeny
+cooldowns:
+  # Alle Cooldowns liegen zentral hier. Zeiten sind in Sekunden.
+  # bypass-ranks = diese Ränge haben keinen Cooldown.
+
+  # /sign
+  sign:
+    default-cooldown-seconds: 1200
+    rank-cooldowns:
+      legend: 1800
+      platin: 900
+      streamer: 900
+      youtuber: 900
+      builder: 900
+      jrsupporter: 900
+      supporter: 900
+      supporter+: 900
+      moderator: 900
+      moderator+: 900
+      developer: 900
+      admin: 900
+    bypass-ranks:
+    - op
+
+  # /kopf, /head und /skull
+  head:
+    default-cooldown-seconds: 1200
+    rank-cooldowns:
+      legend: 1800
+      platin: 1200
+      streamer: 1200
+      youtuber: 1200
+      builder: 1200
+      jrsupporter: 1200
+      supporter: 1200
+      supporter+: 1200
+      moderator: 1200
+      moderator+: 1200
+      developer: 1200
+      admin: 1200
+    bypass-ranks:
+    - admin
+    - op
+
+  # /sign flower - eine Rang-Blume pro Woche, Reset Montag 00:00 Uhr
+  sign-flower:
+    reset: MONDAY_00_00
+    timezone: Europe/Berlin
+    eligible-ranks:
+    - builder
+    - youtuber
+    - streamer
+    - supporter
+    - supporter+
+    - moderator
+    - moderator+
+    - developer
+    - admin
+    - op
+    bypass-ranks:
+    - op
+
+  # /skullvalue, /kopfvalue und /headvalue
+  skullvalue:
+    default-cooldown-seconds: 21600
+    rank-cooldowns:
+      platin: 21600
+      streamer: 21600
+      youtuber: 21600
+      builder: 21600
+      jrsupporter: 21600
+      supporter: 21600
+      supporter+: 21600
+      moderator: 21600
+      moderator+: 21600
+      developer: 21600
+      admin: 21600
+    allowed-ranks:
+    - platin
+    - streamer
+    - youtuber
+    - builder
+    - jrsupporter
+    - supporter
+    - supporter+
+    - moderator
+    - moderator+
+    - developer
+    - admin
+    - op
+    bypass-ranks:
+    - admin
+    - op
+
+commands:
+  onlineshop:
+    aliases: []
+    permission: ''
+    lines:
+    - '&8► &eOnlineshop &8» &eonlineshop.tpod.net'
+  regeln:
+    aliases: []
+    permission: ''
+    lines:
+    - '&8► &cRegeln &8» &cregeln.tpod.net'
+  discord:
+    aliases: []
+    permission: ''
+    lines:
+    - '&8► &9Discord &8» &9https://discord.gg/GSz9UwSCjU'
+  bug:
+    aliases:
+    - bugs
+    permission: ''
+    lines:
+    - '&c&lBUG MELDEN'
+    - '&7Du hast einen Bug gefunden?'
+    - '   &7Erstelle dafür ein &eSupport-Ticket &7auf unserem'
+    - '                     &9Discord&7.'
+    - ' &cSchwerwiegende Bugs bitte nicht öffentlich teilen,'
+    - '              &csondern privat melden.'
+    - '      &aVielen Dank für deine Hilfe! ^-^'
+    - '        &9https://discord.gg/GSz9UwSCjU'
+  tpa:
+    aliases: []
+    permission: tpodcore.tpa
+    prefix: '&8<&eTPA&8>'
+    messages:
+      usage: '&cBenutze: &7/tpa <Spieler>'
+      not-citybuild: '&cDu bist aktuell nicht im CityBuild!'
+      offline: '&cDieser Spieler ist aktuell nicht online!'
+      self: '&cDas ergibt doch kein Sinn..'
+      target-not-citybuild: '&cDer Spieler befindet sich aktuell nicht auf dem CityBuild!'
+      cooldown: '&cDu hast bereits eine offene Teleportanfrage!'
+      target-busy: '&cDieser Spieler hat bereits eine offene Teleportanfrage!'
+      sent: '%prefix% &eDu hast %target% &eeine Teleportanfrage gesendet.'
+      received:
+        line-1: '%prefix% &eDer Spieler %player% &emöchte sich zu dir teleportieren.'
+        line-2: '  &8» &8<&aANNEHMEN&8> &8<&cABLEHNEN&8>'
+      accepted-sender: '%prefix% %target% &ehat deine Teleportanfrage &eangenommen&e.'
+      accepted-target: '%prefix% &eDu hast die Teleportanfrage von %player% &eangenommen&e.'
+      denied-sender: '%prefix% %target% &ehat deine Teleportanfrage &eabgelehnt&e.'
+      denied-target: '%prefix% &eDu hast die Teleportanfrage von %player% &eabgelehnt&e.'
+      no-request: '&cDu hast aktuell keine offene Teleportanfrage!'
+      expired: '%prefix% &cDie Teleportanfrage ist abgelaufen.'
+      cancelled: '%prefix% &cDie Teleportanfrage wurde abgebrochen.'
+    buttons:
+      prefix: '  &8» '
+      gap: ' '
+      accept: '&8<&aANNEHMEN&8>'
+      deny: '&8<&cABLEHNEN&8>'
+      hover-accept: '&b&oKlicke hier, um die Teleportanfrage anzunehmen.'
+      hover-deny: '&b&oKlicke hier, um die Teleportanfrage abzulehnen.'
+      accept-command: /tpaccept
+      deny-command: /tpdeny
+  tpahere:
+    aliases: []
+    permission: tpodcore.tpahere
+    prefix: '&8<&eTPAHERE&8>'
+    messages:
+      usage: '&cBenutze: &7/tpahere <Spieler>'
+      not-citybuild: '&cDu bist aktuell nicht im CityBuild!'
+      offline: '&cDieser Spieler ist aktuell nicht online!'
+      self: '&cDas ergibt doch kein Sinn..'
+      target-not-citybuild: '&cDer Spieler befindet sich aktuell nicht auf dem CityBuild!'
+      cooldown: '&cDu hast bereits eine offene Teleportanfrage!'
+      target-busy: '&cDieser Spieler hat bereits eine offene Teleportanfrage!'
+      sent: '%prefix% &eDu hast %target% &eeine Teleportanfrage gesendet.'
+      received:
+        line-1: '%prefix% &eDer Spieler %player% &8<%world%&8> &emöchte, dass du dich zu ihm teleportierst.'
+        line-2: '  &8» &8<&aANNEHMEN&8> &8<&cABLEHNEN&8>'
+      accepted-sender: '%prefix% %target% &ehat deine Teleportanfrage &eangenommen&e.'
+      accepted-target: '%prefix% &eDu hast die Teleportanfrage von %player% &eangenommen&e.'
+      denied-sender: '%prefix% %target% &ehat deine Teleportanfrage &eabgelehnt&e.'
+      denied-target: '%prefix% &eDu hast die Teleportanfrage von %player% &eabgelehnt&e.'
+      no-request: '&cDu hast aktuell keine offene Teleportanfrage!'
+      expired: '%prefix% &cDie Teleportanfrage ist abgelaufen.'
+      cancelled: '%prefix% &cDie Teleportanfrage wurde abgebrochen.'
+    buttons:
+      prefix: '  &8» '
+      gap: ' '
+      accept: '&8<&aANNEHMEN&8>'
+      deny: '&8<&cABLEHNEN&8>'
+      hover-accept: '&b&oKlicke hier, um die Teleportanfrage anzunehmen.'
+      hover-deny: '&b&oKlicke hier, um die Teleportanfrage abzulehnen.'
+      accept-command: /tpaccept
+      deny-command: /tpdeny
+  tpaccept:
+    aliases: []
+    permission: tpodcore.tpaccept
+  tpdeny:
+    aliases: []
+    permission: tpodcore.tpaccept
+  command-overview:
+    adminmoebeltokens: /adminmoebeltokens
+    adminmuenzen: /adminmuenzen
+    admintp-taler: /admintp-taler
+    afk: /afk
+    afkadmin: /afkadmin
+    auction: /auction
+    bannersichern: /bannersichern
+    bug: /bug | /bugs
+    chat: /chat
+    chatcolores: /chatcolores
+    chatsmileys: /chatsmileys
+    command: /command
+    discord: /discord
+    fly: /fly
+    farmwelt: /farmwelt | /freebuild
+    gamemode: /gamemode | /gm
+    handelchat: /handelchat
+    money: /money
+    msg: /msg
+    muenzen: /muenzen
+    onlineshop: /onlineshop
+    pay: /pay
+    regeln: /regeln
+    reply: /reply | /r
+    spawn: /spawn
+    tpa: /tpa
+    tpaccept: /tpaccept
+    tpahere: /tpahere
+    tpdeny: /tpdeny
+    tpodcore: /tpodcore
+    rtpsystem: /rtpsystem | /rtps
+  no-permission: '&cDazu hast du keine Berechtigung.'
+chat:
+  general-cooldown-seconds: 2
+  trade-cooldown-seconds: 5
+  duplicate-window-minutes: 15
+  permissions:
+    fly: tpodcore.fly
+    bypass-general-cooldown: tpodcore.chat.bypass.generalcooldown
+    bypass-trade-cooldown: tpodcore.chat.bypass.tradecooldown
+    bypass-duplicate: tpodcore.chat.bypass.duplicate
+afk:
+  world: afk
+  idle-minutes: 10
+  xp-levels-per-minute: 1
+  allowed-commands:
+  - afk
+  - msg
+  - message
+  - tell
+  - w
+  - whisper
+  - r
+  - reply
+  - befehle
+  - regeln
+  - onlineshop
+spawn:
+  world: Lobby
+  x: 0.5
+  y: 64.0
+  z: 0.5
+  yaw: 0.0
+  pitch: 0.0
+auction:
+  command:
+    name: auction
+    aliases:
+    - ah
+    - auktion
+    permission: ''
+  menus:
+    dynamic-counts:
+      all-auctions: 0
+      own-auctions: 0
+      history-auctions: 0
+    item-slots:
+      open-search:
+        search-info:
+          slot: 4
+          clickable: false
+        empty-info:
+          slot: 13
+          clickable: false
+        back:
+          slot: 18
+          clickable: true
+      open-duration:
+        twelve-hours:
+          slot: 10
+          clickable: true
+        one-day:
+          slot: 12
+          clickable: true
+        three-days:
+          slot: 14
+          clickable: true
+        one-week:
+          slot: 16
+          clickable: true
+        info:
+          slot: 22
+          clickable: false
+      open-create-confirm:
+        cancel:
+          slot: 2
+          clickable: true
+        auction-item:
+          slot: 4
+          clickable: false
+        confirm:
+          slot: 6
+          clickable: true
+    force-head-values: true
+    on-command:
+      text-01: '&cNur für Spieler!'
+      text-02: '&cBenutze: &7''/auction create (Preis)'''
+      text-03: '&cBitte gib einen gültigen Preis an.'
+    open-main:
+      items:
+        slot-info:
+          Item: PLAYER_HEAD
+          Slot: 22
+          Clickable: false
+          Title: '&eAuktions Anzahl Information'
+          Lore:
+          - '&8► &fHier siehst du, wie sich deine'
+          - '  &e%total_slots% Auktions-Slots &fzusammensetzen.'
+          - ''
+          - '&8► &7&oAuktions-Slots durch..'
+          - '  &8▪ %rank_color%Rang: &7%rank_slots%'
+          - '  &8▪ &eMünzen: &7%coin_slots%'
+          - '  &8▪ &6Quest: &7%quest_slots%'
+          HeadValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMzMyNzAwOWNkNDcxODg0MTE1MjAzODYwYzFkYWY2ZDgyNWMwODQ1ZjhhNTI4YzZlZjZiZDI0ZWI4NmI0YjM4YiJ9fX0=
+        all-auctions:
+          Item: PLAYER_HEAD
+          Slot: 2
+          Clickable: true
+          Title: '&6Alle Auktionen &8<&e%all_auctions% Auktionen&8>'
+          Lore:
+          - '&8► &fKlicke hier, um alle Auktionen'
+          - '  &fdes gesamten Servers'
+          - '  &fzu sehen.'
+          HeadValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGQ1ZTljNDY5ZDUzY2ZiYjE2ZjlmNmVmY2FhYzY5ZmI3YWZjYjdiODcxMzU5MzdhODIwOThkMzRhZDEwNjliYSJ9fX0=
+        own-auctions:
+          Item: PLAYER_HEAD
+          Slot: 4
+          Clickable: true
+          Title: '&aEigene Auktionen &8<&e%own_auctions% Auktionen&8>'
+          Lore:
+          - '&8► &fKlicke hier, um deine Auktionen'
+          - '  &fzu sehen.'
+          - ''
+          - '&8[&b&lℹ&8] &7&oIn diesem Menü kannst du den'
+          - '  &7&oErtrag deiner Auktion abholen,'
+          - '  &7&osobald diese verkauft ist.'
+          HeadValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2I0YzZhNWUxY2MzYTNjYjE5NmVkZmUzMTJmZTU1YTJjMDg2MGUyZGU4YTY4OTZlYTYwOWQ5YjQ5OGM3YzUwMiJ9fX0=
+        history:
+          Item: PLAYER_HEAD
+          Slot: 6
+          Clickable: true
+          Title: '&bAuktions Historie &8<&e%history_auctions% Auktionen&8>'
+          Lore:
+          - '&8► &fKlicke hier, um deine vergangenen'
+          - '  &fgekauften oder verkauften'
+          - '  &fAuktionen zu sehen.'
+          HeadValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZTViZTIyYjVkNGE4NzVkNzdkZjNmNzcxMGZmNDU3OGVmMjc5MzlhOTY4NGNiZGIzZDMxZDk3M2YxNjY4NDkifX19
+        create-info:
+          Item: PLAYER_HEAD
+          Slot: 21
+          Clickable: false
+          Title: '&aAuktion erstellen'
+          Lore:
+          - '&8► &fDu kannst eine Auktion mit'
+          - '  &7&o''&e&o/auction create &e&o(Preis)&7'''
+          - '  &ferstellen.'
+          - ''
+          - '&8[&b&lℹ&8] &7&oDas Item, welches du anbieten'
+          - '    &7&omöchtest, muss dabei in deiner'
+          - '    &e&oHaupthand &7&oliegen.'
+          HeadValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWZmMzE0MzFkNjQ1ODdmZjZlZjk4YzA2NzU4MTA2ODFmOGMxM2JmOTZmNTFkOWNiMDdlZDc4NTJiMmZmZDEifX19
+        buy-slot:
+          Item: BEACON
+          Slot: 23
+          Clickable: true
+          Title: '&bWeiteren Auktions-Slot kaufen'
+          Lore:
+          - '&8► &fKlicke hier, um einen weiteren'
+          - '  &bAuktions-Slot &fzu kaufen.'
+          - ''
+          - '&8► &fDu kannst dann insgesamt'
+          - '  &b%next_total_slots% Auktionen &ferstellen.'
+          - ''
+          - '&8• &fPreis: &e&o%slot_price% ⛂'
+      Title: '&6&l          Auktionen'
+      glass:
+        material: ORANGE_STAINED_GLASS_PANE
+    open-slot-purchase:
+      items:
+        cancel:
+          Item: RED_DYE
+          Slot: 0
+          Clickable: true
+          Title: '&cKauf abbrechen'
+          Lore: []
+        info:
+          Item: BEACON
+          Slot: 2
+          Clickable: false
+          Title: '&bEin weiterer Auktions-Slot'
+          Lore: []
+        buy:
+          Item: LIME_DYE
+          Slot: 4
+          Clickable: true
+          Title: '&aAuktions-Slot kaufen'
+          Lore:
+          - '&8► &fPreis: &e&o%slot_price% ⛂'
+      Title: '&8 Weiteren Auktions-Slot kaufen?'
+    buy-slot:
+      text-01: '&cDu hast nicht genügend Münzen.'
+      text-02: '&aDu hast einen weiteren Auktions-Slot gekauft.'
+      success-title: '&a✔'
+      success-subtitle: '&7&oWeiteren Auktions-Slot gekauft'
+      success-fade-in: 10
+      success-stay: 40
+      success-fade-out: 10
+    open-all:
+      Title: '&6Auktionen &8| Alle Auktionen'
+      items:
+        back:
+          Item: SPRUCE_DOOR
+          Slot: 0
+          Title: '&cZurück zur Übersicht'
+          Lore: []
+        unsorted:
+          Item: CLAY
+          Slot: 1
+          Title: '&8Unsortiert &8<&e%count% Auktionen&8>'
+          Description:
+          - '&8► &fIn dieser Kategorie sind'
+          - '  &falle Items, die keine eigenen'
+          - '  &fKategorie besitzen.'
+        blocks:
+          Item: SAND
+          Slot: 2
+          Title: '&eBlöcke &8<&e%count% Auktionen&8>'
+          Description:
+          - '&8► &fIn dieser Kategorie sind'
+          - '  &falle Items, die ein'
+          - '  &fBlock sind.'
+        food:
+          Item: APPLE
+          Slot: 3
+          Title: '&cEssen &8<&c%count% Auktionen&8>'
+          Description:
+          - '&8► &fIn dieser Kategorie sind'
+          - '  &falle Items, die essbar sind.'
+        equipment:
+          Item: GOLDEN_CHESTPLATE
+          Slot: 4
+          Title: '&eAusrüstung &8<&e%count% Auktionen&8>'
+          Description:
+          - '&8► &fIn dieser Kategorie sind'
+          - '  &falle Items, die ein Werkzeug'
+          - '  &foder eine Rüstung sind.'
+        books:
+          Item: BOOK
+          Slot: 5
+          Title: '&5Bücher &8<&e%count% Auktionen&8>'
+          Description:
+          - '&8► &fIn dieser Kategorie sind'
+          - '  &fnur verzauberte Bücher.'
+        jobs:
+          Item: JIGSAW
+          Slot: 6
+          Title: '&cJob Items &8<&e%count% Auktionen&8>'
+          Description:
+          - '&8► &fIn dieser Kategorie sind'
+          - '  &falle Items, die ein'
+          - '  &fJob Item sind.'
+        special:
+          Item: BEACON
+          Slot: 7
+          Title: '&5Spezialitems &8<&e%count% Auktionen&8>'
+          Description:
+          - '&8► &fIn dieser Kategorie sind'
+          - '  &fnur Spezialitems.'
+        furniture:
+          Item: BOOKSHELF
+          Slot: 8
+          Title: '#5645BCMöbel &8<&e%count% Auktionen&8>'
+          Description:
+          - '&8► &fIn dieser Kategorie sind'
+          - '  &fnur Möbel.'
+        selected-line: '&8• &b&oIm Moment ausgewählt!'
+        click-line-1: '&8► &7&oKlicke, um die Items dieser'
+        click-line-2: '  &7&oKategorie aufzulisten.'
+        search:
+          Item: ANVIL
+          Slot: 48
+          Title: '&eNach Auktionen durchsuchen'
+        sort:
+          Item: ANVIL
+          Slot: 49
+          Title: '&eSortiere Auktionen nach..'
+        previous:
+          Item: ARROW
+          Slot: 45
+          Title: '&eZurück zur %page%. Seite'
+        next:
+          Item: ARROW
+          Slot: 53
+          Title: '&eZur %page%. Seite'
+      glass:
+        material: ORANGE_STAINED_GLASS_PANE
+    open-own:
+      items:
+        back:
+          Item: SPRUCE_DOOR
+          Slot: 0
+          Title: '&cZurück zur Übersicht'
+          Lore: []
+        active:
+          Item: BEACON
+          Slot: 2
+          Title: '&bAktive Auktionen &8[&e%count%&8]'
+          Lore:
+          - '&8► &fHier sind alle deine Auktionen,'
+          - ' &fdie im Moment noch laufen.'
+        expired:
+          Item: GRAY_TERRACOTTA
+          Slot: 5
+          Title: '&eVerfallene Auktionen &8[&e%count%&8]'
+          Lore:
+          - '&8► &fHier sind alle deine Auktionen,'
+          - ' &fdie abgelaufen sind.'
+        sold:
+          Item: GRAY_TERRACOTTA
+          Slot: 3
+          Title: '&aVerkaufte Auktionen &8[&e%count%&8]'
+          Lore:
+          - '&8► &fHier sind alle deine Auktionen,'
+          - ' &fdie gekauft wurden.'
+        deleted:
+          Item: GRAY_TERRACOTTA
+          Slot: 6
+          Title: '&cGelöschte Auktionen &8[&c%count%&8]'
+          Lore:
+          - '&8► &fHier sind alle deine Auktionen,'
+          - ' &fdie von Teamlern gelöscht wurden.'
+        selected-line: '&8• &b&oIm Moment ausgewählt!'
+        click-line-1: '&8► &7&oKlicke, um die Items dieser'
+        click-line-2: '  &7&oKategorie aufzulisten.'
+      Title: '&6Auktionen &8| Eigene Auktionen'
+      glass:
+        active: LIGHT_BLUE_STAINED_GLASS_PANE
+        expired: YELLOW_STAINED_GLASS_PANE
+        sold: LIME_STAINED_GLASS_PANE
+        deleted: RED_STAINED_GLASS_PANE
+    open-history:
+      head-values:
+        history: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2I0YzZhNWUxY2MzYTNjYjE5NmVkZmUzMTJmZTU1YTJjMDg2MGUyZGU4YTY4OTZlYTYwOWQ5YjQ5OGM3YzUwMiJ9fX0=
+      text-01: '&6Auktionen &8| Historie &8<&60&8/27&8>'
+      text-02: '&cZurück zur Übersicht'
+      text-03: ''
+      text-04: '&eAuktionshistorie'
+      text-05: '&8► &fHier siehst du deine letzten'
+      text-06: '  &averkauften &foder &6gekauften'
+      text-07: '  &fAuktionen.'
+      text-08: '&8▪ &fIn deiner Historie werden maximal'
+      text-09: '  &fdie letzten &e27 &averkauften &foder'
+      text-10: '  &6gekauften &fAuktionen angezeigt.'
+      text-11: '&cKeine Auktion gefunden...'
+      text-12: ''
+      rows: 5
+      max-entries: 27
+      Title: '&6Auktionen &8| Historie &8<&6%history_auctions%&8/27&8>'
+      items:
+        back:
+          Item: SPRUCE_DOOR
+          Slot: 0
+          Clickable: true
+          Title: '&cZurück zur Übersicht'
+          Lore: []
+        info:
+          Item: PLAYER_HEAD
+          Slot: 4
+          Clickable: false
+          Title: '&eAuktionshistorie'
+          Lore:
+          - '&8► &fHier siehst du deine letzten'
+          - '  &averkauften &foder &6gekauften'
+          - '  &fAuktionen.'
+          - ''
+          - '&8▪ &fIn deiner Historie werden maximal'
+          - '  &fdie letzten &e27 &averkauften &foder'
+          - '  &6gekauften &fAuktionen angezeigt.'
+          - ''
+          - '&8[&b&lℹ&8] &7&oEine Auktion gilt erst als verkauft,'
+          - '   &7&osobald der Ertrag abgeholt wurde.'
+          HeadValue: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFkYzA0OGE3Y2U3OGY3ZGFkNzJhMDdkYTI3ZDg1YzA5MTY4ODFlNTUyMmVlZWQxZTNkYWYyMTdhMzhjMWEifX19
+        empty:
+          Item: BARRIER
+          Slot: 31
+          Clickable: false
+          Title: '&cKeine Auktion gefunden...'
+          Lore: []
+      entry-template:
+        sold:
+          separator: '&8&m-----------------------------'
+          status: '&8► &a&lVERKAUFT &7an %buyer_colored%&7.'
+          lore:
+          - '%separator%'
+          - '%status%'
+          - ''
+          - '&8▪ &7Auktion ID: &e#%auction_id%'
+          - '&8▪ &7Festgelegter Preis: &e&o%price% ⛂'
+          - '&8▪ &7Erstelldatum: &b&o%created_at%'
+          - ''
+          - '&8▪ &7Ertrag: &a&o%net_revenue% ⛂ &8(&c-%tax% ⛂ Steuer&8)'
+          - ' &8▪ &7Auszahlung des Ertrags: &2&o%payout_at%'
+          - '&8▪ &7Verkaufsdatum: &a%sold_at%'
+        tax-percent: 2
+        date-format: dd.MM.yyyy, HH:mm 'Uhr'
+        today: Heute
+        yesterday: Gestern
+      glass:
+        material: ORANGE_STAINED_GLASS_PANE
+    open-search:
+      text-01: '&6Auktionssuche'
+      text-02: '&eAngegebener Suchparameter'
+      text-03: Keiner
+      text-04: '&8[&b&lℹ&8] &7&oFarbcodes werden bei der'
+      text-05: '  &7&oSuche ignoriert.'
+      text-06: '&cDüster hier...'
+      text-07: '&8► &fEs konnten keine Auktionen'
+      text-08: '  &fgefunden werden für deine'
+      text-09: .
+      text-10: '&cZurück'
+      text-11: '&8► &fKlicke, um zu allen Auktionen zurückzukehren.'
+    open-duration:
+      text-01: '&8  Wähle die Dauer der Auktion...'
+      Title: '&8  Wähle die Dauer der Auktion...'
+      text-02: '&eAuktions Informationen'
+      text-03: '&8[&b&lℹ&8] &7&oBei jeder Auktion erhebt der'
+      text-04: '  &7&oServer 2% Steuer.'
+      text-05: '  &7&oDie Steuer fällt erst bei Verkauf an.'
+    duration:
+      text-01: '&8► &fDeine Auktion wird für'
+      text-02: '  &fim Auktionshaus existieren.'
+    open-create-confirm:
+      text-01: '&8          Auktion erstellen?'
+      Title: '&8         Auktion erstellen?'
+      text-02: '&cAuktion nicht erstellen'
+      text-03: '&8► &fKlicke, um abzubrechen.'
+      text-04: '&eDein Auktions-Item'
+      text-05: '&8► &fDas Item aus deiner Haupthand.'
+      text-06: '&aAuktion erstellen'
+      text-07: '&8► &fZusammenfassung der Auktion'
+      text-08: '&8► &fServer-Steuer: &e2%'
+      text-09: '&8► &fKlicke, um die Auktion für'
+    on-click:
+      text-01: '&8► &fSchreibe deinen &eSuchbegriff &fin den Chat.'
+      text-02: ' &fSchreibe &cAbbruch&f, um die Suche abzubrechen.'
+      text-03: '&aAuktion erstellt!'
+    cancel-search:
+      text-01: '&8► &cAuktionssuche abgebrochen.'
+  purchased-slots:
+    c5011df7-ccc9-4acb-bbc3-facc770e211e: 0
+  sounds:
+    click:
+      sound: UI_BUTTON_CLICK
+      volume: 0.0
+      pitch: 1.0
+    selected:
+      sound: ENTITY_VILLAGER_NO
+      volume: 0.0
+      pitch: 1.75
+    upgrade:
+      sound: ENTITY_EXPERIENCE_ORB_PICKUP
+      volume: 0.0
+      pitch: 1.3
+    ui:
+      sound: UI_BUTTON_CLICK
+      volume: 0.45
+      pitch: 1.0
+    reselected:
+      sound: ENTITY_VILLAGER_NO
+      volume: 0.9
+      pitch: 1.0
+    purchase:
+      sound: ENTITY_PLAYER_LEVELUP
+      volume: 0.75
+      pitch: 1.0
+      delay-ticks: 0
+    payout:
+      sound: ENTITY_PLAYER_LEVELUP
+      volume: 0.65
+      pitch: 1.0
+    delete:
+      sound: ENTITY_PLAYER_LEVELUP
+      volume: 0.65
+      pitch: 1.0
+  rank-slots:
+    spieler: 5
+    hero: 8
+    legend: 10
+    platin: 20
+    streamer: 25
+    youtuber: 25
+    builder: 30
+    jr-sup: 35
+    supporter: 35
+    supporter+: 35
+    moderator: 35
+    moderator+: 35
+    developer: 50
+    admin: 50
+    op: 50
+befehle-regeln:
+  usershop:
+    title: '&6&lUserShop'
+    link: '&fhttps://dein-server.de/usershop'
+  signalschild:
+    title: '&b&lSignalschild'
+    link: '&fhttps://dein-server.de/signalschild'
+  messages:
+    no-console: '&cNur für Spieler!'
+    no-permission: '&cDazu hast du keine Berechtigung.'
+    reload-success: '&aDie Config wurde neu geladen.'
+    automessage-sent: '&aEine AutoMessage wurde gesendet.'
+    auto-message-prefix: ''
+  permissions:
+    reload: tpodcore.befehleregeln.reload
+  rules:
+    title: '&8► &cRegeln &8»'
+    link: '&cregeln.tpod.net'
+  onlineshop:
+    title: '&8► &eOnlineshop &8»'
+    link: '&eonlineshop.tpod.net'
+  commands-book:
+    title: Befehle
+    author: Server
+    header: '&9&lAlle Befehle &0<Zahl>'
+    number: '104'
+    lines-per-page: 12
+    command-prefix: '► '
+    commands:
+    - /spawn
+    - /sethome
+    - /home
+    - /warp
+    - /tpa
+    - /tpaccept
+    - /msg
+    - /r
+    - /pay
+    - /balance
+    - /shop
+    - /ah
+    - /jobs
+    - /rtp
+    - /rules
+    - /discord
+    - /vote
+    - /help
+    - /onlineshop
+    pages:
+      page-1:
+      - '&9&lAlle Befehle &8<104>'
+      - ''
+      - '&9► &0&o/afk'
+      - '&9► &0&o/auction'
+      - '&9► &0&o/bannersichern'
+      - '&9► &0&o/booster'
+      - '&9► &0&o/bug'
+      - '&9► &0&o/chat'
+      - '&9► &0&o/chatcolors'
+      - '&9► &0&o/chatsmileys'
+      - '&9► &0&o/command'
+      - ''
+      page-2:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&9► &0&o/config'
+      - '&9► &0&o/cooldowns'
+      - '&9► &0&o/crate'
+      - '&9► &0&o/deco'
+      - '&9► &0&o/delhome'
+      - '&9► &0&o/discord'
+      - '&9► &0&o/disguise'
+      - '&9► &0&o/emote'
+      - '&9► &0&o/enchants'
+      - '&9► &0&o/fly'
+      - ''
+      page-3:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&9► &0&o/freebuild'
+      - '&9► &0&o/friend'
+      - '&9► &0&o/furniture'
+      - '&9► &0&o/gg'
+      - '&9► &0&o/guide'
+      - '&9► &0&o/handelchat'
+      - '&9► &0&o/help'
+      - '&9► &0&o/home'
+      - '&9► &0&o/homepage'
+      - '&9► &0&o/homes'
+      - ''
+      page-4:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&9► &0&o/ignore'
+      - '&9► &0&o/ignorelist'
+      - '&9► &0&o/instagram'
+      - '&9► &0&o/job'
+      - '&9► &0&o/jobworkbench'
+      - '&9► &0&o/knockbackffa'
+      - '&9► &0&o/list'
+      - '&9► &0&o/mail'
+      - '&9► &0&o/mixelrewind'
+      - '&9► &0&o/money'
+      - ''
+      page-5:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&9► &0&o/msg'
+      - '&9► &0&o/onlineshop'
+      - '&9► &0&o/particle'
+      - '&9► &0&o/pay'
+      - '&9► &0&o/pet'
+      - '&9► &0&o/pinata'
+      - '&9► &0&o/ping'
+      - '&9► &0&o/playtime'
+      - '&9► &0&o/plot'
+      - '&9► &0&o/plotwelt'
+      - ''
+      page-6:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&9► &0&o/plugins'
+      - '&9► &0&o/profile'
+      - '&9► &0&o/quest'
+      - '&9► &0&o/questshop'
+      - '&9► &0&o/rank'
+      - '&9► &0&o/recipe'
+      - '&9► &0&o/regeln'
+      - '&9► &0&o/repsir'
+      - '&9► &0&o/reply'
+      - '&9► &0&o/report'
+      - ''
+      page-7:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&9► &0&o/sethome'
+      - '&9► &0&o/sommer'
+      - '&9► &0&o/spawn'
+      - '&9► &0&o/spawner'
+      - '&9► &0&o/store'
+      - '&9► &0&o/support'
+      - '&9► &0&o/team'
+      - '&9► &0&o/teamspeak'
+      - '&9► &0&o/testmessage'
+      - '&9► &0&o/tiktok'
+      - ''
+      page-8:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&9► &0&o/title'
+      - '&9► &0&o/top'
+      - '&9► &0&o/tpa'
+      - '&9► &0&o/tpaccept'
+      - '&9► &0&o/tpahere'
+      - '&9► &0&o/tpdeny'
+      - '&9► &0&o/trade'
+      - '&9► &0&o/trash'
+      - '&9► &0&o/undisguise'
+      - '&9► &0&o/unignore'
+      - ''
+      page-9:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&9► &0&o/usershop'
+      - '&9► &0&o/vote'
+      - '&9► &0&o/voteshop'
+      - '&9► &0&o/warp'
+      - '&9► &0&o/warplist'
+      - '&9► &0&o/whatsapp'
+      - '&9► &0&o/wiki'
+      - '&9► &0&o/youtube'
+      - '&6► &0&o/feed'
+      - '&6► &0&o/nightvision'
+      - ''
+      page-10:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&6► &0&o/sit'
+      - '&a► &0&o/anvil'
+      - '&a► &0&o/enderchest'
+      - '&a► &0&o/hat'
+      - '&a► &0&o/invsee'
+      - '&a► &0&o/smithingtable'
+      - '&a► &0&o/stonecutter'
+      - '&a► &0&o/workbench'
+      - '&d► &0&o/champgiveaway'
+      - '&d► &0&o/glow'
+      - ''
+      page-11:
+      - '&0˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗˗'
+      - ''
+      - '&d► &0&o/sign'
+      - '&d► &0&o/skull'
+      - '&d► &0&o/storage'
+      - '&9► &0&o/skullvalue'
+      - '&9► &0&o/speed'
+      - ''
+  chatcolors:
+    title: '&8     &#ff2b2b&lM&#ff7a00&lö&#ffd400&lg&#7dff00&ll&#00ff9a&li&#00e5ff&lc&#0062ff&lh&#6f00ff&le &#ff00a8&lC&#ff2b2b&lh&#ff7a00&la&#ffd400&lt&#7dff00&lf&#00ff9a&la&#00e5ff&lr&#0062ff&lb&#6f00ff&le&#ff00a8&ln'
+    filler:
+      material: WHITE_STAINED_GLASS_PANE
+      name: ' '
+    minecraft-info-item:
+      material: CREEPER_BANNER_PATTERN
+      slot: 4
+      name: '&2Minecraft Farben'
+    info-item:
+      material: NETHER_STAR
+      slot: 40
+      name: '&eTPoD Farben'
+    items:
+      black:
+        slot: 9
+        code: '&0'
+        permission: tpodcore.chatcolor.0
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzYyN2U5NjdmZWJlNTQ5YmFhOWE0M2ZlMGMyNDViNjA3MTAyZTk3YWI5MDdmNzUyMzZhOTZlNTc0MThlNjJmNCJ9fX0=
+        name: '&0&lSchwarz'
+        example-text: '&0Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_blue:
+        slot: 10
+        code: '&1'
+        permission: tpodcore.chatcolor.1
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvM2UyYjVkZTljNmUyYjVmYTIwYzgyYzBlODlhMTc3MmFhMGQwYzIyZjk4N2VhN2QwMzg4Y2Y5MDE1MDg1ODkzYSJ9fX0=
+        name: '&1&lDunkelblau'
+        example-text: '&1Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_green:
+        slot: 11
+        code: '&2'
+        permission: tpodcore.chatcolor.2
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2U3MDIwODJhZmI4MDE2ZGUyZTE5MDE0MzYwNWEwOGJlMDVjNGU2NmI2YTE5ODM5MDVhYjgxOTAxZGVkNDQ2NiJ9fX0=
+        name: '&2&lDunkelgrün'
+        example-text: '&2Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_aqua:
+        slot: 12
+        code: '&3'
+        permission: tpodcore.chatcolor.3
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDA2NjZlYTFjNzQ4OWE3ODVkNWIyNDY5ODM3MTc4NmFkMjBmNWFmYTJlNDQwYTk3NzE4NTk3MDQ1ZTUyNGFmOSJ9fX0=
+        name: '&3&lTürkis'
+        example-text: '&3Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_red:
+        slot: 13
+        code: '&4'
+        permission: tpodcore.chatcolor.4
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDNmN2I5YzljOTNkMDBhNGI5NzQwZDZiYzUyODdjYTRlOTRmYzdjZjM4MDI1NDdiM2VlYmE4MzVkMmQ2MGUxYSJ9fX0=
+        name: '&4&lDunkelrot'
+        example-text: '&4Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_purple:
+        slot: 14
+        code: '&5'
+        permission: tpodcore.chatcolor.5
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDE3Yjc2YjE4OTljMjZkNGRhMjcwN2ZkMGNkZjNmOGViYmRjNjMyMDliOGNlYWUzNmQ2OGM3YjI5NjVkNjFlMCJ9fX0=
+        name: '&5&lMagenta'
+        example-text: '&5Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      gold:
+        slot: 15
+        code: '&6'
+        permission: tpodcore.chatcolor.6
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzg4OGQ1NTM3OTMxMmU5MDA1YmNkNDczMThmN2ZiZDM2OWVjMmRiN2FjMzA0ODY3OTQyZmNkMGRjYzg4MzA5In19fQ==
+        name: '&6&lGold'
+        example-text: '&6Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      gray:
+        slot: 16
+        code: '&7'
+        permission: tpodcore.chatcolor.7
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOWY4NWVjY2Y5ZjU2ZDc3Y2Y4NWM2M2JiYWU4YTQwMDYwMzJmODhiNzJlZTYwN2RkMGM4NDdlZDRkMWE4YTIzYyJ9fX0=
+        name: '&7&lHellgrau'
+        example-text: '&7Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      dark_gray:
+        slot: 17
+        code: '&8'
+        permission: tpodcore.chatcolor.8
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWZiY2E3ODMzNDk4NjVkZDBkNjM5YTBiNTdlNGI3NzA3MDczOTk4M2U3ZDQ5ZjBjOWUxZTllYWY4NzExNDk3OCJ9fX0=
+        name: '&8&lGrau'
+        example-text: '&8Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      blue:
+        slot: 18
+        code: '&9'
+        permission: tpodcore.chatcolor.9
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNThlODllODk5NTcwOGFlZGU2MWExMjYwODUwMTQyM2E5OTc3YzkxN2QyOGI3OTA0MGExMGZiZDk1MjliM2EwMSJ9fX0=
+        name: '&9&lBlau'
+        example-text: '&9Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      green:
+        slot: 19
+        code: '&a'
+        permission: tpodcore.chatcolor.a
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2IzMTIzZjBjMDc1ZmRmMzNiNDZhNWU1MzQ1ZDA1M2Q3NTExZTI3MmRhMzM1MzYyNTJkYzU2NmU5Mjc2MzRmMCJ9fX0=
+        name: '&a&lGrün'
+        example-text: '&aEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      aqua:
+        slot: 20
+        code: '&b'
+        permission: tpodcore.chatcolor.b
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMjM2Y2ExMTdlNDRlNzMwNTIzMmZlZmE3YmJiMjc3NmUxNTgyMGI2MGNlOWMwOWMwOGRjYzJiMmYxZjljMTNkZiJ9fX0=
+        name: '&b&lAqua'
+        example-text: '&bEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      red:
+        slot: 21
+        code: '&c'
+        permission: tpodcore.chatcolor.c
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNWRlZDY5N2JjNzdkNTFkN2ZkYTVhNDQ1MTU2YzgwMWE4YjIyNzNhZmVlZGE0MDY2ZDQ5NWU0M2QwYzk0MTEyMSJ9fX0=
+        name: '&c&lRot'
+        example-text: '&cEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      light_purple:
+        slot: 22
+        code: '&d'
+        permission: tpodcore.chatcolor.d
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNGY0ZjQwZGU5YTEzYTRhODM0YWRlMWJlN2UxZmIwYWFmZWEyNjQ2ZWVhNzljNDBhMTM2ZGRiZWQwYmQ5ODRkNiJ9fX0=
+        name: '&d&lPink'
+        example-text: '&dEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      yellow:
+        slot: 23
+        code: '&e'
+        permission: tpodcore.chatcolor.e
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjYxZThiNWExODY2ZDZjOGUyNDM4Y2E4NDAzZjZlYzc2Njg2ODFjMDFkYzdjNGNlNzMwZjhmZmY4Y2EyYThkZCJ9fX0=
+        name: '&e&lGelb'
+        example-text: '&eEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      white:
+        slot: 24
+        code: '&f'
+        permission: tpodcore.chatcolor.f
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjJmZTA0NzkwMzRkZjJhODYyMTZlZGY4NjUxNzNkN2U3MzhiNTRjZmQwZTQ5NDAyOTUyYTE5Mjg3NTZhYTBiYiJ9fX0=
+        name: '&f&lWeiß'
+        example-text: '&fEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      l:
+        slot: 27
+        code: '&l'
+        permission: tpodcore.chatcolor.l
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNmFkY2Y5NjEwNjYxM2EzM2QzZDJhNDY0YWRiMWIxYTVjNWUwY2IxMWRjZTcyOTI2YjU5OTk0M2UzNjNkZiJ9fX0=
+        name: '&f&lFett'
+        example-text: '&f&lEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      m:
+        slot: 28
+        code: '&m'
+        permission: tpodcore.chatcolor.m
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2Y4MzM0MTUxYzIzNGY0MTY0NzExM2JlM2VhZGYyODdkMTgxNzExNWJhYzk0NDVmZmJiYmU5Y2IyYjI4NGIwIn19fQ==
+        name: '&f&mDurchgestrichen'
+        example-text: '&f&mEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      n:
+        slot: 29
+        code: '&n'
+        permission: tpodcore.chatcolor.n
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmM0ZDc1Yjk5ZmFlYzVlMTJhZDJmOTJkYTYxYWM0OTI2MjZlNTA1YjZhODRmNmQ2OWJiZjI0OTllN2I4NDQyNyJ9fX0=
+        name: '&f&nUnterstrichen'
+        example-text: '&f&nEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      o:
+        slot: 30
+        code: '&o'
+        permission: tpodcore.chatcolor.o
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvN2JmZjgyMTFlM2Q5ZDE2YjRjYTJjMjBjZDJhNmY5OWNjZThmZTRkOThlZjVjYTU1MTZmNTFmMjVjZjFjMzEifX19
+        name: '&f&oKursiv'
+        example-text: '&f&oEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      r:
+        slot: 31
+        code: '&r'
+        permission: tpodcore.chatcolor.r
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dHVyZXMubWluZWNyYWZ0Lm5ldC90ZXh0dXJlLzMzOTg4NmE5MTQ4MTkzNjQ4NTk4MzcwMjRjNGJjZmE4NTNkODZiZDgyYmU1NDE3ZDY4YzA1N2I4NDMzIn19
+        name: '&fReset'
+        example-text: '&fEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      g:
+        slot: 45
+        code: '&g'
+        permission: tpodcore.chatcolor.g
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvODU3ODg0MTdhNzBhYmYzMGY3MjNhNWQzYWNjYTQzOTY0NDQ5ODAzOGUwYmZlNzJjZjdiOWRmOTQwY2Q0MDNmNiJ9fX0=
+        hex: '#0088FF'
+        name: '&#0088FF&l&g'
+        example-text: '&#0088FFEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &bHero'
+      h:
+        slot: 46
+        code: '&h'
+        permission: tpodcore.chatcolor.h
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvY2FiNjFmMjhiNTBjMWM2N2UwNTliNWU0NTcyYmE1YmRiMjg4MzI0N2JkODQ1MzllZTg0Y2Y4NDdmYzgxZTIzNiJ9fX0=
+        hex: '#85D344'
+        name: '&#85D344&l&h'
+        example-text: '&#85D344Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &aLegend'
+      i:
+        slot: 47
+        code: '&i'
+        permission: tpodcore.chatcolor.i
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDhkNTVkODIzYzhiOWNmZjRiYTQwMmU2NDNjYjg0MTU2MWYzOThmNjk3MDcwZGZlZWQ0NzEyNGE1YTc2NGQwNiJ9fX0=
+        hex: '#5A0CEC'
+        name: '&#5A0CEC&l&i'
+        example-text: '&#5A0CECEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &aLegend'
+      j:
+        slot: 48
+        code: '&j'
+        permission: tpodcore.chatcolor.j
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNDYxYTU2OTFjMjNhOWIxZmE4ODhhYzgxNGNmZjA1MWFkYmRlOTNmZTMwYjVmYTAzZmZiZGRjYzQ0MmU2Nzc2In19fQ==
+        hex: '#E8CE9B'
+        name: '&#E8CE9B&l&j'
+        example-text: '&#E8CE9BEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &aLegend'
+      p:
+        slot: 49
+        code: '&p'
+        permission: tpodcore.chatcolor.p
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOGQ3YmRjNzRiYzkyNGRhN2FhYzYzNGQzN2YzOGRmNWQ1M2E5M2RkNDdiZmY5ZDBlZTQxYWVhZGEzMWQ2MGY1NiJ9fX0=
+        hex: '#712E36'
+        name: '&#712E36&l&p'
+        example-text: '&#712E36Einen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &dPlatin'
+      q:
+        slot: 50
+        code: '&q'
+        permission: tpodcore.chatcolor.q
+        head-value: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZDhhYTM2YzdhODk4MWRjODk5ZDZkN2RlZDFiMTBkYmNmYzBlNmNhNGU5YWVhMjFmZjk3OTFhMzMwYTNhZTkzMiJ9fX0=
+        hex: '#FC5E1F'
+        name: '&#FC5E1F&l&q'
+        example-text: '&#FC5E1FEinen wunderschönen Tag!'
+        apply-text: '&8[&e⭐&8] &7Anwendbar mit: &dPlatin'
+  automessages:
+    enabled: true
+    min-minutes: 8
+    max-minutes: 15
+    blacklist-worlds:
+    - world
+    - world_nether
+    - world_the_end
+    - afk
+    messages:
+    - '&a⌂ &8| &fDu möchtest ein &bbesetztes Grundstück &fübernehmen? Prüfe, ob du es beanspruchen kannst &8» &a/plot check'
+    - '&a🌷 &8| &fDu brauchst neue &aRessourcen &ffür deine Projekte? Ab in die Farmwelt &8» &a/farmwelt'
+    - '&b✦ &8| &fHol dir tägliche &bkostenlose Belohnungen &8» &b/vote'
+    - '&a↔ &8| &fHandle &asicher mit anderen Spielern &8» &a/trade (Spieler)'
+    - '&b✎ &8| &fDu brauchst Hilfe? Antworten findest du in unserer &bWiki &8» &b/wiki'
+    - '&d⚒ &8| &fLevelt gemeinsam schneller in euren &dJobs &8» &d/booster'
+    - '&c❤ &8| &fKennst du schon unsere &cHaustiere&f? &8» &c/haustiere'
+    - '&c❌ &8| &fDir geht ein Spieler auf die Nerven? &8» &c/ignore (Spieler)'
+    - '&e❐ &8| &fDu möchtest deine &eGrundstücke vereinen&f? &8» &e/plot merge'
+    - '&6☑ &8| &fHast du schon alle &6Beginner-Quests &fabgeschlossen? &fSichere dir tolle &eBelohnungen &8» &6/quest beginner'
+    - '&#00A800🌍 &8| &fEntdecke spannende Projekte unserer &#FF1744C&#FA1943o&#F51B42m&#F01D41m&#EB1F40u&#E6213Fn&#E1233Ei&#DC253Dt&#D7273Cy &8» &#00A800/&#06AA07p&#0BAC0El&#11AF15o&#16B11Ct &#21B529w&#2BBA37a&#37BE45r&#42C252p&#4DC760s'
+    - '&#F2B600&l✦ &8| &fRänge, &cHaustiere &f& weitere Vorteile &8» &#F2B600&lSHOP ÖFFNEN'
+    - '&6✉ &8| &fDu möchtest &6Items &foder ein Grundstück verkaufen? Finde Käufer im &6Handelschat &8» &6/handelschat'
+    pvp:
+      enabled: true
+      interval-minutes: 60
+      world: PVP
+      line-separator: '&8&m──────────────&r &e&l⚔ &8&m──────────────'
+      line-1: '&eEine &cPvP &eRunde mit &6%players% Spielern &esucht Mitspieler!'
+      line-2-before: '   &8► &aDu willst mitspielen? &8['
+      button: '&a&lMITSPIELEN'
+      line-2-after: '&8]'
+      hover: '&b&oKlicke, um dem Server zu beitreten!'
+      command: /tpodcorepvpjoin
+cmi-replacement-v2:
+  msg:
+    sender: '&8<&e&lMSG&8> &7Du &8» %target%&f: %message%'
+    target: '&8<&e&lMSG&8> %sender% &8» &7Dir&f: %message%'
+  world-colors:
+    CBBIG: '&e'
+    CBSMALL: '&2'
+    Farmwelt: '&a'
+    Farmwelt_nether: '&c'
+    Farmwelt_the_end: '#E6DDAC'
+    Ikea: '&6'
+    Lobby: '&9'
+    PVP: '&4'
+cmi-replacement:
+  msg:
+    sender: '&d[&r%target%&d] &f%message%'
+    target: '&d[&r%sender%&d] &f%message%'
+  tpa:
+    request-timeout-seconds: 60
+    warmup-seconds: 0
+    cancel-on-move: false
+    deny-block-seconds: 120
+lobby-showcases:
+  enabled: true
+  world: Lobby
+  pixel-protrusion: 2.5
+  beacon-stand-y-offset: -1.90625
+  glass-stand-y-offset: -1.28125
+  locations:
+  - 52.5 63 24.5
+  - 52.5 63 28.5
+  - 48.5 63 28.5
+  - 48.5 63 24.5
+  - 44.5 63 28.5
+  - 44.5 63 24.5
+  - 39.5 63 28.5
+  - 39.5 63 24.5
+  - 35.5 63 28.5
+  - 35.5 63 24.5
+  - 35.5 63 32.5
+  - 35.5 63 36.5
+  - 35.5 63 40.5
+holograms:
+  enabled: true
+  line-spacing: 0.27
+  update-ticks: 100
+  page-change-ticks: 200
+  initial-spawn-delay-ticks: 80
+  retry-missing-worlds-ticks: 100
+  force-startup-reload-ticks: 140
+  default-billboard: VERTICAL
+  view-range: 64.0
+  see-through: false
+  shadowed: true
+  y-offsets:
+    Community_Chest: 0.0625
+    Community_Chest_name: -0.1875
+    Farmwelt: 0.0
+    portal_farmwelt_Groß: -0.125
+    portal_farmwelt_Klein: -0.125
+    portal_farmwelt_Gro?: -0.125
+portals:
+  enabled: true
+  particle-interval-ticks: 10
+  particle-edge-step: 0.25
+  trigger-cooldown-ms: 1200
+menus:
+  overview-title: '       &8Wähle eine Farmwelt...'
+  teleport-title: ' &8Wähle eine Teleportmöglichkeit...'
+  coins-confirm-title: '   &8Münzen Teleport benutzen?'
+  nether-portal-title: '             &8Farmwelt | &cNether'
+  end-portal-title: '            &8Farmwelt | &5Ende'
+farmworld:
+  size-blocks: 40000
+  max-players: 25
+  reset:
+    day: 1
+    hour: 23
+    minute: 59
+exploration:
+  refresh-seconds: 30
+rtp:
+  damage-immunity-seconds: 10
+  max-search-attempts: 40
+  free:
+    cooldown-seconds: 300
+    min-radius: 3000
+    max-radius: 8000
+  paid:
+    enabled: true
+    price: 1000.0
+    currency-symbol: ⛂
+    min-radius: 6000
+    max-radius: 11000
+portal-targets:
+  end:
+    x: 100.5
+    y: 49.0
+    z: 0.5
+worlds:
+  overworld:
+  - display-name: Farmwelt 1
+    world: Farmwelt
+    reachable: true
+  - display-name: Farmwelt 2
+    world: Farmwelt_2
+    reachable: false
+  - display-name: Farmwelt 3
+    world: Farmwelt_3
+    reachable: false
+  - display-name: Farmwelt 4
+    world: Farmwelt_4
+    reachable: false
+  nether:
+  - display-name: Farmwelt 1
+    world: Farmwelt_nether
+    reachable: true
+  - display-name: Farmwelt 2
+    world: Farmwelt_nether_2
+    reachable: false
+  - display-name: Farmwelt 3
+    world: Farmwelt_nether_3
+    reachable: false
+  - display-name: Farmwelt 4
+    world: Farmwelt_nether_4
+    reachable: false
+  end:
+  - display-name: Farmwelt 1
+    world: Farmwelt_the_end
+    reachable: true
+  - display-name: Farmwelt 2
+    world: Farmwelt_2_the_end
+    reachable: false
+  - display-name: Farmwelt 3
+    world: Farmwelt_3_the_end
+    reachable: false
+  - display-name: Farmwelt 4
+    world: Farmwelt_4_the_end
+    reachable: false
+heads:
+  info: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvYmFkYzA0OGE3Y2U3OGY3ZGFkNzJhMDdkYTI3ZDg1YzA5MTY4ODFlNTUyMmVlZWQxZTNkYWYyMTdhMzhjMWEifX19
+  overworld: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvOThkYWExZTNlZDk0ZmYzZTMzZTFkNGM2ZTQzZjAyNGM0N2Q3OGE1N2JhNGQzOGU3NWU3YzkyNjQxMDYifX19
+  nether: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNzIxZDA5MzBiZDYxZmVhNGNiOTAyN2IwMGU5NGUxM2Q2MjAyOWM1MjRlYTBiMzI2MGM3NDc0NTdiYTFiY2ZhMSJ9fX0=
+  end: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZjVmODMxOTZjZmRjODI3NjMyNGRhMjRkNGY5NTE0MTgxZDk3MzU1MWRiZTI3NmJhZTMwZTY4ZDM5ODczNTZkMyJ9fX0=
+  free-rtp: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvMTFhNWJkNmZjZDE3OTY4NTZiZDhhNGM2OTk4ODc5NGY4ZWM0NjY0ZTU1MDk4ZDhjZGU5YzdhNzg0MjNjNzFmIn19fQ==
+  free-rtp-cooldown: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvZWUyYWFlODg4MmRhNTAxZmVmZDYxOTcwYjYxZDUzNjNjODNjYjhkNTJmOTdlNGFlYTc2ZjliMmQ2NjE2NWFiIn19fQ==
+  paid-rtp: eyJ0ZXh0dXJlcyI6eyJTS0lOIjp7InVybCI6Imh0dHA6Ly90ZXh0dXJlcy5taW5lY3JhZnQubmV0L3RleHR1cmUvNTE5ZDI4YTg2MzJmYTRkODdjYTE5OWJiYzJlODhjZjM2OGRlZGQ1NTc0NzAxN2FlMzQ4NDM1NjlmN2E2MzRjNSJ9fX0=
+messages:
+  prefix: '&8[&2Farmwelt&8] '
+  no-permission: '&cDazu hast du keine Rechte.'
+  only-player: '&cDieser Befehl kann nur von Spielern benutzt werden.'
+  world-not-found: '&cDiese Farmwelt ist aktuell nicht geladen.'
+  world-unreachable: '&cDiese Farmwelt ist aktuell nicht erreichbar.'
+  world-full: '&cDiese Farmwelt ist aktuell voll.'
+  teleport-failed: '&cEs konnte keine sichere Position gefunden werden.'
+  vault-missing: '&cVault oder ein kompatibles Economy-Plugin wurde nicht gefunden.'
+  not-enough-money: '&cDu hast nicht genug Münzen. Benötigt: &e&o%price% ⛂'
+  no-last-location: '&cDu hast in dieser Farmwelt noch keine letzte Zufallsteleport-Position.'
+  reload: '&aDas RTP-System wurde erfolgreich neu geladen!'
+clearlag:
+  settings:
+    item-min-age-seconds: 5
+  bossbar:
+    countdown-title: '&c&lClearlag &8► &e&o%seconds% %unit%'
+    finished-title: '&e&lClearlag wurde ausgeführt!'
+    show-from-seconds: 60
+    finished-show-ticks: 50
+  worlds:
+    whitelisted-worlds:
+    - Lobby
+    - Farmwelt
+    - Farmwelt_nether
+    - Farmwelt_the_end
+    - CBBIG
+    - CBSMALL
+  blacklist:
+    mobs:
+    - VILLAGER
+    - IRON_GOLEM
+    - ALLAY
+    items:
+    - DIAMOND
+    - NETHER_STAR
+    - TOTEM_OF_UNDYING
+  messages:
+    prefix: '&8<&c&lCLEARLAG&8> '
+    warn-minute: '&fAlle feindlichen Mobs und<newline>&fauf dem Boden liegende Items<newline>&fwerden um &7%time% Uhr &fgelöscht.'
+    cleared: '&fAlle feindlichen Mobs und<newline>&fauf dem Boden liegende Items<newline>&fwurden gelöscht!'
+    next: '&fNächster ClearLag um &7%time% Uhr&f.'
+    no-permission: '&cDazu hast du keine Rechte.'
+    reload: '&aConfig wurde neu geladen.'
+  sounds:
+    enabled: true
+    minute-warning:
+      sound: BLOCK_NOTE_BLOCK_CHIME
+      volume: 1.0
+      pitch: 1.2
+    countdown:
+      sound: BLOCK_NOTE_BLOCK_CHIME
+      volume: 1.0
+      pitch-5: 0.9
+      pitch-4: 1.1
+      pitch-3: 1.3
+      pitch-2: 1.5
+      pitch-1: 1.7
+    finish:
+      first-sound: BLOCK_NOTE_BLOCK_CHIME
+      first-volume: 1.0
+      first-pitch: 1.6
+      second-sound: BLOCK_NOTE_BLOCK_CHIME
+      second-volume: 1.0
+      second-pitch: 2.0
+signsystem:
+  sign:
+    default-cooldown-seconds: 1200
+    custom-text:
+      allow-color-codes: true
+  flower-settings:
+    reset: MONDAY_00_00
+    timezone: Europe/Berlin
+  flower-ranks:
+    builder:
+      group: builder
+      material: LILY_OF_THE_VALLEY
+      display-name: '&h&lBuilder &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+    youtuber:
+      group: youtuber
+      material: ROSE_BUSH
+      display-name: '&c&lYoutuber &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+    streamer:
+      group: streamer
+      material: PINK_TULIP
+      display-name: '&s&lStreamer &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+    supporter:
+      group: supporter
+      material: DANDELION
+      display-name: '&e&lTeamler &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+    supporterplus:
+      group: supporter+
+      material: DANDELION
+      display-name: '&e&lTeamler &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+    moderator:
+      group: moderator
+      material: ALLIUM
+      display-name: '&5&lTeamler &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+    moderatorplus:
+      group: moderator+
+      material: ALLIUM
+      display-name: '&5&lTeamler &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+    developer:
+      group: developer
+      material: RED_TULIP
+      display-name: '&c&lTeamler &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+    admin:
+      group: admin
+      material: RED_TULIP
+      display-name: '&c&lTeamler &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+    op:
+      group: op
+      material: BLUE_ORCHID
+      display-name: '&3&lTeamler &c&lB&6&ll&e&lu&2&lm&a&le&3&ln&9&ls&1&lt&b&lr&5&la&d&lu&4&lß &r#FF6666❤'
+  messages:
+    only-player: '&cDiesen Befehl kann nur ein Spieler benutzen.'
+    no-permission: '&cDu darfst keine normalen Items signieren.'
+    no-custom-permission: '&cDu darfst keinen eigenen Text setzen.'
+    no-item: '&cDu musst ein Item in der Hand halten.'
+    cooldown: '&cDu kannst erst in &7&o%time% &cwieder ein Item signieren.'
+    signed: '&e&oItem erfolgreich signiert!'
+    already-signed: '&cDieses Item ist bereits signiert!'
+    no-remove-permission: '&cDu darfst keine Signaturen entfernen.'
+    not-signed: '&cDieses Item ist nicht signiert.'
+    removed: '&aDie Signatur wurde entfernt.'
+    flower-remove-blocked: '&cBlumen können nicht rückgängig gemacht werden.'
+    no-flower-permission: '&cDu darfst keine Rang-Blume erstellen.'
+    flower-received: '&aDu hast %flower_name% &aerhalten.'
+    flower-inventory-full: '&eDein Inventar war voll. Die Blume wurde gedroppt.'
+    flower-cooldown: '&cDu kannst erst in &7&o%time% &cwieder eine Blume erstellen.'
+    help-header: '&7----- &fSignierungsSystem &7-----'
+    help-sign: '&f/sign &7- Öffnet das Signier-Menü'
+    help-sign-text: '&f/sign <Text> &7- Öffnet das Signier-Menü mit eigenem Text'
+    help-flower: '&f/sign flower &7- Gibt dir deine Rang-Blume'
+    help-remove: '&f/sign remove &7- Entfernt normale Signaturen'
+    no-flower-rank: '&cFür deinen aktuellen LuckPerms-Rang ist keine Blume hinterlegt.'
+    flower-place-blocked: '&cDerartige Blumen können nicht platziert werden!'
+  gui:
+    title: '        &8Item signieren?'
+    cancel-name: '&cItem nicht signieren'
+    confirm-name: '&aItem signieren'
+    confirm-lore:
+    - '&8► &7&oKlicke, um das Item'
+    - '  &7&ozu signieren.'
+    success-title: '&a✔'
+    success-subtitle: '&e&oItem erfolgreich signiert!'
+    success-sound: minecraft:ui.cartography_table.take_result
+  flower-success:
+    title: '&a✔'
+    subtitle: '&e&oBlume erfolgreich erstellt!'
+    sound: minecraft:ui.cartography_table.take_result
+internal:
+  migrations:
+    '1_0_121': true
+    '1_0_122': true
+    '1_0_123': true
+    '1_0_126': true
+    '1_0_129': true
+    '1_0_130': true
+    '1_0_132': true
+    '1_0_133': true
+    '1_0_134': true
+    '1_0_135': true
+    '1_0_136': true
+    '1_0_137': true
+    '1_0_138': true
+    '1_0_139': true
+    '1_0_140': true
+    '1_0_141': true
+    '1_0_142': true
+    '1_0_143': true
+    '1_0_160': true
+    '1_0_161': true
+    '1_0_173': true
+
+
+# =========================================================
+# FAHRSTUHL-SYSTEM (integriert)
+# =========================================================
+fahrstuhl-system:
+  # =========================================================
+  # FAHRSTUHL-SYSTEM
+  # =========================================================
+
+  settings:
+    
+    # Maximaler Abstand zwischen den Fahrstuhl-Etagen
+    max-distance: 50
+    
+    # Aufzüge können nur in diesen Welten erstellt werden
+    allowed-worlds:
+      - CBBIG
+      - CBSMALL
+      - Builder_Welt
+
+    # Preis zum Erstellen eines Fahrstuhls
+    price: 500.0
+    
+    # Verzögerung zwischen Fahrstuhl-Benutzungen
+    cooldown-seconds: 0.75
+
+
+  # =========================================================
+  # FAHRSTUHL GUI
+  # =========================================================
+
+  gui:
+    
+    # Hopper-Inventar mit 5 Slots, ohne Füllscheiben
+    title: '&8         Aufzug erstellen?'
+    
+    # Linker Slot
+    cancel-item:
+      slot: 1
+      material: RED_DYE
+      name: '&cAufzug nicht erstellen'
+      lore: []
+    
+    # Mittlere Eisen-Druckplatte
+    center-item:
+      slot: 3
+      material: HEAVY_WEIGHTED_PRESSURE_PLATE
+      name: '&5Plot Aufzug'
+      lore: []
+    
+    # Rechter Slot
+    confirm-item:
+      slot: 5
+      material: LIME_DYE
+      name: '&aAufzug erstellen'
+      lore:
+      - '&8► &fKlicke hier, um den'
+      - '  &fAufzug zu erstellen.'
+      - ''
+      - '&8▪ &fPreis: &e500 ⛂'
+
+
+  # =========================================================
+  # FAHRSTUHL MELDUNGEN
+  # =========================================================
+
+  messages:
+    
+    no-permission: '&cDafür hast du keine Rechte.'
+    
+    not-enough-money: '&cDu hast nicht genug Münzen.'
+    
+    create-cancelled: '&cErstellung abgebrochen.'
+    
+    create-success: ''
+    
+    already-exists: '&eDieser Aufzug existiert bereits.'
+    
+    no-economy: '&cKein Economy-System gefunden.'
+    
+    invalid-setup: '&cKeine zweite Druckplatte gefunden.'
+    
+    cooldown: '&cBitte warte kurz.'
+    
+    reload-success: '&aFahrstuhl-System wurde erfolgreich neu geladen.'
+    
+    reload-no-permission: '&cDu hast keine Rechte für diesen Befehl.'
+
+
+  # =========================================================
+  # FAHRSTUHL ANZEIGE
+  # =========================================================
+
+  titles:
+    
+    # Beim Hochfahren
+    up: '&a&l▲'
+    
+    # Beim Runterfahren
+    down: '&c&l▼'
+    
+    # Anzeige unter dem Pfeil
+    use-subtitle: '&7&oAufzug benutzt...'
+    created: '&5✔'
+    created-subtitle: '&7&oAufzug erstellt!'
+
+
+  # =========================================================
+  # FAHRSTUHL SOUNDS
+  # =========================================================
+
+  sounds:
+    
+    enabled: true
+    
+    # Während der Fahrt
+    travel-1: ENTITY_BAT_TAKEOFF
+    travel-2: ''
+    
+    # Beim Ankommen
+    arrive: ''
+    
+    # Beim Erstellen
+    create-1: BLOCK_BEACON_POWER_SELECT
+    create-2: INVALID_DISABLED_SOUND
+    create-3: INVALID_DISABLED_SOUND
+    create-4: INVALID_DISABLED_SOUND
+    
+    # Beim Abbrechen
+    cancel: BLOCK_NOTE_BLOCK_BASS
+    
+    # Lautstärke
+    volume: 1.0
+    
+    # Hochfahren
+    pitch-up-1: 1.6
+    use-pitch-up: 1.3
+    pitch-up-2: 1.4
+    
+    # Runterfahren
+    pitch-down-1: 0.9
+    use-pitch-down: 1.3
+    pitch-down-2: 0.8
+    
+    # Ankommen
+    pitch-arrive: 1.5
+    
+    # Erstellen
+    pitch-create-1: 1.0
+    pitch-create-2: 1.8
+    pitch-create-3: 1.6
+    pitch-create-4: 1.7
+    
+    # Abbrechen
+    pitch-cancel: 0.8
+
+
+  # =========================================================
+  # JUMPPAD SYSTEM
+  # =========================================================
+
+  jumppads:
+    
+    settings:
+      
+      # -----------------------------------------------------
+      # NORMAL AUF DAS JUMPPAD LAUFEN
+      # -----------------------------------------------------
+
+          # Stärke nach vorne
+      forward-power: 2.25
+      
+      # Stärke nach oben
+      upward-power: 0.70
+      
+      
+      # -----------------------------------------------------
+      # VON OBEN AUF DAS JUMPPAD SPRINGEN / LANDEN
+      # -----------------------------------------------------
+
+          # Nur sehr wenig nach vorne
+      jump-forward-power: 0.10
+      
+      # Ungefähr 6 Blöcke nach oben
+      jump-upward-power: 1.25
+      
+      
+      # -----------------------------------------------------
+      # COOLDOWN
+      # -----------------------------------------------------
+
+          # Zeit in Millisekunden
+      # 750 = 0,75 Sekunden
+      cooldown-ms: 650
+    
+    
+    # =======================================================
+    # JUMPPAD GUI
+    # =======================================================
+
+    gui:
+      
+      title: '&8        JumpPad erstellen?'
+      cancel-name: '&cJumpPad nicht erstellen'
+      center-name: '&6JumpPad'
+      confirm-name: '&aJumpPad erstellen'
+    
+    
+    # =======================================================
+    # JUMPPAD MELDUNGEN
+    # =======================================================
+
+    messages:
+      
+      no-permission: '&cDafür hast du keine Rechte.'
+      
+      created: ''
+      
+      cancelled: '&cJumpPad-Erstellung wurde abgebrochen.'
+      
+      already-exists: '&cDiese Gold-Druckplatte ist bereits ein JumpPad.'
+    
+    
+    titles:
+      created: '&5✔'
+      created-subtitle: '&7&oJumpPad erstellt!'
+    
+    
+    # =======================================================
+    # JUMPPAD SOUNDS
+    # =======================================================
+
+    sounds:
+      
+      enabled: true
+      
+      # Beim Abschießen
+      launch: ENTITY_ENDER_DRAGON_FLAP
+      
+      # Beim Erstellen
+      create-1: BLOCK_BEACON_POWER_SELECT
+      create-2: ENTITY_FIREWORK_ROCKET_LAUNCH
+      create-3: BLOCK_AMETHYST_BLOCK_CHIME
+      
+      # Beim Abbrechen
+      cancel: BLOCK_NOTE_BLOCK_BASS
+      
+      # Lautstärke
+      volume: 1.0
+      
+      # Abschuss-Pitch
+      launch-pitch: 1.0
+      launch-pitch-1: 1.15
+      launch-pitch-2: 1.8
+      launch-pitch-3: 1.7
+      
+      # Erstellen-Pitch
+      create-pitch-1: 1.8
+      create-pitch-2: 1.3
+      create-pitch-3: 1.7
+      
+      # Abbrechen-Pitch
+      cancel-pitch: 0.8
+    
+    
+    # =======================================================
+    # GESPEICHERTE JUMPPADS
+    # =======================================================
+    #
+    # HIER NICHTS MANUELL EINTRAGEN!
+    #
+    # Wenn du mit der Steinaxt eine Gold-Druckplatte
+    # als JumpPad erstellst, wird sie automatisch gespeichert.
+    #
+    # Beispiel:
+    #
+    # locations:
+    #   1:
+    #     world: "world"
+    #     x: 100
+    #     y: 64
+    #     z: -50
+    #
+    #   2:
+    #     world: "world"
+    #     x: 120
+    #     y: 65
+    #     z: -30
+    #
+
+    locations:
+      '1':
+        world: Lobby
+        x: 0
+        y: 62
+        z: 12
+      '2':
+        world: Ikea
+        x: 0
+        y: 64
+        z: 7
+
+# Rangvorteile, Befehlsinfos und Sounds (Zeiten in Sekunden)
+rank-benefits:
+  ranks:
+    spieler:
+      max-friends: 25
+      auction-slots: 5
+      home-slots: 3
+      plots: 8
+      members-per-plot: 6
+      command-color: '&9'
+    hero:
+      max-friends: 50
+      auction-slots: 8
+      home-slots: 5
+      plots: 15
+      members-per-plot: 8
+      command-color: '&d'
+    legend:
+      max-friends: 100
+      auction-slots: 10
+      home-slots: 10
+      plots: 25
+      members-per-plot: 12
+      command-color: '&a'
+    platin:
+      max-friends: 150
+      auction-slots: 20
+      home-slots: 25
+      plots: 50
+      members-per-plot: 18
+      command-color: '&b'
+    streamer:
+      max-friends: 200
+      auction-slots: 25
+      home-slots: 30
+      plots: 60
+      members-per-plot: 25
+      command-color: '&5'
+    youtuber:
+      max-friends: 200
+      auction-slots: 25
+      home-slots: 30
+      plots: 60
+      members-per-plot: 25
+      command-color: '&4'
+    builder:
+      max-friends: 250
+      auction-slots: 30
+      home-slots: 35
+      plots: 60
+      members-per-plot: 25
+      command-color: '&2'
+    jrsupporter:
+      max-friends: 300
+      auction-slots: 35
+      home-slots: 40
+      plots: 60
+      members-per-plot: 25
+      command-color: '&6'
+    supporter:
+      max-friends: 300
+      auction-slots: 35
+      home-slots: 40
+      plots: 60
+      members-per-plot: 25
+      command-color: '&e'
+    supporter+:
+      max-friends: 300
+      auction-slots: 35
+      home-slots: 40
+      plots: 60
+      members-per-plot: 25
+      command-color: '&e'
+    moderator:
+      max-friends: 300
+      auction-slots: 35
+      home-slots: 40
+      plots: 60
+      members-per-plot: 25
+      command-color: '&5'
+    moderator+:
+      max-friends: 300
+      auction-slots: 35
+      home-slots: 40
+      plots: 60
+      members-per-plot: 25
+      command-color: '&5'
+    developer:
+      max-friends: -1
+      auction-slots: 50
+      home-slots: -1
+      plots: -1
+      members-per-plot: -1
+      command-color: '&4'
+    admin:
+      max-friends: -1
+      auction-slots: 50
+      home-slots: -1
+      plots: -1
+      members-per-plot: -1
+      command-color: '&c'
+    inhaber:
+      max-friends: -1
+      auction-slots: 50
+      home-slots: -1
+      plots: -1
+      members-per-plot: -1
+      command-color: '&3'
+  commands:
+    feed:
+      minimum-rank: hero
+      prepared-only: true
+    repair:
+      minimum-rank: hero
+      cooldowns:
+        spieler: 900
+        hero: 900
+        legend: 900
+        platin: 900
+        streamer: 900
+        youtuber: 900
+        builder: 900
+        jrsupporter: 900
+        supporter: 900
+        supporter+: 900
+        moderator: 900
+        moderator+: 900
+        developer: 0
+        admin: 0
+        inhaber: 0
+      prepared-only: true
+    anvil:
+      minimum-rank: hero
+      prepared-only: true
+    wb:
+      minimum-rank: hero
+      prepared-only: true
+    stonecutter:
+      minimum-rank: hero
+      prepared-only: true
+    smithingtable:
+      minimum-rank: hero
+      prepared-only: true
+    enderchest:
+      minimum-rank: hero
+    glow:
+      minimum-rank: hero
+      prepared-only: true
+    sit:
+      minimum-rank: legend
+      prepared-only: true
+    hat:
+      minimum-rank: legend
+      prepared-only: true
+    skull:
+      minimum-rank: legend
+      cooldowns:
+        spieler: 1200
+        hero: 1200
+        legend: 1800
+        platin: 1200
+        streamer: 1200
+        youtuber: 1200
+        builder: 1200
+        jrsupporter: 1200
+        supporter: 1200
+        supporter+: 1200
+        moderator: 1200
+        moderator+: 1200
+        developer: 0
+        admin: 0
+        inhaber: 0
+    sign:
+      minimum-rank: legend
+      cooldowns:
+        spieler: 900
+        hero: 900
+        legend: 1800
+        platin: 900
+        streamer: 900
+        youtuber: 900
+        builder: 900
+        jrsupporter: 900
+        supporter: 900
+        supporter+: 900
+        moderator: 900
+        moderator+: 900
+        developer: 0
+        admin: 0
+        inhaber: 0
+    fly:
+      minimum-rank: legend
+      worlds: CityBuild; ab JrSupporter auch Spawn und PvP; ab Developer überall
+    nachtsicht:
+      minimum-rank: platin
+      prepared-only: true
+    playersit:
+      minimum-rank: platin
+      prepared-only: true
+    tp:
+      minimum-rank: jrsupporter
+      prepared-only: true
+    vanish:
+      minimum-rank: jrsupporter
+      prepared-only: true
+    history:
+      minimum-rank: supporter
+      prepared-only: true
+    mute:
+      minimum-rank: supporter
+      prepared-only: true
+    unmute:
+      minimum-rank: supporter
+      prepared-only: true
+    ban:
+      minimum-rank: supporter
+      prepared-only: true
+    unban:
+      minimum-rank: supporter
+      prepared-only: true
+    gamemode:
+      minimum-rank: builder
+      worlds: 'Builder: Bau-Welt 0–3; JrSupporter bis Moderator+: 0 und 3; ab Developer
+        überall'
+      prepared-only: true
+    sign flower:
+      minimum-rank: supporter
+    sign remove:
+      minimum-rank: admin
+    invsee:
+      minimum-rank: legend
+  sounds:
+    click: minecraft:ui.button.click
+    page: minecraft:entity.item.pickup
+    cancel: minecraft:entity.villager.no
+    open: minecraft:block.chest.open
+    delete: minecraft:item.bucket.empty_lava
+  book:
+    separator-character: ˗
+    separator-length: 38
+  notes:
+  - -1 bedeutet unbegrenzt oder kein Cooldown.
+  - Die Befehlsübersicht zeigt weiterhin nur vorhandene TPoD-Befehle.
+  - Zusätzliche Befehle und externe Plot-/Home-Systeme sind hier vorbereitet; ihre
+    Funktionen werden durch diesen Katalog nicht hinzugefügt.
+
+# TPoD-Ressourcenpaket: ZIP hochladen und direkten Link unter url eintragen.
+resource-pack:
+  enabled: true
+  url: ''
+  sha1: d7c339465b6eb6c85d11216f082881b2031733fe
+  menu-icons: true
+  rank-badges: true
+  prompt: '&e&l⭐ Willkommen auf TPoD! ⭐
+  
+  
+    &7Wir haben auf TPoD ein eigenes Ressourcenpaket, welches du
+  
+    &7akzeptieren musst, um bei uns spielen zu können.
+  
+  
+    &7Klicke auf &x&2&E&8&B&3&C"Fortfahren"&7, um den &x&2&E&8&B&3&CDownload &7 zu starten.'
+  tab-logo: true
+  boosters:
+    fly:
+      level: 0
+      expires-at: 0
+    woodcutter:
+      level: 0
+      expires-at: 0
+    miner:
+      level: 0
+      expires-at: 0
+    farmer:
+      level: 0
+      expires-at: 0
+    hunter:
+      level: 0
+      expires-at: 0
+    fisher:
+      level: 0
+      expires-at: 0

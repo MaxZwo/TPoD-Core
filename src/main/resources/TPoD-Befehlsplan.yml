@@ -1,0 +1,1236 @@
+version: 507
+hinweise:
+- 103 Befehle aus allen elf Buchbildern erfasst; Aliasnamen werden zusammengeführt.
+- Word-Rangtabelle und spätere ausdrückliche Festlegungen bestimmen die Zielränge.
+- Höhere Ränge erhalten die Befehle niedrigerer Ränge zusätzlich.
+- tpod-registriert bedeutet im aktuellen Plugin angemeldet, nicht jede Funktion vollständig
+  geprüft.
+- vorbereitet bedeutet geplant; wenn ein vorhandenes Plugin den Befehl anbietet, gelten
+  zusätzlich dessen Rechte.
+- Bestehende Befehle externer Plugins erhalten durch diesen Plan keine neuen Rechte.
+- Ausgeblendete und interne Befehle bleiben aus dem Befehlsbuch entfernt.
+befehle:
+- befehl: afk
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 1
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: auction
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - ah
+  - auktion
+  quellen:
+  - Buchbild 1
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: auctionexpired
+  mindest-rang: spieler
+  status: ausgeblendet
+  alias: []
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: backpack
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 1
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: bannersichern
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 1
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: bewerben
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 1
+  hinweis: ''
+- befehl: blackmarket
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 1
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: booster
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 1
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: bug
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - bugs
+  quellen:
+  - Buchbild 1
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: chat
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - chats
+  quellen:
+  - Buchbild 1
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: chatcolores
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - chatfarben
+  - chatcolors
+  quellen:
+  - Buchbild 1
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: chatsmileys
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 2
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: code
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 2
+  hinweis: ''
+- befehl: command
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - commands
+  - befehl
+  - befehle
+  quellen:
+  - Buchbild 2
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: config
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - conif
+  - settings
+  quellen:
+  - Buchbild 2
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: cooldowns
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - cd
+  - admincooldowns
+  quellen:
+  - Buchbild 2
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: crate
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 2
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: deco
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 2
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: delhome
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 2
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: discord
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 2
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: disguise
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 2
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: emote
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 3
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: enchants
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 3
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: farmwelt
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - farmworld
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: freebuild
+  mindest-rang: spieler
+  status: ausgeblendet
+  alias: []
+  quellen:
+  - Buchbild 3
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: friend
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - f
+  quellen:
+  - Buchbild 3
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: furniture
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 3
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: gg
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 3
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: guide
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: handelchat
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - handelschat
+  - tradechat
+  quellen:
+  - Buchbild 3
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: help
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - hilfe
+  quellen:
+  - Buchbild 3
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: home
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 3
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: homepage
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 4
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: homes
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 4
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: ignore
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 4
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: ignorelist
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 4
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: instagram
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 4
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: job
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 4
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: jobs
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: jobworkbench
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 4
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: knockbackffa
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 4
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: list
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 4
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: mail
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 4
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: money
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - balance
+  quellen:
+  - Buchbild 5
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: msg
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - message
+  - tell
+  - w
+  - whisper
+  quellen:
+  - Buchbild 5
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: muenzen
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - münzen
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: onlineshop
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 5
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: particle
+  mindest-rang: spieler
+  status: vorbereitet
+  alias:
+  - partikel
+  quellen:
+  - Buchbild 5
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: pay
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 5
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: pet
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 5
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: pinata
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 5
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: ping
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 5
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: plot
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 6
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: plotwelt
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - plotworld
+  quellen:
+  - Buchbild 6
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: profil
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - profile
+  quellen:
+  - Buchbild 6
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: quest
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 6
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: questshop
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 6
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: rank
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - rang
+  quellen:
+  - Buchbild 6
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: recipe
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 6
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: regeln
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - rules
+  quellen:
+  - Buchbild 6
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: reply
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - r
+  quellen:
+  - Buchbild 7
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: report
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 7
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: rtp
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: sethome
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 7
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: shop
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: sommer
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: spawn
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 7
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: spawner
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 7
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: speed
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: spielzeit
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - playtime
+  - ot
+  quellen:
+  - Buchbild 5
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: store
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 7
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: support
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 7
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: teamspeak
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: tiktok
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 7
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: title
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 7
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: top
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 8
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: tpa
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 8
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: tpaccept
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 8
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: tpahere
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 8
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: tpdeny
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 8
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: tpodcorepvpjoin
+  mindest-rang: spieler
+  status: ausgeblendet
+  alias: []
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: tpodrewind
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 5
+  hinweis: Aus /mixelrewind im Beispiel wird der TPoD-Name /tpodrewind.
+- befehl: tprevoke
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 8
+  hinweis: ''
+- befehl: trade
+  mindest-rang: spieler
+  status: tpod-registriert
+  alias:
+  - handel
+  - handeln
+  quellen:
+  - Buchbild 8
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: trash
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 8
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: undisguise
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 8
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: unignore
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 8
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: usershop
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 9
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: vote
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 9
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: voteshop
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 9
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: warp
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 9
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: warplist
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 9
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: whatsapp
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 9
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: wiki
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 9
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: youtube
+  mindest-rang: spieler
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 9
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: anvil
+  mindest-rang: hero
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 10
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: feed
+  mindest-rang: hero
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 9
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: 15 Minuten bis Moderator+, ab Developer ohne Cooldown.
+- befehl: repair
+  mindest-rang: hero
+  status: vorbereitet
+  alias:
+  - repsir
+  quellen:
+  - Buchbild 6
+  - Bisheriger TPoD-Katalog
+  hinweis: 15 Minuten bis Moderator+, ab Developer ohne Cooldown.
+- befehl: smithingtable
+  mindest-rang: hero
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 10
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: stonecutter
+  mindest-rang: hero
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 10
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: workbench
+  mindest-rang: hero
+  status: vorbereitet
+  alias:
+  - wb
+  quellen:
+  - Buchbild 10
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: champgiveaway
+  mindest-rang: legend
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 10
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: enderchest
+  mindest-rang: legend
+  status: tpod-registriert
+  alias:
+  - ec
+  - endertruhe
+  quellen:
+  - Buchbild 10
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: 'Eigene Enderchest. Abweichung zur Word-Tabelle (Hero): zuletzt ausdrücklich
+    Legend gewünscht.'
+- befehl: fly
+  mindest-rang: legend
+  status: tpod-registriert
+  alias:
+  - fl
+  quellen:
+  - Buchbild 3
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: 'Manuell: Legend bis Builder nur CityBuild; JrSupporter auch Spawn; Supporter
+    bis Moderator+ auch PvP; ab Developer überall. Automatisches /fly bleibt gemäß
+    letzter Absprache ausschließlich in CBSMALL/CBBIG.'
+- befehl: glow
+  mindest-rang: legend
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 10
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: 'Abweichung zur Word-Tabelle (Hero): zuletzt ausdrücklich Legend gewünscht.'
+- befehl: hat
+  mindest-rang: legend
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 10
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: invsee
+  mindest-rang: legend
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - Buchbild 10
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: sign
+  mindest-rang: legend
+  status: tpod-registriert
+  alias:
+  - signieren
+  quellen:
+  - Buchbild 11
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: Legend 30 Minuten; Platin bis Moderator+ 15 Minuten; ab Developer ohne
+    Cooldown.
+- befehl: sit
+  mindest-rang: legend
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 10
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: skull
+  mindest-rang: legend
+  status: tpod-registriert
+  alias:
+  - kopf
+  - head
+  quellen:
+  - Buchbild 11
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: Legend 30 Minuten; Platin bis Moderator+ 20 Minuten; ab Developer ohne
+    Cooldown.
+- befehl: nightvision
+  mindest-rang: platin
+  status: tpod-registriert
+  alias:
+  - nachtsicht
+  quellen:
+  - Buchbild 9
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: playersit
+  mindest-rang: platin
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: ''
+- befehl: skullvalue
+  mindest-rang: platin
+  status: tpod-registriert
+  alias:
+  - kopfvalue
+  - headvalue
+  quellen:
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: 6 Stunden; bestehender Admin-/Inhaber-Bypass.
+- befehl: storage
+  mindest-rang: platin
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 11
+  - Bisheriger TPoD-Katalog
+  hinweis: ''
+- befehl: gamemode
+  mindest-rang: builder
+  status: tpod-registriert
+  alias:
+  - gm
+  quellen:
+  - TPoD 1.0.506
+  - Bisheriger TPoD-Katalog
+  hinweis: 'Builder: 0–3 nur Bau-Welt; JrSupporter bis Moderator+: 0 und 3; ab Developer
+    überall. Vorhandene Laufzeitrechte bleiben separat maßgeblich.'
+- befehl: tp
+  mindest-rang: jrsupporter
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: ''
+- befehl: vanish
+  mindest-rang: jrsupporter
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: ''
+- befehl: ban
+  mindest-rang: supporter
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: ''
+- befehl: history
+  mindest-rang: supporter
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: ''
+- befehl: mute
+  mindest-rang: supporter
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: ''
+- befehl: sign flower
+  mindest-rang: supporter
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: Blumen erst ab Supporter; JrSupporter bleibt ausgeschlossen. Vorhandener
+    Blumen-Cooldown bleibt unverändert.
+- befehl: unban
+  mindest-rang: supporter
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: ''
+- befehl: unmute
+  mindest-rang: supporter
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: ''
+- befehl: adminautomessage
+  mindest-rang: admin
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: adminenderchest
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - adminec
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: admininvsee
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - admininventar
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: adminmoebeltokens
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - adminmöbeltokens
+  - adminfurnituretokens
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: adminmotd
+  mindest-rang: admin
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: adminmuenzen
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - adminmünzen
+  - admincoins
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: adminrank
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - adminrang
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: adminresourcepack
+  mindest-rang: admin
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: adminserverneustart
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - adminrestart
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: admintp-taler
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - admintptokens
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: adminweltreset
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - adminworldreset
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: adminwhitelist
+  mindest-rang: admin
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: afkadmin
+  mindest-rang: admin
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: befehleregelnreload
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - commandsreload
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: clearlag
+  mindest-rang: admin
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: fahrstuhl
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - fs
+  - lift
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: modify
+  mindest-rang: admin
+  status: tpod-registriert
+  alias: []
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: plugins
+  mindest-rang: admin
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 6
+  - Bisheriger TPoD-Katalog
+  hinweis: TPoD-Verwaltungsregel hat Vorrang vor der blauen Spieler-Markierung im
+    Beispiel.
+- befehl: rtpsystem
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - rtps
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''
+- befehl: sign remove
+  mindest-rang: admin
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Word-Rangtabelle
+  hinweis: ''
+- befehl: testmessage
+  mindest-rang: admin
+  status: vorbereitet
+  alias: []
+  quellen:
+  - Buchbild 7
+  - Bisheriger TPoD-Katalog
+  hinweis: 'Interner Testbefehl: ab Admin, nicht als öffentlicher Chat-Test freigegeben.'
+- befehl: tpodcore
+  mindest-rang: admin
+  status: tpod-registriert
+  alias:
+  - tcore
+  quellen:
+  - TPoD 1.0.506
+  hinweis: ''

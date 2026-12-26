@@ -1,0 +1,182 @@
+[
+  {
+    "id": "countryhouse/hay_stack",
+    "old": -1,
+    "price": 50,
+    "videoSecond": 50.667
+  },
+  {
+    "id": "countryhouse/lamp",
+    "old": -1,
+    "price": 75,
+    "videoSecond": 43
+  },
+  {
+    "id": "countryhouse/sideboard",
+    "old": -1,
+    "price": 150,
+    "videoSecond": 48.667
+  },
+  {
+    "id": "countryhouse/wheel_barrow",
+    "old": -1,
+    "price": 100,
+    "videoSecond": 54.667
+  },
+  {
+    "id": "japanese/bbq_stand",
+    "old": -1,
+    "price": 75,
+    "videoSecond": 58.667
+  },
+  {
+    "id": "japanese/dragon_statue",
+    "old": 150,
+    "price": 150,
+    "videoSecond": 63.3
+  },
+  {
+    "id": "japanese/fireworks",
+    "old": -1,
+    "price": 50,
+    "videoSecond": 55.667
+  },
+  {
+    "id": "japanese/flower_candle",
+    "old": 50,
+    "price": 30,
+    "videoSecond": 55.333
+  },
+  {
+    "id": "japanese/rug",
+    "old": -1,
+    "price": 75,
+    "videoSecond": 56.667
+  },
+  {
+    "id": "japanese/stall_1",
+    "old": -1,
+    "price": 200,
+    "videoSecond": 63.667
+  },
+  {
+    "id": "japanese/stall_2",
+    "old": -1,
+    "price": 200,
+    "videoSecond": 64.333
+  },
+  {
+    "id": "japanese/standing_lamp",
+    "old": 100,
+    "price": 125,
+    "videoSecond": 61
+  },
+  {
+    "id": "city/construction_sign",
+    "old": -1,
+    "price": 75,
+    "videoSecond": 80
+  },
+  {
+    "id": "city/electrical_cabinet",
+    "old": -1,
+    "price": 75,
+    "videoSecond": 86.667
+  },
+  {
+    "id": "city/excavator",
+    "old": -1,
+    "price": 250,
+    "videoSecond": 85
+  },
+  {
+    "id": "city/pylons",
+    "old": -1,
+    "price": 50,
+    "videoSecond": 79
+  },
+  {
+    "id": "city/road_barrier",
+    "old": -1,
+    "price": 100,
+    "videoSecond": 80.667
+  },
+  {
+    "id": "plants/fruit_palm",
+    "old": 100,
+    "price": 50,
+    "videoSecond": 120
+  },
+  {
+    "id": "plants/plant_mandevilla",
+    "old": -1,
+    "price": 75,
+    "videoSecond": 91.667
+  },
+  {
+    "id": "plants/weeping_cypress",
+    "old": -1,
+    "price": 100,
+    "videoSecond": 92.667
+  },
+  {
+    "id": "kitchen/chair",
+    "old": -1,
+    "price": 75,
+    "videoSecond": 98
+  },
+  {
+    "id": "kitchen/coffee_machine",
+    "old": -1,
+    "price": 75,
+    "videoSecond": 97.667
+  },
+  {
+    "id": "kitchen/element_oven",
+    "old": -1,
+    "price": 100,
+    "videoSecond": 100.667
+  },
+  {
+    "id": "kitchen/extractor_hood",
+    "old": -1,
+    "price": 100,
+    "videoSecond": 102
+  },
+  {
+    "id": "kitchen/oven",
+    "old": -1,
+    "price": 125,
+    "videoSecond": 101.667
+  },
+  {
+    "id": "kitchen/toaster",
+    "old": -1,
+    "price": 25,
+    "videoSecond": 95
+  },
+  {
+    "id": "kitchen/waste_bin",
+    "old": 50,
+    "price": 25,
+    "videoSecond": 97
+  },
+  {
+    "id": "kitchen/water_bottle",
+    "old": -1,
+    "price": 25,
+    "videoSecond": 102.667
+  },
+  {
+    "id": "gaming/gaming_pc",
+    "old": -1,
+    "price": 75,
+    "videoSecond": 104
+  },
+  {
+    "id": "gaming/pc_table_set",
+    "old": -1,
+    "price": 125,
+    "videoSecond": 105
+  }
+]

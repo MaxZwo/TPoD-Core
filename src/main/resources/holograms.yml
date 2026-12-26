@@ -1,0 +1,601 @@
+PVP_Top_Kills:
+  Loc: PVP;-64.7;112.25;48.56
+  Interaction:
+    Commands:
+    - asConsole! cmi hologrampages PVP_Top_Kills [playerName] next
+    Enabled: true
+  Page:
+    Auto: true
+  Lines:
+  - '&b&lMeiste Kills (Insgesamt)'
+  - '&a1 &6- %ajlb_lb_statistic_player_kills_1_alltime_prefix%&f%ajlb_lb_statistic_player_kills_1_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_1_alltime_value%'
+  - '&a2 &6- %ajlb_lb_statistic_player_kills_2_alltime_prefix%&f%ajlb_lb_statistic_player_kills_2_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_2_alltime_value%'
+  - '&a3 &6- %ajlb_lb_statistic_player_kills_3_alltime_prefix%&f%ajlb_lb_statistic_player_kills_3_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_3_alltime_value%'
+  - '&a4 &6- %ajlb_lb_statistic_player_kills_4_alltime_prefix%&f%ajlb_lb_statistic_player_kills_4_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_4_alltime_value%'
+  - '&a5 &6- %ajlb_lb_statistic_player_kills_5_alltime_prefix%&f%ajlb_lb_statistic_player_kills_5_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_5_alltime_value%'
+  - '&a6 &6- %ajlb_lb_statistic_player_kills_6_alltime_prefix%&f%ajlb_lb_statistic_player_kills_6_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_6_alltime_value%'
+  - '&a7 &6- %ajlb_lb_statistic_player_kills_7_alltime_prefix%&f%ajlb_lb_statistic_player_kills_7_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_7_alltime_value%'
+  - '&a8 &6- %ajlb_lb_statistic_player_kills_8_alltime_prefix%&f%ajlb_lb_statistic_player_kills_8_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_8_alltime_value%'
+  - '&a9 &6- %ajlb_lb_statistic_player_kills_9_alltime_prefix%&f%ajlb_lb_statistic_player_kills_9_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_9_alltime_value%'
+  - '&a10 &6- %ajlb_lb_statistic_player_kills_10_alltime_prefix%&f%ajlb_lb_statistic_player_kills_10_alltime_name%
+    &6- &a%ajlb_lb_statistic_player_kills_10_alltime_value%'
+  - '!nextpage!'
+  - '&b&lMeiste Kills (Monatlich)'
+  - '&a1 &6- %ajlb_lb_statistic_player_kills_1_monthly_prefix%&f%ajlb_lb_statistic_player_kills_1_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_1_monthly_value%'
+  - '&a2 &6- %ajlb_lb_statistic_player_kills_2_monthly_prefix%&f%ajlb_lb_statistic_player_kills_2_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_2_monthly_value%'
+  - '&a3 &6- %ajlb_lb_statistic_player_kills_3_monthly_prefix%&f%ajlb_lb_statistic_player_kills_3_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_3_monthly_value%'
+  - '&a4 &6- %ajlb_lb_statistic_player_kills_4_monthly_prefix%&f%ajlb_lb_statistic_player_kills_4_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_4_monthly_value%'
+  - '&a5 &6- %ajlb_lb_statistic_player_kills_5_monthly_prefix%&f%ajlb_lb_statistic_player_kills_5_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_5_monthly_value%'
+  - '&a6 &6- %ajlb_lb_statistic_player_kills_6_monthly_prefix%&f%ajlb_lb_statistic_player_kills_6_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_6_monthly_value%'
+  - '&a7 &6- %ajlb_lb_statistic_player_kills_7_monthly_prefix%&f%ajlb_lb_statistic_player_kills_7_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_7_monthly_value%'
+  - '&a8 &6- %ajlb_lb_statistic_player_kills_8_monthly_prefix%&f%ajlb_lb_statistic_player_kills_8_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_8_monthly_value%'
+  - '&a9 &6- %ajlb_lb_statistic_player_kills_9_monthly_prefix%&f%ajlb_lb_statistic_player_kills_9_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_9_monthly_value%'
+  - '&a10 &6- %ajlb_lb_statistic_player_kills_10_monthly_prefix%&f%ajlb_lb_statistic_player_kills_10_monthly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_10_monthly_value%'
+  - '!nextpage!'
+  - '&b&lMeiste Kills (Wöchentlich)'
+  - '&a1 &6- %ajlb_lb_statistic_player_kills_1_weekly_prefix%&f%ajlb_lb_statistic_player_kills_1_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_1_weekly_value%'
+  - '&a2 &6- %ajlb_lb_statistic_player_kills_2_weekly_prefix%&f%ajlb_lb_statistic_player_kills_2_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_2_weekly_value%'
+  - '&a3 &6- %ajlb_lb_statistic_player_kills_3_weekly_prefix%&f%ajlb_lb_statistic_player_kills_3_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_3_weekly_value%'
+  - '&a4 &6- %ajlb_lb_statistic_player_kills_4_weekly_prefix%&f%ajlb_lb_statistic_player_kills_4_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_4_weekly_value%'
+  - '&a5 &6- %ajlb_lb_statistic_player_kills_5_weekly_prefix%&f%ajlb_lb_statistic_player_kills_5_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_5_weekly_value%'
+  - '&a6 &6- %ajlb_lb_statistic_player_kills_6_weekly_prefix%&f%ajlb_lb_statistic_player_kills_6_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_6_weekly_value%'
+  - '&a7 &6- %ajlb_lb_statistic_player_kills_7_weekly_prefix%&f%ajlb_lb_statistic_player_kills_7_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_7_weekly_value%'
+  - '&a8 &6- %ajlb_lb_statistic_player_kills_8_weekly_prefix%&f%ajlb_lb_statistic_player_kills_8_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_8_weekly_value%'
+  - '&a9 &6- %ajlb_lb_statistic_player_kills_9_weekly_prefix%&f%ajlb_lb_statistic_player_kills_9_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_9_weekly_value%'
+  - '&a10 &6- %ajlb_lb_statistic_player_kills_10_weekly_prefix%&f%ajlb_lb_statistic_player_kills_10_weekly_name%
+    &6- &a%ajlb_lb_statistic_player_kills_10_weekly_value%'
+CBSMALL_32:
+  Loc: CBSMALL;55.5;65.12;-92.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+portal_farmwelt_Klein:
+  Loc: CBSMALL;6.46;66.62;8.44
+  Lines:
+  - '&7Farmwelten'
+  - '&e&o%rtpsystem_players%'
+  - ''
+  - '&8[&b&l🛈&8] &7Farmwelt Reset in:'
+  - '&b&o%rtpsystem_reset%'
+CBSMALL_30:
+  Loc: CBSMALL;92.49;65.12;-55.54
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_31:
+  Loc: CBSMALL;92.42;65.12;-92.59
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+PVP_Top_Deaths:
+  Loc: PVP;-64.7;112.25;43.56
+  Interaction:
+    Commands:
+    - asConsole! cmi hologrampages PVP_Top_Deaths [playerName] next
+    Enabled: true
+  Page:
+    Auto: true
+  Lines:
+  - '&b&lMeiste Tode (Insgesamt)'
+  - '&a1 &6- %ajlb_lb_statistic_deaths_1_alltime_prefix%&f%ajlb_lb_statistic_deaths_1_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_1_alltime_value%'
+  - '&a2 &6- %ajlb_lb_statistic_deaths_2_alltime_prefix%&f%ajlb_lb_statistic_deaths_2_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_2_alltime_value%'
+  - '&a3 &6- %ajlb_lb_statistic_deaths_3_alltime_prefix%&f%ajlb_lb_statistic_deaths_3_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_3_alltime_value%'
+  - '&a4 &6- %ajlb_lb_statistic_deaths_4_alltime_prefix%&f%ajlb_lb_statistic_deaths_4_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_4_alltime_value%'
+  - '&a5 &6- %ajlb_lb_statistic_deaths_5_alltime_prefix%&f%ajlb_lb_statistic_deaths_5_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_5_alltime_value%'
+  - '&a6 &6- %ajlb_lb_statistic_deaths_6_alltime_prefix%&f%ajlb_lb_statistic_deaths_6_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_6_alltime_value%'
+  - '&a7 &6- %ajlb_lb_statistic_deaths_7_alltime_prefix%&f%ajlb_lb_statistic_deaths_7_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_7_alltime_value%'
+  - '&a8 &6- %ajlb_lb_statistic_deaths_8_alltime_prefix%&f%ajlb_lb_statistic_deaths_8_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_8_alltime_value%'
+  - '&a9 &6- %ajlb_lb_statistic_deaths_9_alltime_prefix%&f%ajlb_lb_statistic_deaths_9_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_9_alltime_value%'
+  - '&a10 &6- %ajlb_lb_statistic_deaths_10_alltime_prefix%&f%ajlb_lb_statistic_deaths_10_alltime_name%
+    &6- &a%ajlb_lb_statistic_deaths_10_alltime_value%'
+  - '!nextpage!'
+  - '&b&lMeiste Tode (Monatlich)'
+  - '&a1 &6- %ajlb_lb_statistic_deaths_1_monthly_prefix%&f%ajlb_lb_statistic_deaths_1_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_1_monthly_value%'
+  - '&a2 &6- %ajlb_lb_statistic_deaths_2_monthly_prefix%&f%ajlb_lb_statistic_deaths_2_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_2_monthly_value%'
+  - '&a3 &6- %ajlb_lb_statistic_deaths_3_monthly_prefix%&f%ajlb_lb_statistic_deaths_3_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_3_monthly_value%'
+  - '&a4 &6- %ajlb_lb_statistic_deaths_4_monthly_prefix%&f%ajlb_lb_statistic_deaths_4_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_4_monthly_value%'
+  - '&a5 &6- %ajlb_lb_statistic_deaths_5_monthly_prefix%&f%ajlb_lb_statistic_deaths_5_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_5_monthly_value%'
+  - '&a6 &6- %ajlb_lb_statistic_deaths_6_monthly_prefix%&f%ajlb_lb_statistic_deaths_6_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_6_monthly_value%'
+  - '&a7 &6- %ajlb_lb_statistic_deaths_7_monthly_prefix%&f%ajlb_lb_statistic_deaths_7_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_7_monthly_value%'
+  - '&a8 &6- %ajlb_lb_statistic_deaths_8_monthly_prefix%&f%ajlb_lb_statistic_deaths_8_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_8_monthly_value%'
+  - '&a9 &6- %ajlb_lb_statistic_deaths_9_monthly_prefix%&f%ajlb_lb_statistic_deaths_9_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_9_monthly_value%'
+  - '&a10 &6- %ajlb_lb_statistic_deaths_10_monthly_prefix%&f%ajlb_lb_statistic_deaths_10_monthly_name%
+    &6- &a%ajlb_lb_statistic_deaths_10_monthly_value%'
+  - '!nextpage!'
+  - '&b&lMeiste Tode (Wöchentlich)'
+  - '&a1 &6- %ajlb_lb_statistic_deaths_1_weekly_prefix%&f%ajlb_lb_statistic_deaths_1_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_1_weekly_value%'
+  - '&a2 &6- %ajlb_lb_statistic_deaths_2_weekly_prefix%&f%ajlb_lb_statistic_deaths_2_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_2_weekly_value%'
+  - '&a3 &6- %ajlb_lb_statistic_deaths_3_weekly_prefix%&f%ajlb_lb_statistic_deaths_3_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_3_weekly_value%'
+  - '&a4 &6- %ajlb_lb_statistic_deaths_4_weekly_prefix%&f%ajlb_lb_statistic_deaths_4_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_4_weekly_value%'
+  - '&a5 &6- %ajlb_lb_statistic_deaths_5_weekly_prefix%&f%ajlb_lb_statistic_deaths_5_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_5_weekly_value%'
+  - '&a6 &6- %ajlb_lb_statistic_deaths_6_weekly_prefix%&f%ajlb_lb_statistic_deaths_6_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_6_weekly_value%'
+  - '&a7 &6- %ajlb_lb_statistic_deaths_7_weekly_prefix%&f%ajlb_lb_statistic_deaths_7_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_7_weekly_value%'
+  - '&a8 &6- %ajlb_lb_statistic_deaths_8_weekly_prefix%&f%ajlb_lb_statistic_deaths_8_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_8_weekly_value%'
+  - '&a9 &6- %ajlb_lb_statistic_deaths_9_weekly_prefix%&f%ajlb_lb_statistic_deaths_9_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_9_weekly_value%'
+  - '&a10 &6- %ajlb_lb_statistic_deaths_10_weekly_prefix%&f%ajlb_lb_statistic_deaths_10_weekly_name%
+    &6- &a%ajlb_lb_statistic_deaths_10_weekly_value%'
+Community_Chest:
+  Loc: Lobby;-6.27;64.3625;4.63
+  Lines:
+  - '&eCommunity Kiste'
+  - '&fIn diese Kiste können Spieler'
+  - '&fihre Items legen, die sie'
+  - '&fverschenken möchten.'
+CBSMALL_1:
+  Loc: CBSMALL;55.8;64.91;18.42
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_2:
+  Loc: CBSMALL;55.59;65.12;-18.47
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_3:
+  Loc: CBSMALL;55.51;65.12;-55.48
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_4:
+  Loc: CBSMALL;18.5;65.12;-55.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_5:
+  Loc: CBSMALL;-18.72;65.12;-55.6
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_6:
+  Loc: CBSMALL;-55.69;65.12;-55.59
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_21:
+  Loc: CBSMALL;-92.5;65.12;92.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_22:
+  Loc: CBSMALL;-55.5;65.12;92.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_20:
+  Loc: CBSMALL;-92.5;65.12;55.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_25:
+  Loc: CBSMALL;55.5;65.12;92.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_26:
+  Loc: CBSMALL;92.61;65.12;92.54
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_23:
+  Loc: CBSMALL;-18.5;65.12;92.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_24:
+  Loc: CBSMALL;18.5;65.12;92.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_29:
+  Loc: CBSMALL;92.36;65.12;-18.39
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_27:
+  Loc: CBSMALL;92.5;65.12;55.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_28:
+  Loc: CBSMALL;92.45;65.12;18.42
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+portal_citybuild_Klein:
+  Loc: CBSMALL;-5.46;66.62;8.4
+  Lines:
+  - '&6&lPlotwelten'
+portal_farmwelt_Groß:
+  Loc: CBBIG;-36.45;66.62;-35.54
+  Lines:
+  - '&7Farmwelten'
+  - '&e&o%rtpsystem_players%'
+  - ''
+  - '&8[&b&l🛈&8] &7Farmwelt Reset in:'
+  - '&b&o%rtpsystem_reset%'
+Community_Chest_name:
+  Loc: Lobby;-7.5;64.1875;3.5
+  Lines:
+  - '&e&lCOMMUNITY KISTE'
+  - '&7&o*RECHTSKLICK*'
+CBSMALL_10:
+  Loc: CBSMALL;-18.45;65.12;55.52
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_11:
+  Loc: CBSMALL;18.52;65.12;55.52
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_14:
+  Loc: CBSMALL;-18.5;65.12;-92.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_15:
+  Loc: CBSMALL;-55.5;65.12;-92.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_12:
+  Loc: CBSMALL;55.53;65.12;55.51
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_13:
+  Loc: CBSMALL;18.55;65.12;-92.47
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_18:
+  Loc: CBSMALL;-92.5;65.12;-18.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_19:
+  Loc: CBSMALL;-92.5;65.12;18.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_16:
+  Loc: CBSMALL;-92.5;65.12;-92.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_17:
+  Loc: CBSMALL;-92.5;65.12;-55.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o650.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBBIG_8:
+  Loc: CBBIG;43.54;65.12;-130.58
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o1.000.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_7:
+  Loc: CBSMALL;-55.53;65.12;-18.39
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+Endertruhe:
+  Loc: Lobby;8.5;64.0;3.5
+  Settings:
+    Bill: VERTICAL
+  Lines:
+  - '&5&lEndertruhe'
+  - '&7&o*RECHTSKLICK*'
+CBSMALL_8:
+  Loc: CBSMALL;-55.49;65.12;18.71
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBSMALL_9:
+  Loc: CBSMALL;-55.46;65.12;55.51
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o850.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBBIG_6:
+  Loc: CBBIG;43.5;65.12;43.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o1.000.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBBIG_7:
+  Loc: CBBIG;43.6;65.12;-43.35
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o1.000.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+portal_citybuild_Groß:
+  Loc: CBBIG;-48.52;66.62;-35.58
+  Lines:
+  - '&6&lPlotwelten'
+CBBIG_1:
+  Loc: CBBIG;-43.51;65.12;-130.51
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o1.000.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBBIG_4:
+  Loc: CBBIG;-130.54;65.12;43.64
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o1.000.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBBIG_5:
+  Loc: CBBIG;-43.47;65.12;43.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o1.000.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBBIG_2:
+  Loc: CBBIG;-130.57;65.12;-130.5
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o1.000.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+CBBIG_3:
+  Loc: CBBIG;-130.49;65.12;-43.58
+  Lines:
+  - '#1DD5DE&lS#29D5D0&lp#35D6C2&la#41D7B5&lw#4DD7A7&ln#59D899&lp#66D98C&ll#72D97E&lo#7EDA71&lt#8ADB63&l
+    #96DB55&lP#A3DC48&lr#AFDD3A&le#BBDD2C&li#C7DE1F&ls#D3DF11&l:#E0E004&l'
+  - '&e&o1.000.000 ⛂'
+  - _
+  - '&eDu hast Interesse?'
+  - '&7Melde dich in unserem &b/discord'
+  - '&7mit einem &e#ticket-support'
+Farmwelt:
+  Loc: Lobby;14.5;63.62;38.5
+  Settings:
+    Bill: VERTICAL
+  Lines:
+  - '&7Farmwelten'
+  - '&e&o%rtpsystem_players%'
+  - ''
+  - '&8[&b&l🛈&8] &7Farmwelt Reset in:'
+  - '&b&o%rtpsystem_reset%'

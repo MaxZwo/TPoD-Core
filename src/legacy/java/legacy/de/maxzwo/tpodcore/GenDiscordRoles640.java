@@ -1,0 +1,72 @@
+package legacy.de.maxzwo.tpodcore;
+import org.objectweb.asm.*;
+public final class GenDiscordRoles640 implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V17, ACC_FINAL | ACC_SUPER, "de/maxzwo/tpodcore/DiscordRoles640", null, "java/lang/Object", null);
+  classWriter.visitSource("DiscordRoles640.java", null);
+  classWriter.visitNestMember("de/maxzwo/tpodcore/DiscordRoles640$Delta");
+  classWriter.visitInnerClass("de/maxzwo/tpodcore/DiscordRoles640$Delta", "de/maxzwo/tpodcore/DiscordRoles640", "Delta", ACC_FINAL | ACC_STATIC);
+  methodVisitor = classWriter.visitMethod(0, "<init>", "()V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(4, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(1, 1);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_STATIC, "plan", "(Ljava/util/Set;Ljava/util/Set;Ljava/util/Set;)Lde/maxzwo/tpodcore/DiscordRoles640$Delta;", "(Ljava/util/Set<Ljava/lang/String;>;Ljava/util/Set<Ljava/lang/String;>;Ljava/util/Set<Ljava/lang/String;>;)Lde/maxzwo/tpodcore/DiscordRoles640$Delta;", null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(6, label0);
+  methodVisitor.visitTypeInsn(NEW, "java/util/HashSet");
+  methodVisitor.visitInsn(DUP);
+  methodVisitor.visitVarInsn(ALOAD, 2);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/HashSet", "<init>", "(Ljava/util/Collection;)V", false);
+  methodVisitor.visitVarInsn(ASTORE, 3);
+  methodVisitor.visitVarInsn(ALOAD, 3);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "retainAll", "(Ljava/util/Collection;)Z", true);
+  methodVisitor.visitInsn(POP);
+  methodVisitor.visitVarInsn(ALOAD, 3);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "removeAll", "(Ljava/util/Collection;)Z", true);
+  methodVisitor.visitInsn(POP);
+  methodVisitor.visitTypeInsn(NEW, "java/util/HashSet");
+  methodVisitor.visitInsn(DUP);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/util/HashSet", "<init>", "(Ljava/util/Collection;)V", false);
+  methodVisitor.visitVarInsn(ASTORE, 4);
+  methodVisitor.visitVarInsn(ALOAD, 4);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "retainAll", "(Ljava/util/Collection;)Z", true);
+  methodVisitor.visitInsn(POP);
+  methodVisitor.visitVarInsn(ALOAD, 4);
+  methodVisitor.visitVarInsn(ALOAD, 2);
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Set", "removeAll", "(Ljava/util/Collection;)Z", true);
+  methodVisitor.visitInsn(POP);
+  methodVisitor.visitTypeInsn(NEW, "de/maxzwo/tpodcore/DiscordRoles640$Delta");
+  methodVisitor.visitInsn(DUP);
+  methodVisitor.visitVarInsn(ALOAD, 3);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "java/util/Set", "copyOf", "(Ljava/util/Collection;)Ljava/util/Set;", true);
+  methodVisitor.visitVarInsn(ALOAD, 4);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "java/util/Set", "copyOf", "(Ljava/util/Collection;)Ljava/util/Set;", true);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "de/maxzwo/tpodcore/DiscordRoles640$Delta", "<init>", "(Ljava/util/Set;Ljava/util/Set;)V", false);
+  methodVisitor.visitInsn(ARETURN);
+  methodVisitor.visitMaxs(4, 5);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

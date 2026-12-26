@@ -1,0 +1,6 @@
+enabled: true
+golden-coins:
+  maximum: 5
+  daily-completion-reward: 0
+golden-shop:
+  items: {}

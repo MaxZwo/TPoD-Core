@@ -1,0 +1,78 @@
+package legacy.de.zwoyczyk.rtpsystem.service;
+import org.objectweb.asm.*;
+public final class GenExplorationService$WorldSnapshot implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ private Label label1;
+ private Label label2;
+ private Label label3;
+ private Label label4;
+ private Label label5;
+ private Label label6;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V21, ACC_FINAL | ACC_SUPER, "de/zwoyczyk/rtpsystem/service/ExplorationService$WorldSnapshot", null, "java/lang/Object", null);
+  classWriter.visitSource("ExplorationService$WorldSnapshot.java", null);
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "name", "Ljava/lang/String;", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "folder", "Ljava/io/File;", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "size", "D", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "centerX", "D", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "centerZ", "D", null, null);
+  fieldVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(0, "<init>", "(Ljava/lang/String;Ljava/io/File;DDD)V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(12, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  label1 = new Label();
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitLineNumber(13, label1);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/zwoyczyk/rtpsystem/service/ExplorationService$WorldSnapshot", "name", "Ljava/lang/String;");
+  label2 = new Label();
+  methodVisitor.visitLabel(label2);
+  methodVisitor.visitLineNumber(14, label2);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ALOAD, 2);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/zwoyczyk/rtpsystem/service/ExplorationService$WorldSnapshot", "folder", "Ljava/io/File;");
+  label3 = new Label();
+  methodVisitor.visitLabel(label3);
+  methodVisitor.visitLineNumber(15, label3);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(DLOAD, 3);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/zwoyczyk/rtpsystem/service/ExplorationService$WorldSnapshot", "size", "D");
+  label4 = new Label();
+  methodVisitor.visitLabel(label4);
+  methodVisitor.visitLineNumber(16, label4);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(DLOAD, 5);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/zwoyczyk/rtpsystem/service/ExplorationService$WorldSnapshot", "centerX", "D");
+  label5 = new Label();
+  methodVisitor.visitLabel(label5);
+  methodVisitor.visitLineNumber(17, label5);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(DLOAD, 7);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/zwoyczyk/rtpsystem/service/ExplorationService$WorldSnapshot", "centerZ", "D");
+  label6 = new Label();
+  methodVisitor.visitLabel(label6);
+  methodVisitor.visitLineNumber(18, label6);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(3, 9);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

@@ -1,0 +1,74 @@
+package legacy.de.maxzwo.tpodcore;
+import org.objectweb.asm.*;
+public final class GenLogBridge380 implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ private Label label1;
+ private Label label2;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V21, ACC_PUBLIC | ACC_FINAL | ACC_SUPER, "de/maxzwo/tpodcore/LogBridge380", null, "java/lang/Object", null);
+  classWriter.visitSource("LogBridge380.java", null);
+  classWriter.visitNestMember("de/maxzwo/tpodcore/LogBridge380$LoggerStream");
+  classWriter.visitInnerClass("de/maxzwo/tpodcore/LogBridge380$LoggerStream", "de/maxzwo/tpodcore/LogBridge380", "LoggerStream", ACC_PRIVATE | ACC_FINAL | ACC_STATIC);
+  fieldVisitor = classWriter.visitField(ACC_PRIVATE | ACC_FINAL | ACC_STATIC, "LOG", "Ljava/util/logging/Logger;", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "OUT", "Ljava/io/PrintStream;", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_PUBLIC | ACC_FINAL | ACC_STATIC, "ERR", "Ljava/io/PrintStream;", null, null);
+  fieldVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PRIVATE, "<init>", "()V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(10, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(1, 1);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_STATIC, "<clinit>", "()V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(7, label0);
+  methodVisitor.visitLdcInsn("TPoD-Core");
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "java/util/logging/Logger", "getLogger", "(Ljava/lang/String;)Ljava/util/logging/Logger;", false);
+  methodVisitor.visitFieldInsn(PUTSTATIC, "de/maxzwo/tpodcore/LogBridge380", "LOG", "Ljava/util/logging/Logger;");
+  label1 = new Label();
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitLineNumber(8, label1);
+  methodVisitor.visitTypeInsn(NEW, "java/io/PrintStream");
+  methodVisitor.visitInsn(DUP);
+  methodVisitor.visitTypeInsn(NEW, "de/maxzwo/tpodcore/LogBridge380$LoggerStream");
+  methodVisitor.visitInsn(DUP);
+  methodVisitor.visitFieldInsn(GETSTATIC, "java/util/logging/Level", "INFO", "Ljava/util/logging/Level;");
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "de/maxzwo/tpodcore/LogBridge380$LoggerStream", "<init>", "(Ljava/util/logging/Level;)V", false);
+  methodVisitor.visitInsn(ICONST_1);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/io/PrintStream", "<init>", "(Ljava/io/OutputStream;Z)V", false);
+  methodVisitor.visitFieldInsn(PUTSTATIC, "de/maxzwo/tpodcore/LogBridge380", "OUT", "Ljava/io/PrintStream;");
+  label2 = new Label();
+  methodVisitor.visitLabel(label2);
+  methodVisitor.visitLineNumber(9, label2);
+  methodVisitor.visitTypeInsn(NEW, "java/io/PrintStream");
+  methodVisitor.visitInsn(DUP);
+  methodVisitor.visitTypeInsn(NEW, "de/maxzwo/tpodcore/LogBridge380$LoggerStream");
+  methodVisitor.visitInsn(DUP);
+  methodVisitor.visitFieldInsn(GETSTATIC, "java/util/logging/Level", "WARNING", "Ljava/util/logging/Level;");
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "de/maxzwo/tpodcore/LogBridge380$LoggerStream", "<init>", "(Ljava/util/logging/Level;)V", false);
+  methodVisitor.visitInsn(ICONST_1);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/io/PrintStream", "<init>", "(Ljava/io/OutputStream;Z)V", false);
+  methodVisitor.visitFieldInsn(PUTSTATIC, "de/maxzwo/tpodcore/LogBridge380", "ERR", "Ljava/io/PrintStream;");
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(5, 0);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

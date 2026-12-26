@@ -1,0 +1,972 @@
+# TPoD-Core: Eigenständige Crate-Gewinne. Gewicht = relatives Losgewicht.
+name: '&5Luxus Crate'
+enabled: true
+permission: ''
+cooldown-seconds: 0
+items:
+  luxus_crate:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:magenta_shulker_box
+    count: 1
+    components:
+      minecraft:lore: '[{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"►
+        ",underlined:0b},{color:"yellow",italic:0b,text:"23 mögliche Gewinne"}],text:""}]'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Luxus
+        Crate",underlined:0b}],text:""}'
+    schema_version: 1
+  diamond_pickaxe:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_pickaxe
+    count: 1
+    schema_version: 1
+  mystisch:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:light_blue_stained_glass_pane
+    count: 1
+    components:
+      minecraft:enchantment_glint_override: 1b
+      minecraft:custom_name: '{extra:[{bold:0b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"Mystisch",underlined:0b}],text:""}'
+    schema_version: 1
+  gg_diamondhunter_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_pickaxe
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"light_purple",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"aqua",italic:0b,obfuscated:0b,text:"DiamondHunter
+        "},{bold:0b,color:"light_purple",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:enchantments: '{"minecraft:efficiency":6,"minecraft:fortune":4,"minecraft:mending":1,"minecraft:unbreaking":4}'
+    schema_version: 1
+  gg_ophose_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:netherite_leggings
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:1b,color:"dark_blue",italic:0b,obfuscated:1b,strikethrough:0b,text:"GG
+        ",underlined:0b},{bold:1b,color:"aqua",italic:0b,obfuscated:0b,text:"OP-Hose
+        "},{bold:1b,color:"dark_blue",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:enchantments: '{"minecraft:blast_protection":4,"minecraft:fire_protection":4,"minecraft:mending":1,"minecraft:projectile_protection":4,"minecraft:protection":5,"minecraft:swift_sneak":4,"minecraft:thorns":4,"minecraft:unbreaking":5}'
+    schema_version: 1
+  black_flgel:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:elytra
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:1b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Black
+        ",underlined:0b},{bold:1b,color:"white",italic:0b,text:"Flügel"}],text:""}'
+      minecraft:enchantments: '{"minecraft:mending":1,"minecraft:protection":7,"minecraft:unbreaking":5}'
+    schema_version: 1
+  unsichtbarer_itemrahmen:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:item_frame
+    count: 1
+    components:
+      minecraft:entity_data: '{Invisible:1b,id:"minecraft:item_frame"}'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"Unsichtbarer
+        Itemrahmen",underlined:0b}],text:""}'
+    schema_version: 1
+  light_gray_stained_glass_pane:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:light_gray_stained_glass_pane
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"-----------------",underlined:0b},{bold:1b,color:"dark_red",italic:0b,text:"×"},{bold:0b,color:"gray",italic:0b,text:"-----------------"}],text:""}'
+    schema_version: 1
+  legendr:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:orange_stained_glass_pane
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"gold",italic:0b,obfuscated:0b,strikethrough:0b,text:"Legendär",underlined:0b}],text:""}'
+    schema_version: 1
+  ff_smaragdgrn_schwert_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_sword
+    count: 1
+    components:
+      minecraft:lore: '[{color:"yellow",italic:0b,text:"Smaragdgrün"},"",{color:"gray",extra:[{color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"· "},{color:"gray",extra:[{color:"white",italic:0b,text:"Dieses
+        Schwert besitzt eine kleine"}],italic:0b,text:"► "},{color:"white",italic:0b,text:"  Chance
+        während der Nutzung"},{color:"white",extra:[{color:"green",italic:0b,text:"Smaragde"},{color:"white",italic:0b,text:"
+        fallen zu lassen!"}],italic:0b,text:"  "}]'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"green",italic:0b,obfuscated:1b,strikethrough:0b,text:"ff
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"green",italic:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"green",italic:0b,text:"Schwert "},{bold:1b,color:"green",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:enchantments: '{"minecraft:sharpness":6}'
+    schema_version: 1
+  ff_smaragdgrn_spitzhacke_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_pickaxe
+    count: 1
+    components:
+      minecraft:lore: '[{color:"yellow",italic:0b,text:"Smaragdgrün"},"",{color:"gray",extra:[{color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"· "},{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Spitzhacke besitzt eine kleine"}],italic:0b,text:"► "},{color:"white",italic:0b,text:"  Chance
+        während der Nutzung"},{color:"white",extra:[{color:"green",italic:0b,text:"Smaragde"},{color:"white",italic:0b,text:"
+        fallen zu lassen!"}],italic:0b,text:"  "}]'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"green",italic:0b,obfuscated:1b,strikethrough:0b,text:"ff
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"green",italic:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"green",italic:0b,text:"Spitzhacke "},{bold:1b,color:"green",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:enchantments: '{"minecraft:efficiency":6}'
+    schema_version: 1
+  ff_smaragdgrn_axt_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_axe
+    count: 1
+    components:
+      minecraft:lore: '[{color:"yellow",italic:0b,text:"Smaragdgrün"},"",{color:"gray",extra:[{color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"· "},{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Axt besitzt eine kleine"}],italic:0b,text:"► "},{color:"white",italic:0b,text:"  Chance
+        während der Nutzung"},{color:"white",extra:[{color:"green",italic:0b,text:"Smaragde"},{color:"white",italic:0b,text:"
+        fallen zu lassen!"}],italic:0b,text:"  "}]'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"green",italic:0b,obfuscated:1b,strikethrough:0b,text:"ff
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"green",italic:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"green",italic:0b,text:"Axt "},{bold:1b,color:"green",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:enchantments: '{"minecraft:efficiency":6}'
+    schema_version: 1
+  ff_smaragdgrn_feldhacke_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_hoe
+    count: 1
+    components:
+      minecraft:lore: '[{color:"yellow",italic:0b,text:"Smaragdgrün"},"",{color:"gray",extra:[{color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"· "},{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Feldhacke besitzt eine kleine"}],italic:0b,text:"► "},{color:"white",italic:0b,text:"  Chance
+        während der Nutzung"},{color:"white",extra:[{color:"green",italic:0b,text:"Smaragde"},{color:"white",italic:0b,text:"
+        fallen zu lassen!"}],italic:0b,text:"  "}]'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"green",italic:0b,obfuscated:1b,strikethrough:0b,text:"ff
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"green",italic:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"green",italic:0b,text:"Feldhacke "},{bold:1b,color:"green",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:enchantments: '{"minecraft:fortune":4}'
+    schema_version: 1
+  ff_smaragdgrn_angel_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:fishing_rod
+    count: 1
+    components:
+      minecraft:lore: '[{color:"yellow",italic:0b,text:"Smaragdgrün"},"",{color:"gray",extra:[{color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"· "},{color:"gray",extra:[{color:"white",italic:0b,text:"Diese
+        Angel besitzt eine kleine"}],italic:0b,text:"► "},{color:"white",italic:0b,text:"  Chance
+        während der Nutzung"},{color:"white",extra:[{color:"green",italic:0b,text:"Smaragde"},{color:"white",italic:0b,text:"
+        fallen zu lassen!"}],italic:0b,text:"  "}]'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"green",italic:0b,obfuscated:1b,strikethrough:0b,text:"ff
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"green",italic:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"green",italic:0b,text:"Angel "},{bold:1b,color:"green",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:enchantments: '{"minecraft:unbreaking":6}'
+    schema_version: 1
+  ff_smaragdgrn_bogen_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:bow
+    count: 1
+    components:
+      minecraft:lore: '[{color:"yellow",italic:0b,text:"Smaragdgrün"},"",{color:"gray",extra:[{color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"· "},{color:"gray",extra:[{color:"white",italic:0b,text:"Dieser
+        Bogen besitzt eine kleine"}],italic:0b,text:"► "},{color:"white",italic:0b,text:"  Chance
+        während der Nutzung"},{color:"white",extra:[{color:"green",italic:0b,text:"Smaragde"},{color:"white",italic:0b,text:"
+        fallen zu lassen!"}],italic:0b,text:"  "}]'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"green",italic:0b,obfuscated:1b,strikethrough:0b,text:"ff
+        ",underlined:0b},{bold:1b,color:"gold",italic:0b,obfuscated:0b,text:"["},{bold:1b,color:"green",italic:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",italic:0b,text:"]
+        "},{bold:1b,color:"green",italic:0b,text:"Bogen "},{bold:1b,color:"green",italic:0b,obfuscated:1b,text:"GG"}],text:""}'
+      minecraft:enchantments: '{"minecraft:power":6}'
+    schema_version: 1
+  episch:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:purple_stained_glass_pane
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Episch",underlined:0b}],text:""}'
+    schema_version: 1
+  ingamegeld__25000_:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:gold_ingot
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"dark_gray",extra:[{italic:0b,text:" "},{color:"gray",italic:0b,text:"Erhalte
+        "},{color:"gold",italic:0b,text:"25.000 ⛂"},{color:"gray",italic:0b,text:"
+        auf dein Konto gutgeschrieben"}],italic:0b,text:"»"}]'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"INGAMEGELD
+        ",underlined:0b},{bold:0b,color:"gray",italic:0b,text:"| "},{color:"yellow",italic:0b,text:"+25.000
+        ⛂"}],text:""}'
+      minecraft:enchantments: '{"minecraft:mending":1}'
+    schema_version: 1
+  greg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:tadpole_bucket
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_green",italic:0b,obfuscated:0b,strikethrough:0b,text:"Greg",underlined:0b}],text:""}'
+    schema_version: 1
+  obsidian_schere:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:shears
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Obsidian
+        Schere",underlined:0b}],text:""}'
+      minecraft:enchantments: '{"minecraft:efficiency":5,"minecraft:unbreaking":8,"minecraft:vanishing_curse":1}'
+    schema_version: 1
+  pinki:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:axolotl_bucket
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"light_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Pinki",underlined:0b}],text:""}'
+    schema_version: 1
+  zombie_head:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:zombie_head
+    count: 1
+    schema_version: 1
+  obsidian_pinsel:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:brush
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Obsidian
+        Pinsel",underlined:0b}],text:""}'
+      minecraft:enchantments: '{"minecraft:efficiency":5,"minecraft:unbreaking":8,"minecraft:vanishing_curse":1}'
+    schema_version: 1
+  selten:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:blue_stained_glass_pane
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"blue",italic:0b,obfuscated:0b,strikethrough:0b,text:"Selten",underlined:0b}],text:""}'
+    schema_version: 1
+  ingamegeld__10000_:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:gold_ingot
+    count: 1
+    components:
+      minecraft:lore: '["",{color:"dark_gray",extra:[{italic:0b,text:" "},{color:"gray",italic:0b,text:"Erhalte
+        "},{color:"gold",italic:0b,text:"10.000 ⛂"},{color:"gray",italic:0b,text:"
+        auf dein Konto gutgeschrieben"}],italic:0b,text:"»"}]'
+      minecraft:custom_name: '{extra:[{bold:1b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"INGAMEGELD
+        ",underlined:0b},{bold:0b,color:"gray",italic:0b,text:"| "},{color:"yellow",italic:0b,text:"+10.000
+        ⛂"}],text:""}'
+      minecraft:enchantments: '{"minecraft:mending":1}'
+    schema_version: 1
+  edgar:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:pig_spawn_egg
+    count: 1
+    components:
+      minecraft:custom_name: '{extra:[{bold:0b,color:"dark_purple",italic:0b,obfuscated:0b,strikethrough:0b,text:"Edgar",underlined:0b}],text:""}'
+    schema_version: 1
+  beginner_crate_schlssel:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:tripwire_hook
+    count: 1
+    components:
+      minecraft:lore: '[{extra:[{bold:0b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"🛈
+        ",underlined:0b},{color:"gray",italic:0b,text:"Du kannst ihn Einlösen,"}],text:""},{extra:["   ",{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"indem
+        du die ",underlined:0b},{color:"dark_purple",italic:0b,text:"Crate Kiste "},{color:"gray",italic:0b,text:"am"}],text:""},{extra:["   ",{bold:0b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"/spawn
+        ",underlined:0b},{color:"gray",italic:0b,text:"mit dem Schlüssel in"}],text:""},{extra:["   ",{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"der
+        Haupthand anklickst.",underlined:0b}],text:""}]'
+      minecraft:custom_name: '{extra:[{bold:0b,color:"blue",italic:0b,obfuscated:0b,strikethrough:0b,text:"Beginner
+        Crate Schlüssel",underlined:0b}],text:""}'
+      minecraft:enchantments: '{"minecraft:unbreaking":1}'
+      minecraft:tooltip_display: '{hidden_components:["minecraft:trim","minecraft:attribute_modifiers","minecraft:can_break","minecraft:dyed_color","minecraft:enchantments","minecraft:unbreakable","minecraft:can_place_on","minecraft:banner_patterns","minecraft:firework_explosion","minecraft:bees","minecraft:potion_contents","minecraft:map_id","minecraft:fireworks","minecraft:instrument","minecraft:block_entity_data","minecraft:block_state","minecraft:written_book_content","minecraft:container","minecraft:painting/variant","minecraft:tropical_fish/pattern","minecraft:charged_projectiles","minecraft:bundle_contents","minecraft:container_loot","minecraft:pot_decorations","minecraft:stored_enchantments"]}'
+      minecraft:custom_data: '{PublicBukkitValues:{"phoenixcrates:key":"example1"}}'
+    schema_version: 1
+  ominous_bottle:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:ominous_bottle
+    count: 1
+    components:
+      minecraft:ominous_bottle_amplifier: '4'
+    schema_version: 1
+  crying_obsidian:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:crying_obsidian
+    count: 1
+    schema_version: 1
+  glow_ink_sac:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:glow_ink_sac
+    count: 1
+    schema_version: 1
+  end_crystal:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:end_crystal
+    count: 1
+    schema_version: 1
+  enchanted_book:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:enchanted_book
+    count: 1
+    components:
+      minecraft:lore: '[{color:"yellow",italic:0b,text:"Seelengebunden"}]'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:soulbound_book":1b}}'
+    schema_version: 1
+  gg_smaragdgrn_schwert_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_sword
+    count: 1
+    components:
+      minecraft:lore: '[{bold:0b,color:"yellow",italic:0b,text:"Smaragdgrün"},"",{bold:0b,color:"gray",extra:[{bold:0b,color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"▪ "},{bold:0b,color:"gray",extra:[{bold:0b,color:"white",text:"Dieses
+        Schwert besitzt eine kleine"}],italic:0b,text:"►  "},{bold:0b,color:"white",italic:0b,text:"   Chance
+        während der Nutzung"},{extra:[{bold:0b,color:"green",text:"Smaragde"},{bold:0b,color:"white",text:"
+        fallen zu lassen!"}],italic:0b,text:"   "}]'
+      minecraft:enchantments: '{"minecraft:sharpness":6}'
+      minecraft:custom_name: '{bold:0b,color:"green",extra:[{bold:1b,color:"gold",obfuscated:0b,text:"["},{bold:1b,color:"green",obfuscated:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",obfuscated:0b,text:"]
+        "},{bold:1b,color:"green",obfuscated:0b,text:"Schwert"},{bold:0b,color:"green",obfuscated:1b,text:"
+        GG"}],italic:0b,obfuscated:1b,text:"GG "}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:emerald_tool":"sword"}}'
+    schema_version: 1
+  gg_smaragdgrn_spitzhacke_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_pickaxe
+    count: 1
+    components:
+      minecraft:lore: '[{bold:0b,color:"yellow",italic:0b,text:"Smaragdgrün"},"",{bold:0b,color:"gray",extra:[{bold:0b,color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"▪ "},{bold:0b,color:"gray",extra:[{bold:0b,color:"white",text:"Diese
+        Spitzhacke besitzt eine kleine"}],italic:0b,text:"►  "},{bold:0b,color:"white",italic:0b,text:"   Chance
+        während der Nutzung"},{extra:[{bold:0b,color:"green",text:"Smaragde"},{bold:0b,color:"white",text:"
+        fallen zu lassen!"}],italic:0b,text:"   "}]'
+      minecraft:enchantments: '{"minecraft:efficiency":6}'
+      minecraft:custom_name: '{bold:0b,color:"green",extra:[{bold:1b,color:"gold",obfuscated:0b,text:"["},{bold:1b,color:"green",obfuscated:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",obfuscated:0b,text:"]
+        "},{bold:1b,color:"green",obfuscated:0b,text:"Spitzhacke"},{bold:0b,color:"green",obfuscated:1b,text:"
+        GG"}],italic:0b,obfuscated:1b,text:"GG "}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:emerald_tool":"pickaxe"}}'
+    schema_version: 1
+  gg_smaragdgrn_axt_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_axe
+    count: 1
+    components:
+      minecraft:lore: '[{bold:0b,color:"yellow",italic:0b,text:"Smaragdgrün"},"",{bold:0b,color:"gray",extra:[{bold:0b,color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"▪ "},{bold:0b,color:"gray",extra:[{bold:0b,color:"white",text:"Diese
+        Axt besitzt eine kleine"}],italic:0b,text:"►  "},{bold:0b,color:"white",italic:0b,text:"   Chance
+        während der Nutzung"},{extra:[{bold:0b,color:"green",text:"Smaragde"},{bold:0b,color:"white",text:"
+        fallen zu lassen!"}],italic:0b,text:"   "}]'
+      minecraft:enchantments: '{"minecraft:efficiency":6}'
+      minecraft:custom_name: '{bold:0b,color:"green",extra:[{bold:1b,color:"gold",obfuscated:0b,text:"["},{bold:1b,color:"green",obfuscated:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",obfuscated:0b,text:"]
+        "},{bold:1b,color:"green",obfuscated:0b,text:"Axt"},{bold:0b,color:"green",obfuscated:1b,text:"
+        GG"}],italic:0b,obfuscated:1b,text:"GG "}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:emerald_tool":"axe"}}'
+    schema_version: 1
+  gg_smaragdgrn_feldhacke_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:diamond_hoe
+    count: 1
+    components:
+      minecraft:lore: '[{bold:0b,color:"yellow",italic:0b,text:"Smaragdgrün"},"",{bold:0b,color:"gray",extra:[{bold:0b,color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"▪ "},{bold:0b,color:"gray",extra:[{bold:0b,color:"white",text:"Diese
+        Feldhacke besitzt eine kleine"}],italic:0b,text:"►  "},{bold:0b,color:"white",italic:0b,text:"   Chance
+        während der Nutzung"},{extra:[{bold:0b,color:"green",text:"Smaragde"},{bold:0b,color:"white",text:"
+        fallen zu lassen!"}],italic:0b,text:"   "}]'
+      minecraft:enchantments: '{"minecraft:fortune":4}'
+      minecraft:custom_name: '{bold:0b,color:"green",extra:[{bold:1b,color:"gold",obfuscated:0b,text:"["},{bold:1b,color:"green",obfuscated:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",obfuscated:0b,text:"]
+        "},{bold:1b,color:"green",obfuscated:0b,text:"Feldhacke"},{bold:0b,color:"green",obfuscated:1b,text:"
+        GG"}],italic:0b,obfuscated:1b,text:"GG "}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:emerald_tool":"hoe"}}'
+    schema_version: 1
+  gg_smaragdgrn_angel_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:fishing_rod
+    count: 1
+    components:
+      minecraft:lore: '[{bold:0b,color:"yellow",italic:0b,text:"Smaragdgrün"},"",{bold:0b,color:"gray",extra:[{bold:0b,color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"▪ "},{bold:0b,color:"gray",extra:[{bold:0b,color:"white",text:"Diese
+        Angel besitzt eine kleine"}],italic:0b,text:"►  "},{bold:0b,color:"white",italic:0b,text:"   Chance
+        während der Nutzung"},{extra:[{bold:0b,color:"green",text:"Smaragde"},{bold:0b,color:"white",text:"
+        fallen zu lassen!"}],italic:0b,text:"   "}]'
+      minecraft:enchantments: '{"minecraft:unbreaking":4}'
+      minecraft:custom_name: '{bold:0b,color:"green",extra:[{bold:1b,color:"gold",obfuscated:0b,text:"["},{bold:1b,color:"green",obfuscated:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",obfuscated:0b,text:"]
+        "},{bold:1b,color:"green",obfuscated:0b,text:"Angel"},{bold:0b,color:"green",obfuscated:1b,text:"
+        GG"}],italic:0b,obfuscated:1b,text:"GG "}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:emerald_tool":"fishing_rod"}}'
+    schema_version: 1
+  gg_smaragdgrn_bogen_gg:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:bow
+    count: 1
+    components:
+      minecraft:lore: '[{bold:0b,color:"yellow",italic:0b,text:"Smaragdgrün"},"",{bold:0b,color:"gray",extra:[{bold:0b,color:"green",italic:0b,text:"Mit
+        Smaragden verfeinert..."}],italic:0b,text:"▪ "},{bold:0b,color:"gray",extra:[{bold:0b,color:"white",text:"Dieser
+        Bogen besitzt eine kleine"}],italic:0b,text:"►  "},{bold:0b,color:"white",italic:0b,text:"   Chance
+        während der Nutzung"},{extra:[{bold:0b,color:"green",text:"Smaragde"},{bold:0b,color:"white",text:"
+        fallen zu lassen!"}],italic:0b,text:"   "}]'
+      minecraft:enchantments: '{"minecraft:power":6}'
+      minecraft:custom_name: '{bold:0b,color:"green",extra:[{bold:1b,color:"gold",obfuscated:0b,text:"["},{bold:1b,color:"green",obfuscated:0b,text:"Smaragdgrün"},{bold:1b,color:"gold",obfuscated:0b,text:"]
+        "},{bold:1b,color:"green",obfuscated:0b,text:"Bogen"},{bold:0b,color:"green",obfuscated:1b,text:"
+        GG"}],italic:0b,obfuscated:1b,text:"GG "}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:emerald_tool":"bow"}}'
+    schema_version: 1
+  beginner_crate_schlssel1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:tripwire_hook
+    count: 1
+    components:
+      minecraft:lore: '[{extra:[{bold:0b,color:"aqua",italic:0b,obfuscated:0b,strikethrough:0b,text:"🛈
+        ",underlined:0b},{color:"gray",italic:0b,text:"Du kannst ihn Einlösen,"}],text:""},{extra:["   ",{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"indem
+        du die ",underlined:0b},{color:"dark_purple",italic:0b,text:"Crate Kiste "},{color:"gray",italic:0b,text:"am"}],text:""},{extra:["   ",{bold:0b,color:"yellow",italic:0b,obfuscated:0b,strikethrough:0b,text:"/spawn
+        ",underlined:0b},{color:"gray",italic:0b,text:"mit dem Schlüssel in"}],text:""},{extra:["   ",{bold:0b,color:"gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"der
+        Haupthand anklickst.",underlined:0b}],text:""}]'
+      minecraft:tooltip_display: '{hidden_components:["minecraft:trim","minecraft:attribute_modifiers","minecraft:can_break","minecraft:dyed_color","minecraft:enchantments","minecraft:unbreakable","minecraft:can_place_on","minecraft:jukebox_playable","minecraft:block_state","minecraft:charged_projectiles","minecraft:pot_decorations","minecraft:potion_contents","minecraft:tropical_fish/pattern","minecraft:block_entity_data","minecraft:container","minecraft:instrument","minecraft:fireworks","minecraft:bundle_contents","minecraft:bees","minecraft:banner_patterns","minecraft:container_loot","minecraft:firework_explosion","minecraft:map_id","minecraft:written_book_content","minecraft:painting/variant","minecraft:stored_enchantments"]}'
+      minecraft:enchantments: '{"minecraft:unbreaking":1}'
+      minecraft:custom_name: '{color:"blue",italic:0b,text:"Beginner Crate Schlüssel"}'
+      minecraft:custom_data: '{PublicBukkitValues:{"phoenixcrates:key":"Beginner_Crate"}}'
+    schema_version: 1
+  luxus_crate1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:magenta_shulker_box
+    count: 1
+    components:
+      minecraft:lore: '[{extra:[{bold:0b,color:"dark_gray",italic:0b,obfuscated:0b,strikethrough:0b,text:"►
+        ",underlined:0b},{color:"yellow",italic:0b,text:"24 mögliche Gewinne"}],text:""}]'
+      minecraft:custom_name: '{extra:[{color:"dark_purple",italic:0b,text:"Luxus Crate"}],text:""}'
+    schema_version: 1
+  barrieren_glas_4_ladungen:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:barrier
+    count: 1
+    components:
+      minecraft:lore: '[{color:"dark_gray",extra:[{color:"white",text:"Mit diesem
+        Glas lassen sich "},{color:"red",text:"Barrieren"}],italic:0b,text:"► "},{extra:[{color:"green",text:"platzieren"},{color:"white",text:"
+        oder "},{color:"red",text:"zerstören"},{color:"white",text:"."}],italic:0b,text:"   "},"",{color:"dark_gray",extra:[{bold:1b,color:"aqua",italic:0b,text:"ⓘ"},{bold:0b,color:"dark_gray",italic:0b,text:"]
+        "},{bold:0b,color:"gray",italic:1b,text:"Dafür muss das Item"}],italic:0b,text:"["},{color:"gray",italic:1b,text:"     aufgeladen
+        werden."},"",{color:"dark_gray",extra:[{color:"aqua",italic:0b,text:"Weitere
+        Infos: "},{color:"gray",italic:0b,text:"''"},{color:"yellow",italic:0b,text:"Sneak-Rechtsklick"},{color:"gray",italic:0b,text:"''"}],text:"▪
+        "}]'
+      minecraft:enchantment_glint_override: 1b
+      minecraft:custom_name: '{extra:[{color:"red",text:"B"},{color:"#FF5C5C",text:"a"},{color:"#FF6262",text:"r"},{color:"#FF6969",text:"r"},{color:"#FF6F6F",text:"i"},{color:"#FF7676",text:"e"},{color:"#FF7C7C",text:"r"},{color:"#FF8383",text:"e"},{color:"#FF8989",text:"n"},{color:"#FF9090",text:"
+        "},{color:"#FF9696",text:"G"},{color:"#FF9D9D",text:"l"},{color:"#FFA3A3",text:"a"},{color:"#FFAAAA",text:"s"},"
+        ",{color:"dark_gray",extra:[{color:"yellow",text:"4 Ladungen"},"]"],text:"["}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:utility_charges":4,"specialitems:utility_type":"barrier_glass"}}'
+    schema_version: 1
+  leuchtstaub_4_ladungen:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:light
+    count: 1
+    components:
+      minecraft:block_state: '{level:"0",waterlogged:"false"}'
+      minecraft:lore: '[{color:"dark_gray",extra:[{color:"white",text:"Mit diesem
+        Block lassen sich "},{color:"yellow",text:"Lichtblöcke"}],italic:0b,text:"►
+        "},{extra:[{color:"green",text:"platzieren"},{color:"white",text:", "},{color:"red",text:"zerstören"},{color:"white",text:"
+        und "},{color:"yellow",text:"anpassen"},{color:"white",text:"."}],italic:0b,text:"   "},"",{color:"dark_gray",extra:[{bold:1b,color:"aqua",italic:0b,text:"ⓘ"},{bold:0b,color:"dark_gray",italic:0b,text:"]
+        "},{bold:0b,color:"gray",italic:1b,text:"Dafür muss das Item"}],italic:0b,text:"["},{color:"gray",italic:1b,text:"     aufgeladen
+        werden."},"",{color:"dark_gray",extra:[{color:"aqua",italic:0b,text:"Weitere
+        Infos: "},{color:"gray",italic:0b,text:"''"},{color:"yellow",italic:0b,text:"Sneak-Rechtsklick"},{color:"gray",italic:0b,text:"''"}],text:"▪
+        "}]'
+      minecraft:enchantment_glint_override: 1b
+      minecraft:custom_name: '{extra:[{color:"aqua",text:"L"},{color:"#50F3FF",text:"e"},{color:"#4BE7FF",text:"u"},{color:"#46DBFF",text:"c"},{color:"#41CFFF",text:"h"},{color:"#3CC3FF",text:"t"},{color:"#37B7FF",text:"s"},{color:"#32ABFF",text:"t"},{color:"#2D9FFF",text:"a"},{color:"#2893FF",text:"u"},{color:"#2387FF",text:"b"},"
+        ",{color:"dark_gray",extra:[{color:"yellow",text:"4 Ladungen"},"]"],text:"["}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:utility_charges":4,"specialitems:utility_type":"light_dust"}}'
+    schema_version: 1
+  itemrahmen_stab_4_ladungen:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:echo_shard
+    count: 1
+    components:
+      minecraft:lore: '[{color:"dark_gray",extra:[{color:"white",text:"Mit dem Stab
+        lassen sich "},{color:"gold",text:"Itemrahmen"}],italic:0b,text:"► "},{extra:[{color:"aqua",text:"unsichtbar"},{color:"white",text:"
+        oder "},{color:"gold",text:"sichtbar"},{color:"white",text:" machen."}],italic:0b,text:"   "},"",{color:"dark_gray",extra:[{bold:1b,color:"aqua",italic:0b,text:"ⓘ"},{bold:0b,color:"dark_gray",italic:0b,text:"]
+        "},{bold:0b,color:"gray",italic:1b,text:"Dafür muss das Item"}],italic:0b,text:"["},{color:"gray",italic:1b,text:"     aufgeladen
+        werden."},"",{color:"dark_gray",extra:[{color:"aqua",italic:0b,text:"Weitere
+        Infos: "},{color:"gray",italic:0b,text:"''"},{color:"yellow",italic:0b,text:"Sneak-Rechtsklick"},{color:"gray",italic:0b,text:"''"}],text:"▪
+        "}]'
+      minecraft:enchantment_glint_override: 1b
+      minecraft:custom_name: '{extra:[{color:"aqua",text:"I"},{color:"#4FF4F6",text:"t"},{color:"#49EAEC",text:"e"},{color:"#43DFE3",text:"m"},{color:"#3DD5DA",text:"r"},{color:"#37CAD1",text:"a"},{color:"#31C0C7",text:"h"},{color:"#2BB5BE",text:"m"},{color:"#24AAB5",text:"e"},{color:"#1EA0AB",text:"n"},{color:"#1895A2",text:"
+        "},{color:"#128B99",text:"S"},{color:"#0C8090",text:"t"},{color:"#067686",text:"a"},{color:"#006B7D",text:"b"},"
+        ",{color:"dark_gray",extra:[{color:"yellow",text:"4 Ladungen"},"]"],text:"["}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:utility_charges":4,"specialitems:utility_type":"item_frame_wand"}}'
+    schema_version: 1
+  barrieren_glas_4_ladungen1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:barrier
+    count: 1
+    components:
+      minecraft:lore: '[{color:"dark_gray",extra:[{color:"white",italic:0b,text:"Mit
+        diesem Glas lassen sich "},{color:"red",italic:0b,text:"Barrieren"}],italic:0b,text:"►
+        "},{color:"green",extra:[{color:"white",italic:0b,text:" oder "},{color:"red",italic:0b,text:"zerstören"},{color:"white",italic:0b,text:"."}],italic:0b,text:"   platzieren"},"",{color:"dark_gray",extra:[{bold:1b,color:"aqua",italic:0b,text:"ⓘ"},{bold:0b,color:"dark_gray",italic:0b,text:"]"},{bold:0b,color:"white",italic:1b,text:"
+        Dafür muss das Item"}],italic:0b,text:"["},{bold:0b,color:"white",italic:1b,text:"    aufgeladen
+        werden."},"",{color:"dark_gray",extra:[{color:"aqua",italic:0b,text:"Weitere
+        Infos: "},{color:"yellow",italic:0b,text:"''Sneak-Rechtsklick''"}],italic:0b,text:"▪
+        "}]'
+      minecraft:enchantment_glint_override: 1b
+      minecraft:tooltip_display: '{hidden_components:["minecraft:attribute_modifiers"]}'
+      minecraft:custom_name: '{bold:0b,extra:[{color:"red",text:"B"},{color:"#FF5A5A",text:"a"},{color:"#FF6060",text:"r"},{color:"#FF6565",text:"r"},{color:"#FF6B6B",text:"i"},{color:"#FF7070",text:"e"},{color:"#FF7575",text:"r"},{color:"#FF7B7B",text:"e"},{color:"#FF8080",text:"n"},{color:"#FF8585",text:"
+        "},{color:"#FF8B8B",text:"G"},{color:"#FF9090",text:"l"},{color:"#FF9696",text:"a"},{color:"#FF9B9B",text:"s"},{color:"dark_gray",italic:0b,text:"
+        ["},{color:"yellow",italic:0b,text:"4 Ladungen"},{color:"dark_gray",italic:0b,text:"]"}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:utility_charges":4,"specialitems:utility_type":"barrier","specialitems:utility_unique_id":"1a7b8044-d271-4d7b-9879-3cf326bcda51"}}'
+    schema_version: 1
+  leuchtstaub_4_ladungen1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:light
+    count: 1
+    components:
+      minecraft:lore: '[{color:"dark_gray",extra:[{color:"white",italic:0b,text:"Mit
+        diesem Item lassen sich "},{color:"yellow",italic:0b,text:"Lichtblöcke"}],italic:0b,text:"►
+        "},{color:"green",extra:[{color:"white",italic:0b,text:", "},{color:"red",italic:0b,text:"zerstören"},{color:"white",italic:0b,text:"
+        und "},{color:"yellow",italic:0b,text:"anpassen"},{color:"white",italic:0b,text:"."}],italic:0b,text:"   platzieren"},"",{color:"dark_gray",extra:[{bold:1b,color:"aqua",italic:0b,text:"ⓘ"},{bold:0b,color:"dark_gray",italic:0b,text:"]"},{bold:0b,color:"white",italic:1b,text:"
+        Dafür muss das Item"}],italic:0b,text:"["},{bold:0b,color:"white",italic:1b,text:"    aufgeladen
+        werden."},"",{color:"dark_gray",extra:[{color:"aqua",italic:0b,text:"Weitere
+        Infos: "},{color:"yellow",italic:0b,text:"''Sneak-Rechtsklick''"}],italic:0b,text:"▪
+        "}]'
+      minecraft:enchantment_glint_override: 1b
+      minecraft:tooltip_display: '{hidden_components:["minecraft:attribute_modifiers"]}'
+      minecraft:custom_name: '{bold:0b,extra:[{color:"aqua",text:"L"},{color:"#50F3FF",text:"e"},{color:"#4BE7FF",text:"u"},{color:"#46DBFF",text:"c"},{color:"#41CFFF",text:"h"},{color:"#3CC3FF",text:"t"},{color:"#37B7FF",text:"s"},{color:"#32ABFF",text:"t"},{color:"#2D9FFF",text:"a"},{color:"#2893FF",text:"u"},{color:"#2387FF",text:"b"},{color:"dark_gray",italic:0b,text:"
+        ["},{color:"yellow",italic:0b,text:"4 Ladungen"},{color:"dark_gray",italic:0b,text:"]"}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:utility_charges":4,"specialitems:utility_type":"light","specialitems:utility_unique_id":"659a01ab-cb0f-466e-96cf-3175eb4d25b5"}}'
+    schema_version: 1
+  itemrahmen_stab_4_ladungen1:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:echo_shard
+    count: 1
+    components:
+      minecraft:lore: '[{color:"dark_gray",extra:[{color:"white",italic:0b,text:"Mit
+        diesem Stab lassen sich "},{color:"gold",italic:0b,text:"Itemrahmen"}],italic:0b,text:"►
+        "},{color:"aqua",extra:[{color:"white",italic:0b,text:" oder "},{color:"green",italic:0b,text:"sichtbar"},{color:"white",italic:0b,text:"
+        machen."}],italic:0b,text:"   unsichtbar"},"",{color:"dark_gray",extra:[{bold:1b,color:"aqua",italic:0b,text:"ⓘ"},{bold:0b,color:"dark_gray",italic:0b,text:"]"},{bold:0b,color:"white",italic:1b,text:"
+        Dafür muss das Item"}],italic:0b,text:"["},{bold:0b,color:"white",italic:1b,text:"    aufgeladen
+        werden."},"",{color:"dark_gray",extra:[{color:"aqua",italic:0b,text:"Weitere
+        Infos: "},{color:"yellow",italic:0b,text:"''Sneak-Rechtsklick''"}],italic:0b,text:"▪
+        "}]'
+      minecraft:enchantment_glint_override: 1b
+      minecraft:tooltip_display: '{hidden_components:["minecraft:attribute_modifiers"]}'
+      minecraft:custom_name: '{bold:0b,extra:[{color:"aqua",text:"I"},{color:"#4FF4F6",text:"t"},{color:"#49EAEC",text:"e"},{color:"#43DFE3",text:"m"},{color:"#3DD5DA",text:"r"},{color:"#37CAD1",text:"a"},{color:"#31C0C7",text:"h"},{color:"#2BB5BE",text:"m"},{color:"#24AAB5",text:"e"},{color:"#1EA0AB",text:"n"},{color:"#1895A2",text:"
+        "},{color:"#128B99",text:"S"},{color:"#0C8090",text:"t"},{color:"#067686",text:"a"},{color:"#006B7D",text:"b"},{color:"dark_gray",italic:0b,text:"
+        ["},{color:"yellow",italic:0b,text:"4 Ladungen"},{color:"dark_gray",italic:0b,text:"]"}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:utility_charges":4,"specialitems:utility_type":"frame","specialitems:utility_unique_id":"07a01f35-108c-453d-94f9-524c691e510e"}}'
+    schema_version: 1
+  leuchtstaub_4_ladungen2:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:light
+    count: 1
+    components:
+      minecraft:lore: '[{color:"dark_gray",extra:[{color:"white",italic:0b,text:"Mit
+        diesem Item lassen sich "},{color:"yellow",italic:0b,text:"Lichtblöcke"}],italic:0b,text:"►
+        "},{color:"green",extra:[{color:"white",italic:0b,text:", "},{color:"red",italic:0b,text:"zerstören"},{color:"white",italic:0b,text:"
+        und "},{color:"yellow",italic:0b,text:"anpassen"},{color:"white",italic:0b,text:"."}],italic:0b,text:"   platzieren"},"",{color:"dark_gray",extra:[{bold:1b,color:"aqua",italic:0b,text:"ⓘ"},{bold:0b,color:"dark_gray",italic:0b,text:"]"},{bold:0b,color:"white",italic:1b,text:"
+        Dafür muss das Item"}],italic:0b,text:"["},{bold:0b,color:"white",italic:1b,text:"    aufgeladen
+        werden."},"",{color:"dark_gray",extra:[{color:"aqua",italic:0b,text:"Weitere
+        Infos: "},{color:"yellow",italic:0b,text:"''Sneak-Rechtsklick''"}],italic:0b,text:"▪
+        "}]'
+      minecraft:enchantment_glint_override: 1b
+      minecraft:tooltip_display: '{hidden_components:["minecraft:attribute_modifiers"]}'
+      minecraft:custom_name: '{bold:0b,extra:[{color:"aqua",text:"L"},{color:"#50F3FF",text:"e"},{color:"#4BE7FF",text:"u"},{color:"#46DBFF",text:"c"},{color:"#41CFFF",text:"h"},{color:"#3CC3FF",text:"t"},{color:"#37B7FF",text:"s"},{color:"#32ABFF",text:"t"},{color:"#2D9FFF",text:"a"},{color:"#2893FF",text:"u"},{color:"#2387FF",text:"b"},{color:"dark_gray",italic:0b,text:"
+        ["},{color:"yellow",italic:0b,text:"4 Ladungen"},{color:"dark_gray",italic:0b,text:"]"}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:utility_charges":4,"specialitems:utility_type":"light","specialitems:utility_unique_id":"64115477-fb90-4fb0-9b1f-a0c0729f4e90"}}'
+    schema_version: 1
+  itemrahmen_stab_4_ladungen2:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:echo_shard
+    count: 1
+    components:
+      minecraft:lore: '[{color:"dark_gray",extra:[{color:"white",italic:0b,text:"Mit
+        diesem Stab lassen sich "},{color:"gold",italic:0b,text:"Itemrahmen"}],italic:0b,text:"►
+        "},{color:"aqua",extra:[{color:"white",italic:0b,text:" oder "},{color:"green",italic:0b,text:"sichtbar"},{color:"white",italic:0b,text:"
+        machen."}],italic:0b,text:"   unsichtbar"},"",{color:"dark_gray",extra:[{bold:1b,color:"aqua",italic:0b,text:"ⓘ"},{bold:0b,color:"dark_gray",italic:0b,text:"]"},{bold:0b,color:"white",italic:1b,text:"
+        Dafür muss das Item"}],italic:0b,text:"["},{bold:0b,color:"white",italic:1b,text:"    aufgeladen
+        werden."},"",{color:"dark_gray",extra:[{color:"aqua",italic:0b,text:"Weitere
+        Infos: "},{color:"yellow",italic:0b,text:"''Sneak-Rechtsklick''"}],italic:0b,text:"▪
+        "}]'
+      minecraft:enchantment_glint_override: 1b
+      minecraft:tooltip_display: '{hidden_components:["minecraft:attribute_modifiers"]}'
+      minecraft:custom_name: '{bold:0b,extra:[{color:"aqua",text:"I"},{color:"#4FF4F6",text:"t"},{color:"#49EAEC",text:"e"},{color:"#43DFE3",text:"m"},{color:"#3DD5DA",text:"r"},{color:"#37CAD1",text:"a"},{color:"#31C0C7",text:"h"},{color:"#2BB5BE",text:"m"},{color:"#24AAB5",text:"e"},{color:"#1EA0AB",text:"n"},{color:"#1895A2",text:"
+        "},{color:"#128B99",text:"S"},{color:"#0C8090",text:"t"},{color:"#067686",text:"a"},{color:"#006B7D",text:"b"},{color:"dark_gray",italic:0b,text:"
+        ["},{color:"yellow",italic:0b,text:"4 Ladungen"},{color:"dark_gray",italic:0b,text:"]"}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:utility_charges":4,"specialitems:utility_type":"frame","specialitems:utility_unique_id":"bab93d0d-fefd-4645-afd7-548e7476d4cc"}}'
+    schema_version: 1
+  barrieren_glas_4_ladungen2:
+    ==: org.bukkit.inventory.ItemStack
+    DataVersion: 4440
+    id: minecraft:barrier
+    count: 1
+    components:
+      minecraft:lore: '[{color:"dark_gray",extra:[{color:"white",italic:0b,text:"Mit
+        diesem Glas lassen sich "},{color:"red",italic:0b,text:"Barrieren"}],italic:0b,text:"►
+        "},{color:"green",extra:[{color:"white",italic:0b,text:" oder "},{color:"red",italic:0b,text:"zerstören"},{color:"white",italic:0b,text:"."}],italic:0b,text:"   platzieren"},"",{color:"dark_gray",extra:[{bold:1b,color:"aqua",italic:0b,text:"ⓘ"},{bold:0b,color:"dark_gray",italic:0b,text:"]"},{bold:0b,color:"white",italic:1b,text:"
+        Dafür muss das Item"}],italic:0b,text:"["},{bold:0b,color:"white",italic:1b,text:"    aufgeladen
+        werden."},"",{color:"dark_gray",extra:[{color:"aqua",italic:0b,text:"Weitere
+        Infos: "},{color:"yellow",italic:0b,text:"''Sneak-Rechtsklick''"}],italic:0b,text:"▪
+        "}]'
+      minecraft:enchantment_glint_override: 1b
+      minecraft:tooltip_display: '{hidden_components:["minecraft:attribute_modifiers"]}'
+      minecraft:custom_name: '{bold:0b,extra:[{color:"red",text:"B"},{color:"#FF5A5A",text:"a"},{color:"#FF6060",text:"r"},{color:"#FF6565",text:"r"},{color:"#FF6B6B",text:"i"},{color:"#FF7070",text:"e"},{color:"#FF7575",text:"r"},{color:"#FF7B7B",text:"e"},{color:"#FF8080",text:"n"},{color:"#FF8585",text:"
+        "},{color:"#FF8B8B",text:"G"},{color:"#FF9090",text:"l"},{color:"#FF9696",text:"a"},{color:"#FF9B9B",text:"s"},{color:"dark_gray",italic:0b,text:"
+        ["},{color:"yellow",italic:0b,text:"4 Ladungen"},{color:"dark_gray",italic:0b,text:"]"}],italic:0b,text:""}'
+      minecraft:custom_data: '{PublicBukkitValues:{"specialitems:utility_charges":4,"specialitems:utility_type":"barrier","specialitems:utility_unique_id":"0b745832-ac9f-482a-b80a-0bb8458c2a02"}}'
+    schema_version: 1
+rewards:
+  reward_1755701311572:
+    rarity: MYSTISCH
+    weight: 3.0
+    display:
+      material: custom:gg_diamondhunter_gg
+      amount: 1
+    items:
+    - material: custom:gg_diamondhunter_gg
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311574:
+    rarity: MYSTISCH
+    weight: 3.0
+    display:
+      material: custom:barrieren_glas_4_ladungen2
+      amount: 1
+    items:
+    - material: custom:barrieren_glas_4_ladungen1
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311576:
+    rarity: MYSTISCH
+    weight: 4.0
+    display:
+      material: custom:leuchtstaub_4_ladungen2
+      amount: 1
+    items:
+    - material: custom:leuchtstaub_4_ladungen1
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311578:
+    rarity: MYSTISCH
+    weight: 5.0
+    display:
+      material: custom:itemrahmen_stab_4_ladungen2
+      amount: 1
+    items:
+    - material: custom:itemrahmen_stab_4_ladungen1
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755727560313:
+    rarity: MYSTISCH
+    weight: 3.0
+    display:
+      material: custom:enchanted_book
+      amount: 1
+    items:
+    - material: custom:enchanted_book
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311582:
+    rarity: LEGENDAER
+    weight: 9.0
+    display:
+      material: custom:ff_smaragdgrn_schwert_gg
+      amount: 1
+    items:
+    - material: custom:gg_smaragdgrn_schwert_gg
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311584:
+    rarity: LEGENDAER
+    weight: 9.0
+    display:
+      material: custom:ff_smaragdgrn_spitzhacke_gg
+      amount: 1
+    items:
+    - material: custom:gg_smaragdgrn_spitzhacke_gg
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311586:
+    rarity: LEGENDAER
+    weight: 9.0
+    display:
+      material: custom:ff_smaragdgrn_axt_gg
+      amount: 1
+    items:
+    - material: custom:gg_smaragdgrn_axt_gg
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311588:
+    rarity: LEGENDAER
+    weight: 9.0
+    display:
+      material: custom:ff_smaragdgrn_feldhacke_gg
+      amount: 1
+    items:
+    - material: custom:gg_smaragdgrn_feldhacke_gg
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311590:
+    rarity: LEGENDAER
+    weight: 10.0
+    display:
+      material: custom:ff_smaragdgrn_angel_gg
+      amount: 1
+    items:
+    - material: custom:gg_smaragdgrn_angel_gg
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311592:
+    rarity: LEGENDAER
+    weight: 10.0
+    display:
+      material: custom:ff_smaragdgrn_bogen_gg
+      amount: 1
+    items:
+    - material: custom:gg_smaragdgrn_bogen_gg
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311596:
+    rarity: EPISCH
+    weight: 20.0
+    display:
+      material: custom:ingamegeld__25000_
+      amount: 1
+    items: []
+    coins: 25000
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311598:
+    rarity: EPISCH
+    weight: 25.0
+    display:
+      material: custom:greg
+      amount: 1
+    items:
+    - material: custom:greg
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311600:
+    rarity: EPISCH
+    weight: 24.0
+    display:
+      material: custom:obsidian_schere
+      amount: 1
+    items:
+    - material: custom:obsidian_schere
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311602:
+    rarity: EPISCH
+    weight: 25.0
+    display:
+      material: custom:pinki
+      amount: 1
+    items:
+    - material: custom:pinki
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311604:
+    rarity: EPISCH
+    weight: 30.0
+    display:
+      material: custom:zombie_head
+      amount: 1
+    items:
+    - material: custom:zombie_head
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311606:
+    rarity: EPISCH
+    weight: 24.0
+    display:
+      material: custom:obsidian_pinsel
+      amount: 1
+    items:
+    - material: custom:obsidian_pinsel
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311610:
+    rarity: SELTEN
+    weight: 35.0
+    display:
+      material: custom:ingamegeld__10000_
+      amount: 1
+    items: []
+    coins: 10000
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311612:
+    rarity: SELTEN
+    weight: 40.0
+    display:
+      material: custom:edgar
+      amount: 1
+    items:
+    - material: custom:edgar
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311614:
+    rarity: SELTEN
+    weight: 40.0
+    display:
+      material: custom:beginner_crate_schlssel1
+      amount: 2
+    items: []
+    coins: 0
+    keys:
+      Beginner: 2
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311616:
+    rarity: SELTEN
+    weight: 50.0
+    display:
+      material: custom:ominous_bottle
+      amount: 1
+    items:
+    - material: custom:ominous_bottle
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311618:
+    rarity: SELTEN
+    weight: 50.0
+    display:
+      material: custom:crying_obsidian
+      amount: 8
+    items:
+    - material: custom:crying_obsidian
+      amount: 8
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311620:
+    rarity: SELTEN
+    weight: 50.0
+    display:
+      material: custom:glow_ink_sac
+      amount: 12
+    items:
+    - material: custom:glow_ink_sac
+      amount: 12
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1
+  reward_1755701311622:
+    rarity: SELTEN
+    weight: 50.0
+    display:
+      material: custom:end_crystal
+      amount: 1
+    items:
+    - material: custom:end_crystal
+      amount: 1
+    coins: 0
+    keys: {}
+    commands: []
+    permissions-deny: []
+    maximum-wins: -1

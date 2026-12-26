@@ -1,0 +1,587 @@
+ranks:
+  spieler:
+    max-friends: 25
+    auction-slots: 5
+    home-slots: 3
+    plots: 8
+    members-per-plot: 6
+    command-color: '&9'
+  hero:
+    max-friends: 50
+    auction-slots: 8
+    home-slots: 5
+    plots: 15
+    members-per-plot: 8
+    command-color: '&d'
+  legend:
+    max-friends: 100
+    auction-slots: 10
+    home-slots: 10
+    plots: 25
+    members-per-plot: 12
+    command-color: '&a'
+  platin:
+    max-friends: 150
+    auction-slots: 20
+    home-slots: 25
+    plots: 50
+    members-per-plot: 18
+    command-color: '&b'
+  streamer:
+    max-friends: 200
+    auction-slots: 25
+    home-slots: 30
+    plots: 60
+    members-per-plot: 25
+    command-color: '&5'
+  youtuber:
+    max-friends: 200
+    auction-slots: 25
+    home-slots: 30
+    plots: 60
+    members-per-plot: 25
+    command-color: '&4'
+  builder:
+    max-friends: 250
+    auction-slots: 30
+    home-slots: 35
+    plots: 60
+    members-per-plot: 25
+    command-color: '&2'
+  jrsupporter:
+    max-friends: 300
+    auction-slots: 35
+    home-slots: 40
+    plots: 60
+    members-per-plot: 25
+    command-color: '&6'
+  supporter:
+    max-friends: 300
+    auction-slots: 35
+    home-slots: 40
+    plots: 60
+    members-per-plot: 25
+    command-color: '&e'
+  supporter+:
+    max-friends: 300
+    auction-slots: 35
+    home-slots: 40
+    plots: 60
+    members-per-plot: 25
+    command-color: '&e'
+  moderator:
+    max-friends: 300
+    auction-slots: 35
+    home-slots: 40
+    plots: 60
+    members-per-plot: 25
+    command-color: '&5'
+  moderator+:
+    max-friends: 300
+    auction-slots: 35
+    home-slots: 40
+    plots: 60
+    members-per-plot: 25
+    command-color: '&5'
+  developer:
+    max-friends: -1
+    auction-slots: 50
+    home-slots: -1
+    plots: -1
+    members-per-plot: -1
+    command-color: '&4'
+  admin:
+    max-friends: -1
+    auction-slots: 50
+    home-slots: -1
+    plots: -1
+    members-per-plot: -1
+    command-color: '&c'
+  inhaber:
+    max-friends: -1
+    auction-slots: 50
+    home-slots: -1
+    plots: -1
+    members-per-plot: -1
+    command-color: '&3'
+commands:
+  feed:
+    minimum-rank: hero
+    prepared-only: false
+    cooldowns:
+      spieler: 900
+      hero: 900
+      legend: 900
+      platin: 900
+      streamer: 900
+      youtuber: 900
+      builder: 900
+      jrsupporter: 900
+      supporter: 900
+      supporter+: 900
+      moderator: 900
+      moderator+: 900
+      developer: 0
+      admin: 0
+      inhaber: 0
+  repair:
+    minimum-rank: hero
+    cooldowns:
+      spieler: 1200
+      hero: 1200
+      legend: 1200
+      platin: 1200
+      streamer: 1200
+      youtuber: 1200
+      builder: 1200
+      jrsupporter: 1200
+      supporter: 1200
+      supporter+: 1200
+      moderator: 1200
+      moderator+: 1200
+      developer: 0
+      admin: 0
+      inhaber: 0
+    prepared-only: false
+    coin-cost: 5000
+    experience-cost: 2000
+    minimum-level: 35
+  anvil:
+    minimum-rank: hero
+    prepared-only: true
+  wb:
+    minimum-rank: hero
+    prepared-only: true
+  stonecutter:
+    minimum-rank: hero
+    prepared-only: true
+  smithingtable:
+    minimum-rank: hero
+    prepared-only: true
+  enderchest:
+    minimum-rank: legend
+  glow:
+    minimum-rank: legend
+    prepared-only: true
+  sit:
+    minimum-rank: legend
+    prepared-only: true
+  hat:
+    minimum-rank: legend
+    prepared-only: true
+  skull:
+    minimum-rank: legend
+    cooldowns:
+      spieler: 1200
+      hero: 1200
+      legend: 1800
+      platin: 1200
+      streamer: 1200
+      youtuber: 1200
+      builder: 1200
+      jrsupporter: 1200
+      supporter: 1200
+      supporter+: 1200
+      moderator: 1200
+      moderator+: 1200
+      developer: 0
+      admin: 0
+      inhaber: 0
+  sign:
+    minimum-rank: legend
+    cooldowns:
+      spieler: 900
+      hero: 900
+      legend: 1800
+      platin: 900
+      streamer: 900
+      youtuber: 900
+      builder: 900
+      jrsupporter: 900
+      supporter: 900
+      supporter+: 900
+      moderator: 900
+      moderator+: 900
+      developer: 0
+      admin: 0
+      inhaber: 0
+  fly:
+    minimum-rank: legend
+    worlds: CityBuild; ab JrSupporter auch Spawn und PvP; ab Developer überall
+  nachtsicht:
+    minimum-rank: platin
+    prepared-only: true
+  playersit:
+    minimum-rank: platin
+    prepared-only: true
+  tp:
+    minimum-rank: jrsupporter
+    prepared-only: true
+  vanish:
+    minimum-rank: jrsupporter
+    prepared-only: false
+  history:
+    minimum-rank: supporter
+    prepared-only: false
+  mute:
+    minimum-rank: supporter
+    prepared-only: false
+  unmute:
+    minimum-rank: supporter
+    prepared-only: false
+  ban:
+    minimum-rank: supporter
+    prepared-only: false
+  unban:
+    minimum-rank: supporter
+    prepared-only: false
+  gamemode:
+    minimum-rank: builder
+    worlds: 'Builder: Bau-Welt 0–3; JrSupporter bis Moderator+: 0 und 3; ab Developer
+      überall'
+    prepared-only: true
+  sign flower:
+    minimum-rank: supporter
+    prepared-only: true
+  sign remove:
+    minimum-rank: admin
+    prepared-only: true
+  invsee:
+    minimum-rank: legend
+  afk:
+    minimum-rank: spieler
+  auction:
+    minimum-rank: spieler
+  backpack:
+    minimum-rank: spieler
+    prepared-only: true
+  bannersichern:
+    minimum-rank: spieler
+  bewerben:
+    minimum-rank: spieler
+    prepared-only: true
+  blackmarket:
+    minimum-rank: spieler
+    prepared-only: true
+  booster:
+    minimum-rank: spieler
+    prepared-only: true
+  bug:
+    minimum-rank: spieler
+  chat:
+    minimum-rank: spieler
+  chatcolores:
+    minimum-rank: spieler
+  chatsmileys:
+    minimum-rank: spieler
+  code:
+    minimum-rank: spieler
+    prepared-only: true
+  command:
+    minimum-rank: spieler
+  config:
+    minimum-rank: spieler
+  cooldowns:
+    minimum-rank: spieler
+  crate:
+    minimum-rank: spieler
+    prepared-only: true
+  deco:
+    minimum-rank: spieler
+    prepared-only: true
+  delhome:
+    minimum-rank: spieler
+    prepared-only: true
+  discord:
+    minimum-rank: spieler
+  disguise:
+    minimum-rank: spieler
+    prepared-only: true
+  emote:
+    minimum-rank: spieler
+    prepared-only: true
+  enchants:
+    minimum-rank: spieler
+    prepared-only: true
+  farmwelt:
+    minimum-rank: spieler
+  friend:
+    minimum-rank: spieler
+  furniture:
+    minimum-rank: spieler
+    prepared-only: true
+  gg:
+    minimum-rank: spieler
+    prepared-only: true
+  guide:
+    minimum-rank: spieler
+    prepared-only: true
+  handelchat:
+    minimum-rank: spieler
+  help:
+    minimum-rank: spieler
+  home:
+    minimum-rank: spieler
+    prepared-only: true
+  homepage:
+    minimum-rank: spieler
+    prepared-only: true
+  homes:
+    minimum-rank: spieler
+    prepared-only: true
+  ignore:
+    minimum-rank: spieler
+    prepared-only: false
+  ignorelist:
+    minimum-rank: spieler
+    prepared-only: false
+  instagram:
+    minimum-rank: spieler
+    prepared-only: true
+  job:
+    minimum-rank: spieler
+    prepared-only: true
+  jobs:
+    minimum-rank: spieler
+    prepared-only: true
+  jobworkbench:
+    minimum-rank: spieler
+    prepared-only: true
+  knockbackffa:
+    minimum-rank: spieler
+    prepared-only: true
+  list:
+    minimum-rank: spieler
+  mail:
+    minimum-rank: spieler
+    prepared-only: true
+  money:
+    minimum-rank: spieler
+  msg:
+    minimum-rank: spieler
+  muenzen:
+    minimum-rank: spieler
+  onlineshop:
+    minimum-rank: spieler
+  particle:
+    minimum-rank: spieler
+    prepared-only: true
+  pay:
+    minimum-rank: spieler
+  pet:
+    minimum-rank: spieler
+    prepared-only: true
+  pinata:
+    minimum-rank: spieler
+    prepared-only: true
+  ping:
+    minimum-rank: spieler
+    prepared-only: true
+  plot:
+    minimum-rank: spieler
+    prepared-only: true
+  plotwelt:
+    minimum-rank: spieler
+  profil:
+    minimum-rank: spieler
+  quest:
+    minimum-rank: spieler
+    prepared-only: true
+  questshop:
+    minimum-rank: spieler
+    prepared-only: true
+  rank:
+    minimum-rank: spieler
+  recipe:
+    minimum-rank: spieler
+    prepared-only: true
+  regeln:
+    minimum-rank: spieler
+  reply:
+    minimum-rank: spieler
+  report:
+    minimum-rank: spieler
+    prepared-only: false
+  rtp:
+    minimum-rank: spieler
+    prepared-only: true
+  sethome:
+    minimum-rank: spieler
+    prepared-only: true
+  shop:
+    minimum-rank: spieler
+    prepared-only: true
+  sommer:
+    minimum-rank: spieler
+    prepared-only: true
+  spawn:
+    minimum-rank: spieler
+  spawner:
+    minimum-rank: spieler
+    prepared-only: true
+  speed:
+    minimum-rank: spieler
+    prepared-only: true
+  spielzeit:
+    minimum-rank: spieler
+  store:
+    minimum-rank: spieler
+    prepared-only: true
+  support:
+    minimum-rank: spieler
+    prepared-only: false
+  teamspeak:
+    minimum-rank: spieler
+    prepared-only: true
+  tiktok:
+    minimum-rank: spieler
+    prepared-only: true
+  title:
+    minimum-rank: spieler
+    prepared-only: true
+  top:
+    minimum-rank: spieler
+    prepared-only: true
+  tpa:
+    minimum-rank: spieler
+  tpaccept:
+    minimum-rank: spieler
+  tpahere:
+    minimum-rank: spieler
+  tpdeny:
+    minimum-rank: spieler
+  tpodrewind:
+    minimum-rank: spieler
+    prepared-only: true
+  tprevoke:
+    minimum-rank: spieler
+    prepared-only: true
+  trade:
+    minimum-rank: spieler
+  trash:
+    minimum-rank: spieler
+    prepared-only: true
+  undisguise:
+    minimum-rank: spieler
+    prepared-only: true
+  unignore:
+    minimum-rank: spieler
+    prepared-only: false
+  usershop:
+    minimum-rank: spieler
+    prepared-only: false
+  vote:
+    minimum-rank: spieler
+    prepared-only: false
+  voteshop:
+    minimum-rank: spieler
+    prepared-only: false
+  warp:
+    minimum-rank: spieler
+    prepared-only: true
+  warplist:
+    minimum-rank: spieler
+    prepared-only: true
+  whatsapp:
+    minimum-rank: spieler
+    prepared-only: true
+  wiki:
+    minimum-rank: spieler
+    prepared-only: true
+  youtube:
+    minimum-rank: spieler
+    prepared-only: true
+  workbench:
+    minimum-rank: hero
+    prepared-only: true
+  champgiveaway:
+    minimum-rank: legend
+    prepared-only: true
+  nightvision:
+    minimum-rank: platin
+  skullvalue:
+    minimum-rank: platin
+  storage:
+    minimum-rank: platin
+    prepared-only: true
+  adminautomessage:
+    minimum-rank: admin
+  adminenderchest:
+    minimum-rank: admin
+  admininvsee:
+    minimum-rank: admin
+  adminmoebeltokens:
+    minimum-rank: admin
+  adminmotd:
+    minimum-rank: admin
+  adminmuenzen:
+    minimum-rank: admin
+  adminrank:
+    minimum-rank: admin
+  adminresourcepack:
+    minimum-rank: admin
+  adminserverneustart:
+    minimum-rank: admin
+  admintp-taler:
+    minimum-rank: admin
+  adminweltreset:
+    minimum-rank: admin
+  adminwhitelist:
+    minimum-rank: admin
+  afkadmin:
+    minimum-rank: admin
+  befehleregelnreload:
+    minimum-rank: admin
+  clearlag:
+    minimum-rank: admin
+  fahrstuhl:
+    minimum-rank: admin
+  modify:
+    minimum-rank: moderator+
+    prepared-only: false
+  plugins:
+    minimum-rank: admin
+    prepared-only: true
+  rtpsystem:
+    minimum-rank: admin
+  testmessage:
+    minimum-rank: admin
+    prepared-only: true
+  tpodcore:
+    minimum-rank: admin
+  chatclear:
+    minimum-rank: jrsupporter
+    prepared-only: false
+  warn:
+    minimum-rank: supporter
+    prepared-only: false
+  teamchat:
+    minimum-rank: jrsupporter
+    prepared-only: false
+  teamlist:
+    minimum-rank: jrsupporter
+    prepared-only: false
+  werbung:
+    minimum-rank: streamer
+    prepared-only: false
+  streamermode:
+    minimum-rank: streamer
+    prepared-only: false
+  adminvotesystem:
+    minimum-rank: admin
+    prepared-only: false
+sounds:
+  click: minecraft:ui.button.click
+  page: minecraft:entity.item.pickup
+  cancel: minecraft:entity.villager.no
+  open: minecraft:block.chest.open
+  delete: minecraft:item.bucket.empty_lava
+book:
+  separator-character: ˗
+  separator-length: 38
+notes:
+- Ränge nach Word-Tabelle und späteren ausdrücklichen Festlegungen.
+- Neue Systeme sind im Befehlsbuch als in Vorbereitung markiert; die Übersicht implementiert
+  sie nicht.
+- Automatisches /fly bleibt ausschließlich in CBSMALL/CBBIG; manuelle /fly-Weltrechte
+  sind davon getrennt.

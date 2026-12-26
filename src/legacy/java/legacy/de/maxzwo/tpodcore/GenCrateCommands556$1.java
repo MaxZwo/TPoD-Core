@@ -1,0 +1,78 @@
+package legacy.de.maxzwo.tpodcore;
+import org.objectweb.asm.*;
+public final class GenCrateCommands556$1 implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ private Label label1;
+ private Label label2;
+ private Label label3;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V17, ACC_SUPER, "de/maxzwo/tpodcore/CrateCommands556$1", null, "java/lang/Object", new String[] { "org/bukkit/event/Listener" });
+  classWriter.visitSource("CrateCommands556.java", null);
+  classWriter.visitNestHost("de/maxzwo/tpodcore/CrateCommands556");
+  classWriter.visitOuterClass("de/maxzwo/tpodcore/CrateCommands556", "install", "(Lorg/bukkit/plugin/java/JavaPlugin;)V");
+  classWriter.visitInnerClass("de/maxzwo/tpodcore/CrateCommands556$1", null, null, 0);
+  classWriter.visitInnerClass("java/lang/invoke/MethodHandles$Lookup", "java/lang/invoke/MethodHandles", "Lookup", ACC_PUBLIC | ACC_FINAL | ACC_STATIC);
+  methodVisitor = classWriter.visitMethod(0, "<init>", "()V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(5, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(1, 1);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "commands", "(Lorg/bukkit/event/player/PlayerCommandSendEvent;)V", null, null);
+  annotationVisitor0 = methodVisitor.visitAnnotation("Lorg/bukkit/event/EventHandler;", true);
+  annotationVisitor0.visitEnd();
+  methodVisitor.visitCode();
+  label0 = new Label();
+  label1 = new Label();
+  label2 = new Label();
+  methodVisitor.visitTryCatchBlock(label0, label1, label2, "java/lang/Exception");
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(5, label0);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "org/bukkit/event/player/PlayerCommandSendEvent", "getPlayer", "()Lorg/bukkit/entity/Player;", false);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "de/maxzwo/tpodcore/Vote552", "isAdmin", "(Ljava/lang/Object;)Z", false);
+  methodVisitor.visitJumpInsn(IFNE, label1);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "org/bukkit/event/player/PlayerCommandSendEvent", "getCommands", "()Ljava/util/Collection;", false);
+  methodVisitor.visitInvokeDynamicInsn("test", "()Ljava/util/function/Predicate;", new Handle(Opcodes.H_INVOKESTATIC, "java/lang/invoke/LambdaMetafactory", "metafactory", "(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;", false), new Object[]{Type.getType("(Ljava/lang/Object;)Z"), new Handle(Opcodes.H_INVOKESTATIC, "de/maxzwo/tpodcore/CrateCommands556$1", "lambda$commands$0", "(Ljava/lang/String;)Z", false), Type.getType("(Ljava/lang/String;)Z")});
+  methodVisitor.visitMethodInsn(INVOKEINTERFACE, "java/util/Collection", "removeIf", "(Ljava/util/function/Predicate;)Z", true);
+  methodVisitor.visitInsn(POP);
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+  label3 = new Label();
+  methodVisitor.visitJumpInsn(GOTO, label3);
+  methodVisitor.visitLabel(label2);
+  methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {"java/lang/Exception"});
+  methodVisitor.visitVarInsn(ASTORE, 2);
+  methodVisitor.visitLabel(label3);
+  methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(2, 3);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PRIVATE | ACC_STATIC | ACC_SYNTHETIC, "lambda$commands$0", "(Ljava/lang/String;)Z", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(5, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitLdcInsn("(?:.*:)?admincrates?");
+  methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "java/lang/String", "matches", "(Ljava/lang/String;)Z", false);
+  methodVisitor.visitInsn(IRETURN);
+  methodVisitor.visitMaxs(2, 1);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

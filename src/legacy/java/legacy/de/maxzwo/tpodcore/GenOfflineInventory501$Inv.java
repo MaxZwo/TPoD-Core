@@ -1,0 +1,74 @@
+package legacy.de.maxzwo.tpodcore;
+import org.objectweb.asm.*;
+public final class GenOfflineInventory501$Inv implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V17, ACC_PUBLIC | ACC_SUPER, "de/maxzwo/tpodcore/OfflineInventory501$Inv", null, "java/lang/Object", null);
+  classWriter.visitSource("OfflineInventory501.java", null);
+  classWriter.visitNestHost("de/maxzwo/tpodcore/OfflineInventory501");
+  classWriter.visitInnerClass("de/maxzwo/tpodcore/OfflineInventory501$Inv", "de/maxzwo/tpodcore/OfflineInventory501", "Inv", ACC_PUBLIC | ACC_STATIC);
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "items", "[Ljava/lang/Object;", null, null);
+  fieldVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(0, "<init>", "(I)V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(17, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ILOAD, 1);
+  methodVisitor.visitTypeInsn(ANEWARRAY, "java/lang/Object");
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/tpodcore/OfflineInventory501$Inv", "items", "[Ljava/lang/Object;");
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(2, 2);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getContents", "()[Ljava/lang/Object;", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(17, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitFieldInsn(GETFIELD, "de/maxzwo/tpodcore/OfflineInventory501$Inv", "items", "[Ljava/lang/Object;");
+  methodVisitor.visitMethodInsn(INVOKEVIRTUAL, "[Ljava/lang/Object;", "clone", "()Ljava/lang/Object;", false);
+  methodVisitor.visitTypeInsn(CHECKCAST, "[Ljava/lang/Object;");
+  methodVisitor.visitInsn(ARETURN);
+  methodVisitor.visitMaxs(1, 1);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "getItem", "(I)Ljava/lang/Object;", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(17, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitFieldInsn(GETFIELD, "de/maxzwo/tpodcore/OfflineInventory501$Inv", "items", "[Ljava/lang/Object;");
+  methodVisitor.visitVarInsn(ILOAD, 1);
+  methodVisitor.visitInsn(AALOAD);
+  methodVisitor.visitInsn(ARETURN);
+  methodVisitor.visitMaxs(2, 2);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "setItem", "(ILjava/lang/Object;)V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(17, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitFieldInsn(GETFIELD, "de/maxzwo/tpodcore/OfflineInventory501$Inv", "items", "[Ljava/lang/Object;");
+  methodVisitor.visitVarInsn(ILOAD, 1);
+  methodVisitor.visitVarInsn(ALOAD, 2);
+  methodVisitor.visitInsn(AASTORE);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(3, 3);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

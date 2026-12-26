@@ -1,0 +1,77 @@
+package legacy.de.maxzwo.tpodcore;
+import org.objectweb.asm.*;
+public final class GenTpaSystem168$Req implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ private Label label1;
+ private Label label2;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V21, ACC_FINAL | ACC_SUPER, "de/maxzwo/tpodcore/TpaSystem168$Req", null, "java/lang/Object", null);
+  classWriter.visitSource("TpaSystem168.java", null);
+  classWriter.visitNestHost("de/maxzwo/tpodcore/TpaSystem168");
+  classWriter.visitInnerClass("de/maxzwo/tpodcore/TpaSystem168$Req", "de/maxzwo/tpodcore/TpaSystem168", "Req", ACC_FINAL | ACC_STATIC);
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "requester", "Ljava/util/UUID;", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "target", "Ljava/util/UUID;", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "here", "Z", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "created", "J", null, null);
+  fieldVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(0, "<init>", "(Ljava/util/UUID;Ljava/util/UUID;ZJ)V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(377, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/tpodcore/TpaSystem168$Req", "requester", "Ljava/util/UUID;");
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ALOAD, 2);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/tpodcore/TpaSystem168$Req", "target", "Ljava/util/UUID;");
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ILOAD, 3);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/tpodcore/TpaSystem168$Req", "here", "Z");
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(LLOAD, 4);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/tpodcore/TpaSystem168$Req", "created", "J");
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(3, 6);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(0, "expired", "()Z", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(378, label0);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "java/lang/System", "currentTimeMillis", "()J", false);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitFieldInsn(GETFIELD, "de/maxzwo/tpodcore/TpaSystem168$Req", "created", "J");
+  methodVisitor.visitInsn(LSUB);
+  methodVisitor.visitLdcInsn(Long.valueOf(60000L));
+  methodVisitor.visitInsn(LCMP);
+  label1 = new Label();
+  methodVisitor.visitJumpInsn(IFLT, label1);
+  methodVisitor.visitInsn(ICONST_1);
+  label2 = new Label();
+  methodVisitor.visitJumpInsn(GOTO, label2);
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+  methodVisitor.visitInsn(ICONST_0);
+  methodVisitor.visitLabel(label2);
+  methodVisitor.visitFrame(Opcodes.F_SAME1, 0, null, 1, new Object[] {Opcodes.INTEGER});
+  methodVisitor.visitInsn(IRETURN);
+  methodVisitor.visitMaxs(4, 1);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

@@ -1,0 +1,72 @@
+package legacy.de.maxzwo.tpodcore;
+import org.objectweb.asm.*;
+public final class GenBefehleRegelnModule$TpRequest implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ private Label label1;
+ private Label label2;
+ private Label label3;
+ private Label label4;
+ private Label label5;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V21, ACC_FINAL | ACC_SUPER, "de/maxzwo/tpodcore/BefehleRegelnModule$TpRequest", null, "java/lang/Object", null);
+  classWriter.visitSource("BefehleRegelnModule.java", null);
+  classWriter.visitNestHost("de/maxzwo/tpodcore/BefehleRegelnModule");
+  classWriter.visitInnerClass("de/maxzwo/tpodcore/BefehleRegelnModule$TpRequest", "de/maxzwo/tpodcore/BefehleRegelnModule", "TpRequest", ACC_PRIVATE | ACC_FINAL | ACC_STATIC);
+  classWriter.visitInnerClass("de/maxzwo/tpodcore/BefehleRegelnModule$RequestType", "de/maxzwo/tpodcore/BefehleRegelnModule", "RequestType", ACC_PRIVATE | ACC_FINAL | ACC_STATIC | ACC_ENUM);
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "requester", "Ljava/util/UUID;", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "target", "Ljava/util/UUID;", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "type", "Lde/maxzwo/tpodcore/BefehleRegelnModule$RequestType;", null, null);
+  fieldVisitor.visitEnd();
+  fieldVisitor = classWriter.visitField(ACC_FINAL, "created", "J", null, null);
+  fieldVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(0, "<init>", "(Ljava/util/UUID;Ljava/util/UUID;Lde/maxzwo/tpodcore/BefehleRegelnModule$RequestType;)V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(49, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  label1 = new Label();
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitLineNumber(50, label1);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/tpodcore/BefehleRegelnModule$TpRequest", "requester", "Ljava/util/UUID;");
+  label2 = new Label();
+  methodVisitor.visitLabel(label2);
+  methodVisitor.visitLineNumber(51, label2);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ALOAD, 2);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/tpodcore/BefehleRegelnModule$TpRequest", "target", "Ljava/util/UUID;");
+  label3 = new Label();
+  methodVisitor.visitLabel(label3);
+  methodVisitor.visitLineNumber(52, label3);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ALOAD, 3);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/tpodcore/BefehleRegelnModule$TpRequest", "type", "Lde/maxzwo/tpodcore/BefehleRegelnModule$RequestType;");
+  label4 = new Label();
+  methodVisitor.visitLabel(label4);
+  methodVisitor.visitLineNumber(53, label4);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "java/lang/System", "currentTimeMillis", "()J", false);
+  methodVisitor.visitFieldInsn(PUTFIELD, "de/maxzwo/tpodcore/BefehleRegelnModule$TpRequest", "created", "J");
+  label5 = new Label();
+  methodVisitor.visitLabel(label5);
+  methodVisitor.visitLineNumber(54, label5);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(3, 4);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}

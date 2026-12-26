@@ -1,0 +1,76 @@
+# ==================================================
+#                  SPECIAL ITEMS
+# ==================================================
+
+items:
+
+  soulbound:
+    enabled: true
+    category: "crate"
+    material: "ENCHANTED_BOOK"
+    lore: "&eSeelengebunden"
+    permission: "specialitems.admin"
+
+
+# ==================================================
+#                    KATEGORIEN
+# ==================================================
+
+categories:
+
+  valentinstag:
+    material: "PINK_TULIP"
+    name: "&d&lValentinstag Items"
+
+  ostern:
+    material: "EGG"
+    name: "&4&lO&c&ls&6&lt&e&le&a&lr&2&ln&6&l Items"
+
+  jubilaeum:
+    material: "CAKE"
+    name: "&e&lJubiläum Items"
+
+  sommer:
+    material: "SUNFLOWER"
+    name: "&e&lSommer Items"
+
+  halloween:
+    material: "CARVED_PUMPKIN"
+    name: "&6&lHalloween Items"
+
+  winter:
+    material: "SNOWBALL"
+    name: "&b&lWinter Items"
+
+  crate:
+    material: "CHEST"
+    name: "&6&lCrate Items"
+
+  special:
+    material: "COMMAND_BLOCK"
+    name: "&5&lBuggy / Special"
+
+
+# ==================================================
+#                  EVENT MENÜ
+# ==================================================
+
+menu:
+
+  title: "Alle Event Items"
+  max-pages: 2
+
+  close:
+    material: "SPRUCE_DOOR"
+    name: "&cInventar schließen"
+
+  next-page:
+    material: "ARROW"
+    name: "&eSeite %page% →"
+
+  previous-page:
+    material: "ARROW"
+    name: "&e← Seite %page%"
+
+  filler:
+    material: "GRAY_STAINED_GLASS_PANE"

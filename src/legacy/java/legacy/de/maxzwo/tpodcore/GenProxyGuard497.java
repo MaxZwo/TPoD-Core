@@ -1,0 +1,78 @@
+package legacy.de.maxzwo.tpodcore;
+import org.objectweb.asm.*;
+public final class GenProxyGuard497 implements Opcodes {
+ private final ClassWriter classWriter=new ClassWriter(0);
+ private MethodVisitor methodVisitor;
+ private FieldVisitor fieldVisitor;
+ private RecordComponentVisitor recordComponentVisitor;
+ private AnnotationVisitor annotationVisitor0;
+ private Label label0;
+ private Label label1;
+ private Label label2;
+ public byte[] assemble(){
+  part0();
+  return classWriter.toByteArray();
+ }
+ private void part0(){
+  classWriter.visit(V17, ACC_PUBLIC | ACC_FINAL | ACC_SUPER, "de/maxzwo/tpodcore/ProxyGuard497", null, "java/lang/Object", null);
+  classWriter.visitSource("ProxyGuard497.java", null);
+  classWriter.visitNestMember("de/maxzwo/tpodcore/ProxyGuard497$Guard");
+  classWriter.visitInnerClass("de/maxzwo/tpodcore/ProxyGuard497$Guard", "de/maxzwo/tpodcore/ProxyGuard497", "Guard", ACC_PRIVATE | ACC_FINAL | ACC_STATIC);
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC, "<init>", "()V", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(3, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "java/lang/Object", "<init>", "()V", false);
+  methodVisitor.visitInsn(RETURN);
+  methodVisitor.visitMaxs(1, 1);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "create", "(Ljava/lang/ClassLoader;[Ljava/lang/Class;Ljava/lang/reflect/InvocationHandler;)Ljava/lang/Object;", "(Ljava/lang/ClassLoader;[Ljava/lang/Class<*>;Ljava/lang/reflect/InvocationHandler;)Ljava/lang/Object;", null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(8, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitTypeInsn(NEW, "de/maxzwo/tpodcore/ProxyGuard497$Guard");
+  methodVisitor.visitInsn(DUP);
+  methodVisitor.visitVarInsn(ALOAD, 2);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "java/util/Objects", "requireNonNull", "(Ljava/lang/Object;)Ljava/lang/Object;", false);
+  methodVisitor.visitTypeInsn(CHECKCAST, "java/lang/reflect/InvocationHandler");
+  methodVisitor.visitMethodInsn(INVOKESPECIAL, "de/maxzwo/tpodcore/ProxyGuard497$Guard", "<init>", "(Ljava/lang/reflect/InvocationHandler;)V", false);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "java/lang/reflect/Proxy", "newProxyInstance", "(Ljava/lang/ClassLoader;[Ljava/lang/Class;Ljava/lang/reflect/InvocationHandler;)Ljava/lang/Object;", false);
+  methodVisitor.visitInsn(ARETURN);
+  methodVisitor.visitMaxs(5, 3);
+  methodVisitor.visitEnd();
+  methodVisitor = classWriter.visitMethod(ACC_PUBLIC | ACC_STATIC, "handler", "(Ljava/lang/Object;)Ljava/lang/reflect/InvocationHandler;", null, null);
+  methodVisitor.visitCode();
+  label0 = new Label();
+  methodVisitor.visitLabel(label0);
+  methodVisitor.visitLineNumber(9, label0);
+  methodVisitor.visitVarInsn(ALOAD, 0);
+  methodVisitor.visitMethodInsn(INVOKESTATIC, "java/lang/reflect/Proxy", "getInvocationHandler", "(Ljava/lang/Object;)Ljava/lang/reflect/InvocationHandler;", false);
+  methodVisitor.visitVarInsn(ASTORE, 1);
+  label1 = new Label();
+  methodVisitor.visitLabel(label1);
+  methodVisitor.visitFrame(Opcodes.F_APPEND,1, new Object[] {"java/lang/reflect/InvocationHandler"}, 0, null);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitTypeInsn(INSTANCEOF, "de/maxzwo/tpodcore/ProxyGuard497$Guard");
+  label2 = new Label();
+  methodVisitor.visitJumpInsn(IFEQ, label2);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitTypeInsn(CHECKCAST, "de/maxzwo/tpodcore/ProxyGuard497$Guard");
+  methodVisitor.visitVarInsn(ASTORE, 2);
+  methodVisitor.visitVarInsn(ALOAD, 2);
+  methodVisitor.visitFieldInsn(GETFIELD, "de/maxzwo/tpodcore/ProxyGuard497$Guard", "delegate", "Ljava/lang/reflect/InvocationHandler;");
+  methodVisitor.visitVarInsn(ASTORE, 1);
+  methodVisitor.visitJumpInsn(GOTO, label1);
+  methodVisitor.visitLabel(label2);
+  methodVisitor.visitFrame(Opcodes.F_SAME, 0, null, 0, null);
+  methodVisitor.visitVarInsn(ALOAD, 1);
+  methodVisitor.visitInsn(ARETURN);
+  methodVisitor.visitMaxs(1, 3);
+  methodVisitor.visitEnd();
+  classWriter.visitEnd();
+ }
+}
