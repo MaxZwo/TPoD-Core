@@ -1,17 +1,59 @@
+/*
+ * Decompiled with CFR 0.152.
+ * 
+ * Could not load the following classes:
+ *  de.maxzwo.tpodcore.BeginnerItems577
+ *  de.maxzwo.tpodcore.LuxuryAccounts582
+ *  de.maxzwo.tpodcore.PetSounds609
+ *  de.maxzwo.tpodcore.PetVisual608
+ *  de.maxzwo.tpodcore.Pets608
+ *  de.maxzwo.tpodcore.ProxyGuard497
+ *  de.maxzwo.tpodcore.Settings503
+ *  de.maxzwo.tpodcore.SpecialRewards576
+ *  net.kyori.adventure.key.Key
+ *  net.kyori.adventure.text.Component
+ *  net.kyori.adventure.text.TextComponent
+ *  net.kyori.adventure.text.format.NamedTextColor
+ *  net.kyori.adventure.text.format.TextColor
+ *  net.kyori.adventure.text.format.TextDecoration
+ *  org.bukkit.Bukkit
+ *  org.bukkit.NamespacedKey
+ *  org.bukkit.entity.Player
+ *  org.bukkit.event.EventHandler
+ *  org.bukkit.event.EventPriority
+ *  org.bukkit.event.Listener
+ *  org.bukkit.event.inventory.InventoryClickEvent
+ *  org.bukkit.event.inventory.InventoryDragEvent
+ *  org.bukkit.inventory.Inventory
+ *  org.bukkit.inventory.InventoryHolder
+ *  org.bukkit.inventory.ItemStack
+ *  org.bukkit.inventory.meta.ItemMeta
+ *  org.bukkit.plugin.Plugin
+ */
 package de.maxzwo.tpodcore;
 
+import de.maxzwo.tpodcore.BeginnerItems577;
+import de.maxzwo.tpodcore.LuxuryAccounts582;
+import de.maxzwo.tpodcore.MiniSkin625;
+import de.maxzwo.tpodcore.PetSounds609;
+import de.maxzwo.tpodcore.PetVisual608;
+import de.maxzwo.tpodcore.Pets608;
+import de.maxzwo.tpodcore.ProxyGuard497;
+import de.maxzwo.tpodcore.Settings503;
+import de.maxzwo.tpodcore.SpecialRewards576;
 import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.concurrent.ThreadLocalRandom;
-import java.util.function.Consumer;
 import net.kyori.adventure.key.Key;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
+import net.kyori.adventure.text.format.TextColor;
 import net.kyori.adventure.text.format.TextDecoration;
 import org.bukkit.Bukkit;
 import org.bukkit.NamespacedKey;
@@ -25,321 +67,225 @@ import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
 import org.bukkit.inventory.meta.ItemMeta;
+import org.bukkit.plugin.Plugin;
 
-final class MiniMe620 implements Listener {
-   static final List<String> SKINS = List.of("steve", "jotebu", "maxzwo", "bella1904");
-   static final Map<UUID, Long> nextSpeech = new HashMap<>();
-   static final Map<String, List<String>> PHRASES = Map.of(
-      "jotebu",
-      List.of("Ich behalte das Netzwerk im Blick.", "Heute bauen wir etwas Großes!", "Eine gute Idee verdient einen ersten Block."),
-      "maxzwo",
-      List.of("Ich mag Gold und Käse!", "Ein Zombie mit großen Plänen!", "Zusammen machen wir TPoD noch schöner."),
-      "bella1904",
-      List.of("Ich passe auf, dass hier alles rundläuft.", "Auch Admins brauchen manchmal eine Pause.", "Ein freundliches Hallo macht den Tag schöner.")
-   );
+final class MiniMe620
+implements Listener {
+    static final List<String> SKINS = List.of("steve", "jotebu", "maxzwo", "bella1904");
+    static final Map<UUID, Long> nextSpeech = new HashMap<UUID, Long>();
+    static final Map<String, List<String>> PHRASES = Map.of("jotebu", List.of("Ich behalte das Netzwerk im Blick.", "Heute bauen wir etwas Gro\u00dfes!", "Eine gute Idee verdient einen ersten Block."), "maxzwo", List.of("Ich mag Gold und K\u00e4se!", "Ein Zombie mit gro\u00dfen Pl\u00e4nen!", "Zusammen machen wir TPoD noch sch\u00f6ner."), "bella1904", List.of("Ich passe auf, dass hier alles rundl\u00e4uft.", "Auch Admins brauchen manchmal eine Pause.", "Ein freundliches Hallo macht den Tag sch\u00f6ner."));
 
-   static String name(UUID var0) {
-      return switch (selected(var0)) {
-         case "bella1904" -> "Bella1904";
-         case "jotebu" -> "Jotebu";
-         case "maxzwo" -> "MaxZwo";
-         default -> "Steve";
-      };
-   }
+    MiniMe620() {
+    }
 
-   static String selected(UUID var0) {
-      return variant(var0, "");
-   }
+    static String name(UUID uUID) {
+        return switch (MiniMe620.selected(uUID)) {
+            case "bella1904" -> "Bella1904";
+            case "jotebu" -> "Jotebu";
+            case "maxzwo" -> "MaxZwo";
+            default -> "Steve";
+        };
+    }
 
-   static String variant(UUID var0, String var1) {
-      if (var1.equals("normal")) {
-         return "steve";
-      }
+    static String selected(UUID uUID) {
+        return MiniMe620.variant(uUID, "");
+    }
 
-      if (SKINS.contains(var1)) {
-         return var1;
-      }
+    static String variant(UUID uUID, String string) {
+        if (string.equals("normal")) {
+            return "steve";
+        }
+        if (SKINS.contains(string)) {
+            return string;
+        }
+        String string2 = LuxuryAccounts582.data.getString(Pets608.prefs((UUID)uUID) + "skins.mini_me", "steve");
+        return SKINS.contains(string2) && MiniSkin625.owned(uUID, string2) ? string2 : "steve";
+    }
 
-      String var2 = LuxuryAccounts582.data.getString(Pets608.prefs(var0) + "skins.mini_me", "steve");
-      return SKINS.contains(var2) && MiniSkin625.owned(var0, var2) ? var2 : "steve";
-   }
+    static String label(String string) {
+        return switch (string) {
+            case "bella1904" -> "&cAdmin &8\u00bb &fBella1904";
+            case "jotebu" -> "&3Inhaber &8\u00bb &fJotebu";
+            case "maxzwo" -> "&3Inhaber &8\u00bb &fMaxZwo";
+            default -> "&fSteve";
+        };
+    }
 
-   static String label(String var0) {
-      return switch (var0) {
-         case "bella1904" -> "&cAdmin &8» &fBella1904";
-         case "jotebu" -> "&3Inhaber &8» &fJotebu";
-         case "maxzwo" -> "&3Inhaber &8» &fMaxZwo";
-         default -> "&fSteve";
-      };
-   }
+    static ItemStack item(UUID uUID, String string) {
+        String string2 = MiniMe620.variant(uUID, string);
+        ItemStack itemStack = BeginnerItems577.named((String)"PAPER", (String)"&bMiniMe", (String[])new String[0]);
+        ItemMeta itemMeta = itemStack.getItemMeta();
+        itemMeta.setItemModel(NamespacedKey.minecraft((String)("tpod/pets/mini_me/" + string2)));
+        itemStack.setItemMeta(itemMeta);
+        return itemStack;
+    }
 
-   static ItemStack item(UUID var0, String var1) {
-      String var2 = variant(var0, var1);
-      ItemStack var3 = BeginnerItems577.named("PAPER", "&bMiniMe");
-      ItemMeta var4 = var3.getItemMeta();
-      var4.setItemModel(NamespacedKey.minecraft("tpod/pets/mini_me/" + var2));
-      var3.setItemMeta(var4);
-      return var3;
-   }
+    static Component face(String string) {
+        return ((TextComponent)((TextComponent)((TextComponent)Component.text((String)"\uf600").font(Key.key((String)("tpod:minime_" + string)))).decoration(TextDecoration.ITALIC, false)).decoration(TextDecoration.BOLD, false)).color((TextColor)NamedTextColor.WHITE);
+    }
 
-   static Component face(String var0) {
-      return ((TextComponent)((TextComponent)((TextComponent)Component.text("\uf600").font(Key.key("tpod:minime_" + var0)))
-               .decoration(TextDecoration.ITALIC, false))
-            .decoration(TextDecoration.BOLD, false))
-         .color(NamedTextColor.WHITE);
-   }
-
-   static Object dialog(Player var0) throws Exception {
-      ArrayList var1 = new ArrayList();
-
-      for (String var3 : SKINS) {
-         boolean var4 = MiniSkin625.owned(var0.getUniqueId(), var3);
-         TextComponent var5 = (TextComponent)((TextComponent)((TextComponent)Component.empty().append(face(var3))).append(Component.space()))
-            .append(Pets608.text(var3.equals("steve") ? "&bSteve" : MiniSkin625.color(var3) + MiniSkin625.name(var3)));
-         Object var6 = null;
-         if (var4) {
-            Class var7 = Class.forName("io.papermc.paper.registry.data.dialog.action.DialogActionCallback");
-            Object var8 = ProxyGuard497.create(
-               var7.getClassLoader(),
-               new Class[]{var7},
-               (var2, var3x, var4x) -> {
-                  // $VF: Couldn't be decompiled
-                  // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-                  // java.lang.RuntimeException: invalid constant type: Ljava/io/Serializable; with value TPoD MiniMe skin selection
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ConstExprent.toJava(ConstExprent.java:364)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.exps.SwitchExprent.toJava(SwitchExprent.java:152)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.getCastedExprent(ExprProcessor.java:1054)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.exps.ExitExprent.toJava(ExitExprent.java:85)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.listToJava(ExprProcessor.java:925)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.stats.BasicBlockStatement.toJava(BasicBlockStatement.java:87)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.stats.SequenceStatement.toJava(SequenceStatement.java:107)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.ExprProcessor.jmpWrapper(ExprProcessor.java:860)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.stats.IfStatement.toJava(IfStatement.java:258)
-                  //   at org.jetbrains.java.decompiler.modules.decompiler.stats.RootStatement.toJava(RootStatement.java:36)
-                  //   at org.jetbrains.java.decompiler.main.ClassWriter.methodLambdaToJava(ClassWriter.java:1017)
-                  //
-                  // Bytecode:
-                  // 00: aload 3
-                  // 01: invokevirtual java/lang/reflect/Method.getName ()Ljava/lang/String;
-                  // 04: ldc_w "accept"
-                  // 07: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-                  // 0a: ifeq 42
-                  // 0d: aload 4
-                  // 0f: bipush 1
-                  // 10: aaload
-                  // 11: astore 6
-                  // 13: aload 6
-                  // 15: instanceof org/bukkit/entity/Player
-                  // 18: ifeq 40
-                  // 1b: aload 6
-                  // 1d: checkcast org/bukkit/entity/Player
-                  // 20: astore 5
-                  // 22: aload 5
-                  // 24: invokeinterface org/bukkit/entity/Player.getUniqueId ()Ljava/util/UUID; 1
-                  // 29: aload 0
-                  // 2a: invokeinterface org/bukkit/entity/Player.getUniqueId ()Ljava/util/UUID; 1
-                  // 2f: invokevirtual java/util/UUID.equals (Ljava/lang/Object;)Z
-                  // 32: ifeq 40
-                  // 35: aload 5
-                  // 37: aload 1
-                  // 38: invokedynamic run (Lorg/bukkit/entity/Player;Ljava/lang/String;)Lde/maxzwo/tpodcore/SpecialRewards576$Task; bsm=java/lang/invoke/LambdaMetafactory.metafactory (Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite; args=[ ()V, de/maxzwo/tpodcore/MiniMe620.lambda$dialog$1 (Lorg/bukkit/entity/Player;Ljava/lang/String;)V, ()V ]
-                  // 3d: invokestatic de/maxzwo/tpodcore/SpecialRewards576.later (Lde/maxzwo/tpodcore/SpecialRewards576$Task;)V
-                  // 40: aconst_null
-                  // 41: areturn
-                  // 42: aload 3
-                  // 43: invokevirtual java/lang/reflect/Method.getName ()Ljava/lang/String;
-                  // 46: astore 5
-                  // 48: bipush -1
-                  // 49: istore 6
-                  // 4b: aload 5
-                  // 4d: invokevirtual java/lang/String.hashCode ()I
-                  // 50: lookupswitch 59 2 -1295482945 45 147696667 28
-                  // 6c: aload 5
-                  // 6e: ldc_w "hashCode"
-                  // 71: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-                  // 74: ifeq 8b
-                  // 77: bipush 0
-                  // 78: istore 6
-                  // 7a: goto 8b
-                  // 7d: aload 5
-                  // 7f: ldc_w "equals"
-                  // 82: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-                  // 85: ifeq 8b
-                  // 88: bipush 1
-                  // 89: istore 6
-                  // 8b: iload 6
-                  // 8d: lookupswitch 56 2 0 27 1 37
-                  // a8: aload 2
-                  // a9: invokestatic java/lang/System.identityHashCode (Ljava/lang/Object;)I
-                  // ac: invokestatic java/lang/Integer.valueOf (I)Ljava/lang/Integer;
-                  // af: goto c8
-                  // b2: aload 2
-                  // b3: aload 4
-                  // b5: bipush 0
-                  // b6: aaload
-                  // b7: if_acmpne be
-                  // ba: bipush 1
-                  // bb: goto bf
-                  // be: bipush 0
-                  // bf: invokestatic java/lang/Boolean.valueOf (Z)Ljava/lang/Boolean;
-                  // c2: goto c8
-                  // c5: ldc_w "TPoD MiniMe skin selection"
-                  // c8: areturn
-               }
-            );
-            Object var9 = Settings503.stat("net.kyori.adventure.text.event.ClickCallback$Options", "builder");
-            Settings503.call(var9, "uses", 1);
-            Settings503.call(var9, "lifetime", Duration.ofMinutes(5L));
-            var6 = Settings503.stat("io.papermc.paper.registry.data.dialog.action.DialogAction", "customClick", var8, Settings503.call(var9, "build"));
-         }
-
-         var1.add(
-            Settings503.stat(
-               "io.papermc.paper.registry.data.dialog.ActionButton",
-               "create",
-               var5,
-               Pets608.text(var4 ? "&cBereits in deinem Besitz!\n&7Klicke, um diesen Skin auszuwählen." : "&cNicht in deinem Besitz!"),
-               220,
-               var6
-            )
-         );
-      }
-
-      Enum var10 = Enum.valueOf((Class<Enum>)Class.forName("io.papermc.paper.registry.data.dialog.DialogBase$DialogAfterAction"), "CLOSE");
-      Object var11 = Settings503.stat(
-         "io.papermc.paper.registry.data.dialog.DialogBase",
-         "create",
-         Pets608.text("&fWähle einen Skin aus..."),
-         null,
-         true,
-         false,
-         var10,
-         List.of(),
-         List.of()
-      );
-      Object var12 = Settings503.stat(
-         "io.papermc.paper.registry.data.dialog.ActionButton", "create", Pets608.text("&7Abbrechen"), Pets608.text("&7Auswahl schließen."), 150, null
-      );
-      Object var13 = Settings503.stat("io.papermc.paper.registry.data.dialog.type.DialogType", "multiAction", var1, var12, 2);
-      Consumer var14 = var2 -> {
-         try {
-            Object var3x = Settings503.call(var2, "empty");
-            Settings503.call(var3x, "base", var11);
-            Settings503.call(var3x, "type", var13);
-         } catch (Exception var4x) {
-            throw new IllegalStateException(var4x);
-         }
-      };
-      return Settings503.stat("io.papermc.paper.dialog.Dialog", "create", var14);
-   }
-
-   static void menu(Player var0) {
-      try {
-         var0.closeInventory();
-         Settings503.call(var0, "showDialog", dialog(var0));
-      } catch (Exception var2) {
-         Pets608.error(var0, var2);
-      }
-   }
-
-   static void select(Player var0, String var1) throws Exception {
-      if (var0.isOnline() && SKINS.contains(var1) && MiniSkin625.owned(var0.getUniqueId(), var1)) {
-         Pets608.set(var0.getUniqueId(), "pet-settings.skins.mini_me", var1);
-         PetVisual608.clear(var0.getUniqueId());
-         PetSounds609.click(var0);
-      }
-   }
-
-   @EventHandler(priority = EventPriority.HIGHEST)
-   public void click(InventoryClickEvent var1) {
-      if (var1.getView().getTopInventory().getHolder() instanceof MiniMe620.Menu var2) {
-         var1.setCancelled(true);
-         if (var1.getWhoClicked() instanceof Player var6 && var6.getUniqueId().equals(var2.owner) && var1.getRawSlot() >= 0 && var1.getRawSlot() < 27) {
-            try {
-               if (var1.getRawSlot() == 0) {
-                  Pets608.details(var6, "mini_me");
-                  return;
-               }
-
-               String var7 = var2.actions.get(var1.getRawSlot());
-               if (var7 == null) {
-                  return;
-               }
-
-               if (!MiniSkin625.owned(var6.getUniqueId(), var7)) {
-                  Pets608.no(var6);
-                  return;
-               }
-
-               Pets608.set(var6.getUniqueId(), "pet-settings.skins.mini_me", var7);
-               PetVisual608.clear(var6.getUniqueId());
-               PetSounds609.click(var6);
-               menu(var6);
-            } catch (Exception var5) {
-               Pets608.error(var6, var5);
+    static Object dialog(Player player) throws Exception {
+        Object object2;
+        Object object4;
+        ArrayList<Object> arrayList = new ArrayList<Object>();
+        for (String object42 : SKINS) {
+            boolean object7 = MiniSkin625.owned(player.getUniqueId(), object42);
+            object4 = (TextComponent)((TextComponent)((TextComponent)Component.empty().append(MiniMe620.face(object42))).append((Component)Component.space())).append(Pets608.text((String)(object42.equals("steve") ? "&bSteve" : MiniSkin625.color(object42) + MiniSkin625.name(object42))));
+            object2 = null;
+            if (object7) {
+                Class<?> clazz = Class.forName("io.papermc.paper.registry.data.dialog.action.DialogActionCallback");
+                Object object5 = ProxyGuard497.create((ClassLoader)clazz.getClassLoader(), (Class[])new Class[]{clazz}, (object, method, objectArray) -> {
+                    if (method.getName().equals("accept")) {
+                        Player player2;
+                        Object object2 = objectArray[1];
+                        if (object2 instanceof Player && (player2 = (Player)object2).getUniqueId().equals(player.getUniqueId())) {
+                            SpecialRewards576.later(() -> MiniMe620.select(player2, object42));
+                        }
+                        return null;
+                    }
+                    return switch (method.getName()) {
+                        case "hashCode" -> System.identityHashCode(object);
+                        case "equals" -> object == objectArray[0];
+                        default -> "TPoD MiniMe skin selection";
+                    };
+                });
+                Object object6 = Settings503.stat((String)"net.kyori.adventure.text.event.ClickCallback$Options", (String)"builder", (Object[])new Object[0]);
+                Settings503.call((Object)object6, (String)"uses", (Object[])new Object[]{1});
+                Settings503.call((Object)object6, (String)"lifetime", (Object[])new Object[]{Duration.ofMinutes(5L)});
+                object2 = Settings503.stat((String)"io.papermc.paper.registry.data.dialog.action.DialogAction", (String)"customClick", (Object[])new Object[]{object5, Settings503.call((Object)object6, (String)"build", (Object[])new Object[0])});
             }
-         }
-      }
-   }
+            arrayList.add(Settings503.stat((String)"io.papermc.paper.registry.data.dialog.ActionButton", (String)"create", (Object[])new Object[]{object4, Pets608.text((String)(object7 ? "&cBereits in deinem Besitz!\n&7Klicke, um diesen Skin auszuw\u00e4hlen." : "&cNicht in deinem Besitz!")), 220, object2}));
+        }
+        Iterator<String> iterator = Enum.valueOf(Class.forName("io.papermc.paper.registry.data.dialog.DialogBase$DialogAfterAction"), "CLOSE");
+        Object object7 = Settings503.stat((String)"io.papermc.paper.registry.data.dialog.DialogBase", (String)"create", (Object[])new Object[]{Pets608.text((String)"&fW\u00e4hle einen Skin aus..."), null, true, false, iterator, List.of(), List.of()});
+        Object object8 = Settings503.stat((String)"io.papermc.paper.registry.data.dialog.ActionButton", (String)"create", (Object[])new Object[]{Pets608.text((String)"&7Abbrechen"), Pets608.text((String)"&7Auswahl schlie\u00dfen."), 150, null});
+        object4 = Settings503.stat((String)"io.papermc.paper.registry.data.dialog.type.DialogType", (String)"multiAction", (Object[])new Object[]{arrayList, object8, 2});
+        object2 = object3 -> {
+            try {
+                Object object4 = Settings503.call((Object)object3, (String)"empty", (Object[])new Object[0]);
+                Settings503.call((Object)object4, (String)"base", (Object[])new Object[]{object42});
+                Settings503.call((Object)object4, (String)"type", (Object[])new Object[]{object2});
+            }
+            catch (Exception exception) {
+                throw new IllegalStateException(exception);
+            }
+        };
+        return Settings503.stat((String)"io.papermc.paper.dialog.Dialog", (String)"create", (Object[])new Object[]{object2});
+    }
 
-   @EventHandler(priority = EventPriority.HIGHEST)
-   public void drag(InventoryDragEvent var1) {
-      if (var1.getView().getTopInventory().getHolder() instanceof MiniMe620.Menu) {
-         var1.setCancelled(true);
-      }
-   }
+    static void menu(Player player) {
+        try {
+            player.closeInventory();
+            Settings503.call((Object)player, (String)"showDialog", (Object[])new Object[]{MiniMe620.dialog(player)});
+        }
+        catch (Exception exception) {
+            Pets608.error((Player)player, (Exception)exception);
+        }
+    }
 
-   static void cycle(Player var0, int var1) throws Exception {
-      String var2 = selected(var0.getUniqueId());
-      List var3 = SKINS.stream().filter(var1x -> MiniSkin625.owned(var0.getUniqueId(), var1x)).toList();
-      if (var3.size() < 2) {
-         Pets608.no(var0);
-      } else {
-         String var4 = (String)var3.get(Math.floorMod(var3.indexOf(var2) + var1, var3.size()));
-         Pets608.set(var0.getUniqueId(), "pet-settings.skins.mini_me", var4);
-         PetVisual608.clear(var0.getUniqueId());
-         PetSounds609.click(var0);
-         Pets608.details(var0, "mini_me");
-      }
-   }
+    static void select(Player player, String string) throws Exception {
+        if (!(player.isOnline() && SKINS.contains(string) && MiniSkin625.owned(player.getUniqueId(), string))) {
+            return;
+        }
+        Pets608.set((UUID)player.getUniqueId(), (String)"pet-settings.skins.mini_me", (Object)string);
+        PetVisual608.clear((UUID)player.getUniqueId());
+        PetSounds609.click((Player)player);
+    }
 
-   static void say(Player var0) {
-      UUID var1 = var0.getUniqueId();
-      String var2 = selected(var1);
-      if (Pets608.selected(var1).equals("mini_me") && PHRASES.containsKey(var2) && PetVisual608.followers.containsKey(var1)) {
-         long var3 = System.currentTimeMillis();
-         if (!nextSpeech.containsKey(var1)) {
-            nextSpeech.put(var1, var3 + 180000L + ThreadLocalRandom.current().nextInt(180000));
-         } else if (var3 >= nextSpeech.get(var1)) {
-            nextSpeech.put(var1, var3 + 180000L + ThreadLocalRandom.current().nextInt(180000));
-            List var5 = PHRASES.get(var2);
-            Component var6 = face(var2);
-            var0.sendMessage(
-               Pets608.text("&bMiniMe &8| ")
-                  .append(var6)
-                  .append(
-                     Pets608.text(" " + MiniSkin625.color(var2) + name(var1) + "&f: " + (String)var5.get(ThreadLocalRandom.current().nextInt(var5.size())))
-                  )
-            );
-         }
-      } else {
-         nextSpeech.remove(var1);
-      }
-   }
+    @EventHandler(priority=EventPriority.HIGHEST)
+    public void click(InventoryClickEvent inventoryClickEvent) {
+        InventoryHolder inventoryHolder = inventoryClickEvent.getView().getTopInventory().getHolder();
+        if (!(inventoryHolder instanceof Menu)) {
+            return;
+        }
+        Menu menu = (Menu)inventoryHolder;
+        inventoryClickEvent.setCancelled(true);
+        Object object = inventoryClickEvent.getWhoClicked();
+        if (!(object instanceof Player) || !(inventoryHolder = (Player)object).getUniqueId().equals(menu.owner) || inventoryClickEvent.getRawSlot() < 0 || inventoryClickEvent.getRawSlot() >= 27) {
+            return;
+        }
+        try {
+            if (inventoryClickEvent.getRawSlot() == 0) {
+                Pets608.details((Player)inventoryHolder, (String)"mini_me");
+                return;
+            }
+            object = menu.actions.get(inventoryClickEvent.getRawSlot());
+            if (object == null) {
+                return;
+            }
+            if (!MiniSkin625.owned(inventoryHolder.getUniqueId(), (String)object)) {
+                Pets608.no((Player)inventoryHolder);
+                return;
+            }
+            Pets608.set((UUID)inventoryHolder.getUniqueId(), (String)"pet-settings.skins.mini_me", (Object)object);
+            PetVisual608.clear((UUID)inventoryHolder.getUniqueId());
+            PetSounds609.click((Player)inventoryHolder);
+            MiniMe620.menu((Player)inventoryHolder);
+        }
+        catch (Exception exception) {
+            Pets608.error((Player)inventoryHolder, (Exception)exception);
+        }
+    }
 
-   static void install() throws Exception {
-      MiniSkin625.install(Pets608.plugin);
-      Bukkit.getPluginManager().registerEvents(new MiniMe620(), Pets608.plugin);
-   }
+    @EventHandler(priority=EventPriority.HIGHEST)
+    public void drag(InventoryDragEvent inventoryDragEvent) {
+        if (inventoryDragEvent.getView().getTopInventory().getHolder() instanceof Menu) {
+            inventoryDragEvent.setCancelled(true);
+        }
+    }
 
-   static class Menu implements InventoryHolder {
-      Inventory inv;
-      UUID owner;
-      Map<Integer, String> actions = new HashMap<>();
+    static void cycle(Player player, int n) throws Exception {
+        String string2 = MiniMe620.selected(player.getUniqueId());
+        List<String> list = SKINS.stream().filter(string -> MiniSkin625.owned(player.getUniqueId(), string)).toList();
+        if (list.size() < 2) {
+            Pets608.no((Player)player);
+            return;
+        }
+        String string3 = list.get(Math.floorMod(list.indexOf(string2) + n, list.size()));
+        Pets608.set((UUID)player.getUniqueId(), (String)"pet-settings.skins.mini_me", (Object)string3);
+        PetVisual608.clear((UUID)player.getUniqueId());
+        PetSounds609.click((Player)player);
+        Pets608.details((Player)player, (String)"mini_me");
+    }
 
-      public Inventory getInventory() {
-         return this.inv;
-      }
-   }
+    static void say(Player player) {
+        UUID uUID = player.getUniqueId();
+        String string = MiniMe620.selected(uUID);
+        if (!(Pets608.selected((UUID)uUID).equals("mini_me") && PHRASES.containsKey(string) && PetVisual608.followers.containsKey(uUID))) {
+            nextSpeech.remove(uUID);
+            return;
+        }
+        long l = System.currentTimeMillis();
+        if (!nextSpeech.containsKey(uUID)) {
+            nextSpeech.put(uUID, l + 180000L + (long)ThreadLocalRandom.current().nextInt(180000));
+            return;
+        }
+        if (l < nextSpeech.get(uUID)) {
+            return;
+        }
+        nextSpeech.put(uUID, l + 180000L + (long)ThreadLocalRandom.current().nextInt(180000));
+        List<String> list = PHRASES.get(string);
+        Component component = MiniMe620.face(string);
+        player.sendMessage(Pets608.text((String)"&bMiniMe &8| ").append(component).append(Pets608.text((String)(" " + MiniSkin625.color(string) + MiniMe620.name(uUID) + "&f: " + list.get(ThreadLocalRandom.current().nextInt(list.size()))))));
+    }
+
+    static void install() throws Exception {
+        MiniSkin625.install(Pets608.plugin);
+        Bukkit.getPluginManager().registerEvents((Listener)new MiniMe620(), (Plugin)Pets608.plugin);
+    }
+
+    static class Menu
+    implements InventoryHolder {
+        Inventory inv;
+        UUID owner;
+        Map<Integer, String> actions = new HashMap<Integer, String>();
+
+        Menu() {
+        }
+
+        public Inventory getInventory() {
+            return this.inv;
+        }
+    }
 }
+

@@ -1,5 +1,9 @@
 package de.maxzwo.tpodcore;
 
+import de.maxzwo.tpodcore.ModerationRules511.Reason;
+import de.maxzwo.tpodcore.ModerationStore511.Notice;
+import de.maxzwo.tpodcore.ModerationStore511.Penalty;
+import de.maxzwo.tpodcore.ModerationStore511.Report;
 import java.io.File;
 import java.time.Duration;
 import java.util.ArrayList;
@@ -68,10 +72,10 @@ public final class Moderation511 {
    static boolean staff(Object var0, int var1) {
       if (rank(var0) >= var1) {
          return true;
+      } else {
+         msg(var0, "&cDu benötigst mindestens " + RankRules485.arrow(var1) + RankCommands.display((String)PlayerSystems479.RANKS.get(var1)) + "&c.");
+         return false;
       }
-
-      msg(var0, "&cDu benötigst mindestens " + RankRules485.arrow(var1) + RankCommands.display(PlayerSystems479.RANKS.get(var1)) + "&c.");
-      return false;
    }
 
    static Object action(Object var0, int var1, Moderation511.Action var2) throws Exception {
@@ -79,28 +83,26 @@ public final class Moderation511 {
       Object var4 = PlayerSystems479.proxy("io.papermc.paper.registry.data.dialog.action.DialogActionCallback", (var4x, var5x, var6) -> {
          if (!var5x.getName().equals("accept")) {
             return PlayerSystems479.objectMethod(var4x, var5x, var6);
-         }
+         } else if (!var3.equals(id(var6[1]))) {
+            return null;
+         } else {
+            Object var7 = var6[0];
+            PlayerSystems479.later(() -> {
+               try {
+                  if (!Boolean.TRUE.equals(call(var0, "isOnline")) || !staff(var0, var1)) {
+                     return;
+                  }
 
-         if (!var3.equals(id(var6[1]))) {
+                  var2.run(var7);
+               } catch (IllegalArgumentException | IllegalStateException var5xx) {
+                  msg(var0, "&c" + var5xx.getMessage());
+               } catch (Exception var6x) {
+                  PlayerSystems479.error(var6x);
+                  msg(var0, "&cDie Aktion konnte nicht gespeichert werden. Bitte versuche es erneut.");
+               }
+            });
             return null;
          }
-
-         Object var7 = var6[0];
-         PlayerSystems479.later(() -> {
-            try {
-               if (!Boolean.TRUE.equals(call(var0, "isOnline")) || !staff(var0, var1)) {
-                  return;
-               }
-
-               var2.run(var7);
-            } catch (IllegalStateException | IllegalArgumentException var5xx) {
-               msg(var0, "&c" + var5xx.getMessage());
-            } catch (Exception var6x) {
-               PlayerSystems479.error(var6x);
-               msg(var0, "&cDie Aktion konnte nicht gespeichert werden. Bitte versuche es erneut.");
-            }
-         });
-         return null;
       });
       Object var5 = stat("net.kyori.adventure.text.event.ClickCallback$Options", "builder");
       call(var5, "uses", 1);
@@ -149,89 +151,47 @@ public final class Moderation511 {
       return Dialogs501.button("Schließen", 180, null);
    }
 
-   static String world(Object param0) throws Exception {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.ClassCastException: class org.jetbrains.java.decompiler.modules.decompiler.exps.AssignmentExprent cannot be cast to class org.jetbrains.java.decompiler.modules.decompiler.exps.VarExprent (org.jetbrains.java.decompiler.modules.decompiler.exps.AssignmentExprent and org.jetbrains.java.decompiler.modules.decompiler.exps.VarExprent are in unnamed module of loader 'app')
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.findSyntheticDupVar(SwitchHelper.java:430)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper$StringSwitch.isValid(SwitchHelper.java:929)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper$Merged.match(SwitchHelper.java:1111)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper$StringSwitch.match(SwitchHelper.java:901)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.trySimplifyStringSwitch(SwitchHelper.java:221)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplify(SwitchHelper.java:210)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplifySwitches(SwitchHelper.java:30)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplifySwitches(SwitchHelper.java:34)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplifySwitches(SwitchHelper.java:34)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:410)
-      //
-      // Bytecode:
-      // 00: aload 0
-      // 01: ldc_w "getWorld"
-      // 04: bipush 0
-      // 05: anewarray 4
-      // 08: invokestatic de/maxzwo/tpodcore/Moderation511.call (Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-      // 0b: ldc "getName"
-      // 0d: bipush 0
-      // 0e: anewarray 4
-      // 11: invokestatic de/maxzwo/tpodcore/Moderation511.call (Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-      // 14: invokestatic java/lang/String.valueOf (Ljava/lang/Object;)Ljava/lang/String;
-      // 17: astore 1
-      // 18: aload 1
-      // 19: getstatic java/util/Locale.ROOT Ljava/util/Locale;
-      // 1c: invokevirtual java/lang/String.toLowerCase (Ljava/util/Locale;)Ljava/lang/String;
-      // 1f: dup
-      // 20: astore 2
-      // 21: invokevirtual java/lang/String.hashCode ()I
-      // 24: lookupswitch 195 7 -625860390 68 111402 81 3234110 94 94445633 107 103144406 120 583756808 133 2022478315 146
-      // 68: aload 2
-      // 69: ldc_w "farmwelt_the_end"
-      // 6c: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 6f: ifne e1
-      // 72: goto e7
-      // 75: aload 2
-      // 76: ldc_w "pvp"
-      // 79: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 7c: ifne d5
-      // 7f: goto e7
-      // 82: aload 2
-      // 83: ldc_w "ikea"
-      // 86: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 89: ifne c3
-      // 8c: goto e7
-      // 8f: aload 2
-      // 90: ldc_w "cbbig"
-      // 93: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 96: ifne cf
-      // 99: goto e7
-      // 9c: aload 2
-      // 9d: ldc_w "lobby"
-      // a0: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // a3: ifne c3
-      // a6: goto e7
-      // a9: aload 2
-      // aa: ldc_w "cbsmall"
-      // ad: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // b0: ifne c9
-      // b3: goto e7
-      // b6: aload 2
-      // b7: ldc_w "farmwelt_nether"
-      // ba: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // bd: ifne db
-      // c0: goto e7
-      // c3: ldc_w "Spawn"
-      // c6: goto e8
-      // c9: ldc_w "Plot Aqua Klein"
-      // cc: goto e8
-      // cf: ldc_w "Plot Aqua Groß"
-      // d2: goto e8
-      // d5: ldc_w "PVP"
-      // d8: goto e8
-      // db: ldc_w "Nether"
-      // de: goto e8
-      // e1: ldc_w "Ende"
-      // e4: goto e8
-      // e7: aload 1
-      // e8: areturn
+   static String world(Object var0) throws Exception {
+      String var1 = String.valueOf(call(call(var0, "getWorld"), "getName"));
+      String var2;
+      switch ((var2 = var1.toLowerCase(Locale.ROOT)).hashCode()) {
+         case -625860390:
+            if (var2.equals("farmwelt_the_end")) {
+               return "Ende";
+            }
+            break;
+         case 111402:
+            if (var2.equals("pvp")) {
+               return "PVP";
+            }
+            break;
+         case 3234110:
+            if (var2.equals("ikea")) {
+               return "Spawn";
+            }
+            break;
+         case 94445633:
+            if (var2.equals("cbbig")) {
+               return "Plot Aqua Groß";
+            }
+            break;
+         case 103144406:
+            if (var2.equals("lobby")) {
+               return "Spawn";
+            }
+            break;
+         case 583756808:
+            if (var2.equals("cbsmall")) {
+               return "Plot Aqua Klein";
+            }
+            break;
+         case 2022478315:
+            if (var2.equals("farmwelt_nether")) {
+               return "Nether";
+            }
+      }
+
+      return var1;
    }
 
    static Object known(Object var0, String var1) throws Exception {
@@ -259,11 +219,9 @@ public final class Moderation511 {
 
    static String reasons(String var0) {
       ArrayList var1 = new ArrayList();
-      String[] var5;
-      int var4 = (var5 = var0.split(",")).length;
 
-      for (int var3 = 0; var3 < var4; var3++) {
-         String var2 = var5[var3];
+      String[] var5;
+      for (String var2 : var5 = var0.split(",")) {
          int var6 = IDS.indexOf(var2);
          if (var6 >= 0) {
             var1.add(LABELS.get(var6));
@@ -276,10 +234,10 @@ public final class Moderation511 {
    static String clean(String var0, int var1) {
       if (var0 == null) {
          return "";
+      } else {
+         String var2 = var0.replaceAll("(?i)[&§](?:#[0-9a-f]{6}|[0-9a-z])", "").replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
+         return var2.length() > var1 ? var2.substring(0, var1) : var2;
       }
-
-      String var2 = var0.replaceAll("(?i)[&§](?:#[0-9a-f]{6}|[0-9a-z])", "").replaceAll("[\\p{Cc}\\p{Cf}]", " ").trim();
-      return var2.length() > var1 ? var2.substring(0, var1) : var2;
    }
 
    static List<String> reportTab(Object var0, String[] var1) throws Exception {
@@ -420,7 +378,7 @@ public final class Moderation511 {
 
          PlayerSystems479.event("org.bukkit.event.player.AsyncPlayerPreLoginEvent", var0x -> {
             try {
-               ModerationStore511.Penalty var1x = store.active((UUID)call(var0x, "getUniqueId"), "BAN");
+               Penalty var1x = store.active((UUID)call(var0x, "getUniqueId"), "BAN");
                if (var1x != null) {
                   Enum var2 = Enum.valueOf((Class<Enum>)Class.forName("org.bukkit.event.player.AsyncPlayerPreLoginEvent$Result"), "KICK_BANNED");
                   call(var0x, "disallow", var2, component(ModerationRules511.screen(var1x)));
@@ -434,7 +392,7 @@ public final class Moderation511 {
                Object var1x = call(var0x, "getPlayer");
                PlayerSystems479.later(() -> {
                   try {
-                     ModerationStore511.Penalty var1xx = store.active(id(var1x), "BAN");
+                     Penalty var1xx = store.active(id(var1x), "BAN");
                      if (var1xx != null) {
                         kick(var1x, var1xx);
                      } else {
@@ -459,7 +417,7 @@ public final class Moderation511 {
          });
 
          for (Object var7 : (Collection)stat("org.bukkit.Bukkit", "getOnlinePlayers")) {
-            ModerationStore511.Penalty var4 = store.active(id(var7), "BAN");
+            Penalty var4 = store.active(id(var7), "BAN");
             if (var4 != null) {
                kick(var7, var4);
             } else {
@@ -579,7 +537,7 @@ public final class Moderation511 {
          choose(var0, id(var3), name(var3), var1.equals("ban") ? "BAN" : (var1.equals("mute") ? "MUTE" : "WARN"), 0L);
       } catch (NumberFormatException var6) {
          msg(var0, "&cBitte gib eine gültige Report-Nummer an.");
-      } catch (IllegalStateException | IllegalArgumentException var7) {
+      } catch (IllegalArgumentException | IllegalStateException var7) {
          msg(var0, "&c" + var7.getMessage());
       } catch (Exception var8) {
          PlayerSystems479.error(var8);
@@ -690,7 +648,7 @@ public final class Moderation511 {
       );
    }
 
-   static void announce(ModerationStore511.Report var0) throws Exception {
+   static void announce(Report var0) throws Exception {
       Moderation542.announce(var0);
    }
 
@@ -707,7 +665,7 @@ public final class Moderation511 {
          var5.add(body("&7Meldungen von &ealt nach neu &8• &7Insgesamt: &e" + var3.size() + "\n&7Klicke auf eine Meldung, um sie zu öffnen."));
 
          for (int var6 = var1 * 8; var6 < Math.min(var3.size(), var1 * 8 + 8); var6++) {
-            ModerationStore511.Report var7 = (ModerationStore511.Report)var3.get(var6);
+            Report var7 = (Report)var3.get(var6);
             String var8 = var7.state().equals("OPEN")
                ? "&eOffen"
                : (var7.state().equals("CLAIMED") ? "&6In Bearbeitung: " + var7.ownerName() : "&7Abgeschlossen");
@@ -750,7 +708,7 @@ public final class Moderation511 {
 
    static void detail(Object var0, long var1, int var3, boolean var4) throws Exception {
       if (staff(var0, 7)) {
-         ModerationStore511.Report var5 = store.getReport(var1);
+         Report var5 = store.getReport(var1);
          if (var5 == null) {
             msg(var0, "&cDieser Report existiert nicht mehr.");
          } else {
@@ -784,7 +742,7 @@ public final class Moderation511 {
                   boolean var10 = var5.owner() != null && online(var5.owner()) == null;
                   if (var5.owner() == null || var10 || rank(var0) >= 13) {
                      var8.add(button(var0, var5.owner() == null ? "&aJetzt bearbeiten" : "&eBearbeitung übernehmen", 7, var4x -> {
-                        ModerationStore511.Report var5x = store.getReport(var1);
+                        Report var5x = store.getReport(var1);
                         boolean var6x = var5x != null && var5x.owner() != null && (online(var5x.owner()) == null || rank(var0) >= 13);
                         store.claim(var1, id(var0), name(var0), var6x);
                         detail(var0, var1, var3);
@@ -821,7 +779,7 @@ public final class Moderation511 {
       );
    }
 
-   static void punishmentTypes(Object var0, ModerationStore511.Report var1, int var2) throws Exception {
+   static void punishmentTypes(Object var0, Report var1, int var2) throws Exception {
       if (staff(var0, 8)) {
          dialog(
             var0,
@@ -842,7 +800,7 @@ public final class Moderation511 {
       if (staff(var0, 8)) {
          ArrayList var6 = new ArrayList();
 
-         for (ModerationRules511.Reason var7 : ModerationRules511.reasons.values()) {
+         for (Reason var7 : ModerationRules511.reasons.values()) {
             if (var7.type().equals(var3)) {
                var6.add(button(var0, "&f" + ModerationRules511.label(var7.id()), 8, var6x -> confirm(var0, var1, var2, var7.id(), var4)));
             }
@@ -860,7 +818,7 @@ public final class Moderation511 {
    }
 
    static void confirm(Object var0, UUID var1, String var2, String var3, long var4) throws Exception {
-      ModerationRules511.Reason var6 = ModerationRules511.reasons.get(var3);
+      Reason var6 = (Reason)ModerationRules511.reasons.get(var3);
       long var7 = store.previous(var1, var6.type(), var3);
       long var9 = ModerationRules511.duration(var3, var7);
       dialog(
@@ -920,7 +878,7 @@ public final class Moderation511 {
                                  + "&7.\n\n &8» &aDanke für die Meldung! "
                                  + ChatSmileysSystem170.replaceSmileys(":)")
                                  + "\n";
-                              ModerationStore511.Penalty var17 = store.punish(var1, var2, var6.type(), var3, id(var0), name(var0), var9, var4, var16, var15);
+                              Penalty var17 = store.punish(var1, var2, var6.type(), var3, id(var0), name(var0), var9, var4, var16, var15);
                               Object var18 = online(var1);
                               if (var18 != null) {
                                  if (var6.type().equals("BAN")) {
@@ -931,7 +889,7 @@ public final class Moderation511 {
                               }
 
                               if (var4 > 0L) {
-                                 ModerationStore511.Report var19 = store.getReport(var4);
+                                 Report var19 = store.getReport(var4);
                                  Object var20 = online(var19.reporter());
                                  if (var20 != null) {
                                     deliver(var20);
@@ -951,7 +909,7 @@ public final class Moderation511 {
    }
 
    static void revoke(Object var0, Object var1, String var2) throws Exception {
-      ModerationStore511.Penalty var3 = store.active(id(var1), var2);
+      Penalty var3 = store.active(id(var1), var2);
       if (var3 == null) {
          msg(var0, "&cFür diesen Spieler besteht keine aktive " + (var2.equals("BAN") ? "Sperre" : "Chatsperre") + ".");
       } else {
@@ -971,7 +929,7 @@ public final class Moderation511 {
             List.of(),
             List.of(button(var0, "&aAufheben", 8, var4 -> {
                if (canPunish(var0, var1)) {
-                  ModerationStore511.Penalty var5 = store.active(id(var1), var2);
+                  Penalty var5 = store.active(id(var1), var2);
                   if (var5 != null && var5.id() == var3.id()) {
                      store.revoke(id(var1), var2, id(var0), name(var0));
                      muteNotice.remove(id(var1));
@@ -990,11 +948,11 @@ public final class Moderation511 {
       }
    }
 
-   static String penaltyType(ModerationStore511.Penalty var0) {
+   static String penaltyType(Penalty var0) {
       return var0.type().equals("BAN") ? "Netzwerksperre" : (var0.type().equals("MUTE") ? "Chatsperre" : "Ermahnung");
    }
 
-   static String penaltyStatus(ModerationStore511.Penalty var0) {
+   static String penaltyStatus(Penalty var0) {
       return var0.revoked()
          ? "&aAufgehoben durch " + var0.revokeBy()
          : (var0.type().equals("WARN") ? "&eErmahnt" : (var0.active(System.currentTimeMillis()) ? "&cAktiv" : "&7Abgelaufen"));
@@ -1008,20 +966,20 @@ public final class Moderation511 {
       Moderation542.entry(var0, var1, var2, var3, var5);
    }
 
-   static void deleteEntry(Object var0, UUID var1, String var2, ModerationStore511.Penalty var3, int var4) throws Exception {
+   static void deleteEntry(Object var0, UUID var1, String var2, Penalty var3, int var4) throws Exception {
       Moderation542.deleteEntry(var0, var1, var2, var3, var4);
    }
 
-   static String remaining(ModerationStore511.Penalty var0) {
+   static String remaining(Penalty var0) {
       if (var0.expires() == 0L) {
          return "Permanent";
+      } else {
+         long var1 = Math.max(0L, (var0.expires() - System.currentTimeMillis() + 999L) / 1000L);
+         return var1 == 0L ? "Abgelaufen" : Feed505.format(var1);
       }
-
-      long var1 = Math.max(0L, (var0.expires() - System.currentTimeMillis() + 999L) / 1000L);
-      return var1 == 0L ? "Abgelaufen" : Feed505.format(var1);
    }
 
-   static void showPenalty(Object var0, ModerationStore511.Penalty var1) throws Exception {
+   static void showPenalty(Object var0, Penalty var1) throws Exception {
       boolean var2 = var1.type().equals("WARN");
       call(
          var0,
@@ -1035,7 +993,7 @@ public final class Moderation511 {
       WarningAdvice621.extra(var0, var1);
    }
 
-   static void kick(Object var0, ModerationStore511.Penalty var1) throws Exception {
+   static void kick(Object var0, Penalty var1) throws Exception {
       try {
          call(var0, "kick", component(ModerationRules511.screen(var1)));
       } catch (NoSuchMethodException var2) {
@@ -1045,7 +1003,7 @@ public final class Moderation511 {
 
    static void deliver(Object var0) throws Exception {
       if (Boolean.TRUE.equals(call(var0, "isOnline"))) {
-         for (ModerationStore511.Notice var1 : store.notices(id(var0))) {
+         for (Notice var1 : store.notices(id(var0))) {
             msg(var0, var1.text());
             store.delivered(var1.id());
          }
@@ -1055,35 +1013,35 @@ public final class Moderation511 {
    public static boolean canChat(Object var0) {
       if (store == null) {
          return true;
-      }
+      } else {
+         try {
+            if (!Class.forName("org.bukkit.entity.Player").isInstance(var0)) {
+               return true;
+            } else {
+               UUID var1 = id(var0);
+               Penalty var2 = store.active(var1, "MUTE");
+               if (var2 == null) {
+                  return true;
+               } else {
+                  long var3 = System.currentTimeMillis();
+                  Long var5 = muteNotice.put(var1, var3);
+                  if (var5 == null || var3 - var5 > 1500L) {
+                     PlayerSystems479.later(() -> {
+                        try {
+                           showPenalty(var0, var2);
+                        } catch (Exception var3x) {
+                           PlayerSystems479.error(var3x);
+                        }
+                     });
+                  }
 
-      try {
-         if (!Class.forName("org.bukkit.entity.Player").isInstance(var0)) {
-            return true;
-         }
-
-         UUID var1 = id(var0);
-         ModerationStore511.Penalty var2 = store.active(var1, "MUTE");
-         if (var2 == null) {
-            return true;
-         }
-
-         long var3 = System.currentTimeMillis();
-         Long var5 = muteNotice.put(var1, var3);
-         if (var5 == null || var3 - var5 > 1500L) {
-            PlayerSystems479.later(() -> {
-               try {
-                  showPenalty(var0, var2);
-               } catch (Exception var3x) {
-                  PlayerSystems479.error(var3x);
+                  return false;
                }
-            });
+            }
+         } catch (Exception var6) {
+            PlayerSystems479.error(var6);
+            return false;
          }
-
-         return false;
-      } catch (Exception var6) {
-         PlayerSystems479.error(var6);
-         return false;
       }
    }
 

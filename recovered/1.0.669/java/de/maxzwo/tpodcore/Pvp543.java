@@ -72,75 +72,32 @@ public final class Pvp543 {
       return new DecimalFormat("#,##0", DecimalFormatSymbols.getInstance(Locale.GERMANY)).format(var0);
    }
 
-   public static String value(UUID param0, String param1) {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.ClassCastException: class org.jetbrains.java.decompiler.modules.decompiler.exps.AssignmentExprent cannot be cast to class org.jetbrains.java.decompiler.modules.decompiler.exps.VarExprent (org.jetbrains.java.decompiler.modules.decompiler.exps.AssignmentExprent and org.jetbrains.java.decompiler.modules.decompiler.exps.VarExprent are in unnamed module of loader 'app')
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.findSyntheticDupVar(SwitchHelper.java:430)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper$StringSwitch.isValid(SwitchHelper.java:929)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper$Merged.match(SwitchHelper.java:1111)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper$StringSwitch.match(SwitchHelper.java:901)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.trySimplifyStringSwitch(SwitchHelper.java:221)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplify(SwitchHelper.java:210)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplifySwitches(SwitchHelper.java:30)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplifySwitches(SwitchHelper.java:34)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplifySwitches(SwitchHelper.java:34)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:410)
-      //
-      // Bytecode:
-      // 00: getstatic de/maxzwo/tpodcore/Pvp543.data Ljava/util/Map;
-      // 03: aload 0
-      // 04: new de/maxzwo/tpodcore/Pvp543$Stats
-      // 07: dup
-      // 08: lconst_0
-      // 09: lconst_0
-      // 0a: invokespecial de/maxzwo/tpodcore/Pvp543$Stats.<init> (JJ)V
-      // 0d: invokeinterface java/util/Map.getOrDefault (Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; 3
-      // 12: checkcast de/maxzwo/tpodcore/Pvp543$Stats
-      // 15: astore 2
-      // 16: aload 1
-      // 17: getstatic java/util/Locale.ROOT Ljava/util/Locale;
-      // 1a: invokevirtual java/lang/String.toLowerCase (Ljava/util/Locale;)Ljava/lang/String;
-      // 1d: dup
-      // 1e: astore 3
-      // 1f: invokevirtual java/lang/String.hashCode ()I
-      // 22: lookupswitch 124 4 -1935229056 42 -1724721103 54 -976095602 66 -66976972 78
-      // 4c: aload 3
-      // 4d: ldc "pvp_kills"
-      // 4f: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 52: ifne 7c
-      // 55: goto 9e
-      // 58: aload 3
-      // 59: ldc "pvp_tode"
-      // 5b: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 5e: ifne 86
-      // 61: goto 9e
-      // 64: aload 3
-      // 65: ldc "pvp_kd"
-      // 67: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 6a: ifne 90
-      // 6d: goto 9e
-      // 70: aload 3
-      // 71: ldc "pvp_deaths"
-      // 73: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 76: ifne 86
-      // 79: goto 9e
-      // 7c: aload 2
-      // 7d: getfield de/maxzwo/tpodcore/Pvp543$Stats.kills J
-      // 80: invokestatic de/maxzwo/tpodcore/Pvp543.count (J)Ljava/lang/String;
-      // 83: goto 9f
-      // 86: aload 2
-      // 87: getfield de/maxzwo/tpodcore/Pvp543$Stats.deaths J
-      // 8a: invokestatic de/maxzwo/tpodcore/Pvp543.count (J)Ljava/lang/String;
-      // 8d: goto 9f
-      // 90: aload 2
-      // 91: getfield de/maxzwo/tpodcore/Pvp543$Stats.kills J
-      // 94: aload 2
-      // 95: getfield de/maxzwo/tpodcore/Pvp543$Stats.deaths J
-      // 98: invokestatic de/maxzwo/tpodcore/Pvp543.kd (JJ)Ljava/lang/String;
-      // 9b: goto 9f
-      // 9e: aconst_null
-      // 9f: areturn
+   public static String value(UUID var0, String var1) {
+      Pvp543.Stats var2 = data.getOrDefault(var0, new Pvp543.Stats(0L, 0L));
+      String var3;
+      switch ((var3 = var1.toLowerCase(Locale.ROOT)).hashCode()) {
+         case -1935229056:
+            if (var3.equals("pvp_kills")) {
+               return count(var2.kills);
+            }
+            break;
+         case -1724721103:
+            if (var3.equals("pvp_tode")) {
+               return count(var2.deaths);
+            }
+            break;
+         case -976095602:
+            if (var3.equals("pvp_kd")) {
+               return kd(var2.kills, var2.deaths);
+            }
+            break;
+         case -66976972:
+            if (var3.equals("pvp_deaths")) {
+               return count(var2.deaths);
+            }
+      }
+
+      return null;
    }
 
    static String line(Object var0, String var1) {

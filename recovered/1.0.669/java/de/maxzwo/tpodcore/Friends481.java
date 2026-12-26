@@ -404,10 +404,9 @@ public final class Friends481 {
             return true;
          }
 
-         String var8 = var3;
          switch (var3.hashCode()) {
             case -1423461112:
-               if (var8.equals("accept")) {
+               if (var3.equals("accept")) {
                   if (!data.containsKey(request(var5, var2))) {
                      msg(var0, "&cVon diesem Spieler liegt keine Freundschaftsanfrage vor.");
                      return true;
@@ -428,7 +427,7 @@ public final class Friends481 {
                }
                break;
             case -934610812:
-               if (var8.equals("remove")) {
+               if (var3.equals("remove")) {
                   if (!areFriends(var2, var5)) {
                      msg(var0, "&cIhr seid nicht befreundet.");
                      return true;
@@ -439,7 +438,7 @@ public final class Friends481 {
                }
                break;
             case -934343034:
-               if (var8.equals("revoke")) {
+               if (var3.equals("revoke")) {
                   if (!data.containsKey(request(var2, var5))) {
                      msg(var0, "&cDu hast diesem Spieler keine offene Anfrage gesendet.");
                      return true;
@@ -451,7 +450,7 @@ public final class Friends481 {
                }
                break;
             case 96417:
-               if (var8.equals("add")) {
+               if (var3.equals("add")) {
                   if (!Settings503.friendRequest(var0, var4)) {
                      return true;
                   }
@@ -487,7 +486,7 @@ public final class Friends481 {
                }
                break;
             case 3079692:
-               if (var8.equals("deny")) {
+               if (var3.equals("deny")) {
                   if (!data.containsKey(request(var5, var2))) {
                      msg(var0, "&cVon diesem Spieler liegt keine Freundschaftsanfrage vor.");
                      return true;
@@ -583,97 +582,55 @@ public final class Friends481 {
 
       if (var1 == 0L) {
          return "-/-";
+      } else {
+         ZonedDateTime var5 = Instant.ofEpochMilli(var1).atZone(ZoneId.of("Europe/Berlin"));
+         return var5.toLocalDate().equals(LocalDate.now(ZoneId.of("Europe/Berlin")))
+            ? "Heute, " + var5.format(DateTimeFormatter.ofPattern("HH:mm 'Uhr'"))
+            : date(var1);
       }
-
-      ZonedDateTime var5 = Instant.ofEpochMilli(var1).atZone(ZoneId.of("Europe/Berlin"));
-      return var5.toLocalDate().equals(LocalDate.now(ZoneId.of("Europe/Berlin")))
-         ? "Heute, " + var5.format(DateTimeFormatter.ofPattern("HH:mm 'Uhr'"))
-         : date(var1);
    }
 
-   private static String world(Object param0) throws Exception {
-      // $VF: Couldn't be decompiled
-      // Please report this to the Vineflower issue tracker, at https://github.com/Vineflower/vineflower/issues with a copy of the class file (if you have the rights to distribute it!)
-      // java.lang.ClassCastException: class org.jetbrains.java.decompiler.modules.decompiler.exps.AssignmentExprent cannot be cast to class org.jetbrains.java.decompiler.modules.decompiler.exps.VarExprent (org.jetbrains.java.decompiler.modules.decompiler.exps.AssignmentExprent and org.jetbrains.java.decompiler.modules.decompiler.exps.VarExprent are in unnamed module of loader 'app')
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.findSyntheticDupVar(SwitchHelper.java:430)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper$StringSwitch.isValid(SwitchHelper.java:929)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper$Merged.match(SwitchHelper.java:1111)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper$StringSwitch.match(SwitchHelper.java:901)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.trySimplifyStringSwitch(SwitchHelper.java:221)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplify(SwitchHelper.java:210)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplifySwitches(SwitchHelper.java:30)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplifySwitches(SwitchHelper.java:34)
-      //   at org.jetbrains.java.decompiler.modules.decompiler.SwitchHelper.simplifySwitches(SwitchHelper.java:34)
-      //   at org.jetbrains.java.decompiler.main.rels.MethodProcessor.codeToJava(MethodProcessor.java:410)
-      //
-      // Bytecode:
-      // 00: aload 0
-      // 01: ldc_w "getWorld"
-      // 04: bipush 0
-      // 05: anewarray 4
-      // 08: invokestatic de/maxzwo/tpodcore/Friends481.call (Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-      // 0b: ldc_w "getName"
-      // 0e: bipush 0
-      // 0f: anewarray 4
-      // 12: invokestatic de/maxzwo/tpodcore/Friends481.call (Ljava/lang/Object;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/Object;
-      // 15: invokestatic java/lang/String.valueOf (Ljava/lang/Object;)Ljava/lang/String;
-      // 18: astore 1
-      // 19: aload 1
-      // 1a: getstatic java/util/Locale.ROOT Ljava/util/Locale;
-      // 1d: invokevirtual java/lang/String.toLowerCase (Ljava/util/Locale;)Ljava/lang/String;
-      // 20: dup
-      // 21: astore 2
-      // 22: invokevirtual java/lang/String.hashCode ()I
-      // 25: lookupswitch 194 7 -625860390 67 111402 80 3234110 93 94445633 106 103144406 119 583756808 132 2022478315 145
-      // 68: aload 2
-      // 69: ldc_w "farmwelt_the_end"
-      // 6c: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 6f: ifne e1
-      // 72: goto e7
-      // 75: aload 2
-      // 76: ldc_w "pvp"
-      // 79: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 7c: ifne d5
-      // 7f: goto e7
-      // 82: aload 2
-      // 83: ldc_w "ikea"
-      // 86: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 89: ifne c3
-      // 8c: goto e7
-      // 8f: aload 2
-      // 90: ldc_w "cbbig"
-      // 93: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // 96: ifne cf
-      // 99: goto e7
-      // 9c: aload 2
-      // 9d: ldc_w "lobby"
-      // a0: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // a3: ifne c3
-      // a6: goto e7
-      // a9: aload 2
-      // aa: ldc_w "cbsmall"
-      // ad: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // b0: ifne c9
-      // b3: goto e7
-      // b6: aload 2
-      // b7: ldc_w "farmwelt_nether"
-      // ba: invokevirtual java/lang/String.equals (Ljava/lang/Object;)Z
-      // bd: ifne db
-      // c0: goto e7
-      // c3: ldc_w "Spawn"
-      // c6: goto e8
-      // c9: ldc_w "Plot Aqua Klein"
-      // cc: goto e8
-      // cf: ldc_w "Plot Aqua Groß"
-      // d2: goto e8
-      // d5: ldc_w "PVP"
-      // d8: goto e8
-      // db: ldc_w "Nether"
-      // de: goto e8
-      // e1: ldc_w "Ende"
-      // e4: goto e8
-      // e7: aload 1
-      // e8: areturn
+   private static String world(Object var0) throws Exception {
+      String var1 = String.valueOf(call(call(var0, "getWorld"), "getName"));
+      String var2;
+      switch ((var2 = var1.toLowerCase(Locale.ROOT)).hashCode()) {
+         case -625860390:
+            if (var2.equals("farmwelt_the_end")) {
+               return "Ende";
+            }
+            break;
+         case 111402:
+            if (var2.equals("pvp")) {
+               return "PVP";
+            }
+            break;
+         case 3234110:
+            if (var2.equals("ikea")) {
+               return "Spawn";
+            }
+            break;
+         case 94445633:
+            if (var2.equals("cbbig")) {
+               return "Plot Aqua Groß";
+            }
+            break;
+         case 103144406:
+            if (var2.equals("lobby")) {
+               return "Spawn";
+            }
+            break;
+         case 583756808:
+            if (var2.equals("cbsmall")) {
+               return "Plot Aqua Klein";
+            }
+            break;
+         case 2022478315:
+            if (var2.equals("farmwelt_nether")) {
+               return "Nether";
+            }
+      }
+
+      return var1;
    }
 
    private static Object item(String var0, String var1, List<String> var2, Object var3) throws Exception {
@@ -785,7 +742,7 @@ public final class Friends481 {
       var3.add(" &8• &7&oBefreundet seit:");
       var3.add("  &8▸ &e" + date(Long.parseLong(data.getProperty(edge(id(var0), var1), "0"))));
       Object var4 = var2;
-      if (var4 == null && Settings503.on(var0, "offline-skin")) {
+      if (var2 == null && Settings503.on(var0, "offline-skin")) {
          var4 = stat("org.bukkit.Bukkit", "getOfflinePlayer", var1);
       }
 
