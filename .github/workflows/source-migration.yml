@@ -24,7 +24,7 @@ jobs:
           set -eu
           cat build-base/part0[0-3] >/tmp/base.jar
           mkdir -p /tmp/asm src/legacy/java
-          for a in asm asm-util asm-tree asm-analysis;do curl -fsSL --retry 2 https://repo.maven.apache.org/maven2/org/ow2/asm/$a/9.9.1/$a-9.9.1.jar -o /tmp/asm/$a.jar;done
+          for a in asm asm-util asm-tree asm-analysis;do for repo in https://maven-central.storage-download.googleapis.com/maven2 https://repo.maven.apache.org/maven2 https://repo1.maven.org/maven2; do curl -fsSL $repo/org/ow2/asm/$a/9.9.1/$a-9.9.1.jar -o /tmp/asm/$a.jar && break; done; test -s /tmp/asm/$a.jar;done
           cat >/tmp/Export.java <<'END'
           import java.nio.file.*;
           import java.io.*;
