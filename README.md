@@ -1,5 +1,7 @@
 # TPoD-Core
 
+[Absprachen und Updateablauf für neue Chats und Entwickler](AGENTS.md)
+
 Hauptserver-Plugin von MaxZwo mit integrierten Discord-Funktionen. Das SMP-Plugin wird separat gepflegt.
 
 [Releases](https://github.com/MaxZwo/TPoD-Core/releases) · [GitHub Actions](https://github.com/MaxZwo/TPoD-Core/actions) · [Änderungen](CHANGELOG.md)
